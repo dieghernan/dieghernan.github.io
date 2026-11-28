@@ -579,8 +579,7 @@
 Spain</a>, with estimated postal
 areas, an interactive map and GeoPackage downloads. But there is something we
 have not looked at yet: how do those address points become polygons? The answer
-is… <strong>Voronoi polygons</strong>.</p>
-<h2 id="what-is-a-voronoi-polygon">What is a Voronoi polygon?</h2>
+is… <strong>Voronoi polygons</strong>.</p><h2 id="what-is-a-voronoi-polygon">What is a Voronoi polygon?<a href="#what-is-a-voronoi-polygon" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to What is a Voronoi polygon?</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>Imagine a few shops on a flat map. Which one is closest to your house? Ask that
 question for every location and give each shop its own color. The result is a
 <strong>Voronoi diagram</strong>, also known as a <strong>Voronoi tessellation</strong>, <strong>Voronoi
@@ -603,8 +602,7 @@ geographical applications.</p>
 assigning areas to weather stations and studying spatial patterns. For example,
 Thiessen polygons can supply area weights when estimating rainfall from rain
 gauges. The underlying question is always about the chosen distance: the nearest
-hospital in a straight line may not be the quickest one to reach.</p>
-<h3 id="a-tiny-example-in-r">A tiny example in <strong>R</strong></h3>
+hospital in a straight line may not be the quickest one to reach.</p><h3 id="a-tiny-example-in-r">A tiny example in <strong>R</strong><a href="#a-tiny-example-in-r" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to A tiny example in R</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>Let’s start with five points in an imaginary square, including one at its
 center, using just <strong>sf</strong> and <strong>ggplot2</strong>. The coordinates have arbitrary units
 and no geographical coordinate reference system.</p>
@@ -685,8 +683,7 @@ builds the diagram and <code class="language-plaintext highlighter-rouge">st_int
 help us tell the cells apart. We have not assigned any postal codes yet.</p>
 <p>The diagram knows nothing about roads, rivers or administrative boundaries. As
 we move to postal points, we will need to make our choices about those
-boundaries explicit.</p>
-<h2 id="before-we-start-what-are-we-estimating">Before we start: what are we estimating?</h2>
+boundaries explicit.</p><h2 id="before-we-start-what-are-we-estimating">Before we start: what are we estimating?<a href="#before-we-start-what-are-we-estimating" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Before we start: what are we estimating?</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The Spanish project uses CartoCiudad address points with their postal codes. It
 follows <a href="https://doi.org/10.12842/WPIVIE_0322">Goerlich (2022)</a>, who develops an
 idea presented by <a href="https://www.nosolosig.com/articulos/asi-hice-el-mapa-de-los-codigos-postales-de-espana-con-sig-y-datos-abiertos">Sánchez
@@ -706,8 +703,7 @@ Slovenian postal system.</p>
  <p>This post explains the workflow. The
 polygons we create are not official postal boundaries, and this exercise does
 not validate the GISCO postal data.</p>
-</div>
-<h2 id="getting-the-data">Getting the data</h2>
+</div><h2 id="getting-the-data">Getting the data<a href="#getting-the-data" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Getting the data</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>First, let’s get the municipal boundaries and postal points. We use the 2024
 release of both datasets.</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">library</span><span class="p">(</span><span class="n">giscoR</span><span class="p">)</span><span class="w">
@@ -825,8 +821,7 @@ remove and how many locations have conflicting codes.</p>
 </table>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="w">
 </span><span class="n">postal_points</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">postal_points</span><span class="p">[</span><span class="o">!</span><span class="n">duplicates</span><span class="p">,</span><span class="w"> </span><span class="p">]</span><span class="w">
-</span></code></pre></div></div>
-<h2 id="starting-with-ljubljana">Starting with Ljubljana</h2>
+</span></code></pre></div></div><h2 id="starting-with-ljubljana">Starting with Ljubljana<a href="#starting-with-ljubljana" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Starting with Ljubljana</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>Let’s pick Ljubljana and keep the points inside it. We use <code class="language-plaintext highlighter-rouge">st_within()</code> so that
 a point exactly on a shared boundary is not assigned to both neighboring
 municipalities.</p>
@@ -847,8 +842,7 @@ municipalities.</p>
     </span><span class="n">caption</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gisco_attr</span><span class="w">
   </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/2026-11-06-postal-codes-ljubljana-1.webp" alt="Outline of Ljubljana municipality with six postal point locations marked&#10;inside it.&#10;" width="100%" /></p>
-<h3 id="building-the-cells">Building the cells</h3>
+<p><img src="https://dieghernan.github.io/assets/img/blog/2026-11-06-postal-codes-ljubljana-1.webp" alt="Outline of Ljubljana municipality with six postal point locations marked&#10;inside it.&#10;" width="100%" /></p><h3 id="building-the-cells">Building the cells<a href="#building-the-cells" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Building the cells</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>Each cell contains locations at least as close to its generating point as to any
 other point. Cell boundaries occur where distances to two points are equal. For
 this first demonstration, we keep all interior points, without the margins used
@@ -871,8 +865,7 @@ in the national workflow.</p>
 <p><img src="https://dieghernan.github.io/assets/img/blog/2026-11-06-postal-codes-voronoi-1.webp" alt="Unclipped Voronoi cells outlined around six postal points, extending beyond&#10;the shaded Ljubljana municipal boundary.&#10;" width="100%" /></p>
 <p><code class="language-plaintext highlighter-rouge">st_union()</code> gathers the points so we build one diagram. One detail to keep in
 mind: <code class="language-plaintext highlighter-rouge">envelope</code> supplies a working extent, but <strong>does not clip</strong> the cells to
-the municipality. We need an intersection for that.</p>
-<h3 id="clipping-and-recovering-postal-codes">Clipping and recovering postal codes</h3>
+the municipality. We need an intersection for that.</p><h3 id="clipping-and-recovering-postal-codes">Clipping and recovering postal codes<a href="#clipping-and-recovering-postal-codes" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Clipping and recovering postal codes</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>It would be convenient if cells came out in the same order as the input points,
 but we should not rely on that. Instead, we recover each cell’s code with a
 spatial relationship before clipping. Each cell must contain exactly one
@@ -926,8 +919,7 @@ recover each cell’s postal code. This keeps the attribute assignment explicit.
 Label positions are also calculated from geometries alone.</p>
 <p>Grouping by postal code with <code class="language-plaintext highlighter-rouge">summarise()</code> merges the geometries. With many
 addresses sharing a code, their cells would dissolve into one geometry, possibly
-with several separate parts.</p>
-<h2 id="from-one-municipality-to-the-whole-country">From one municipality to the whole country</h2>
+with several separate parts.</p><h2 id="from-one-municipality-to-the-whole-country">From one municipality to the whole country<a href="#from-one-municipality-to-the-whole-country" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to From one municipality to the whole country</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>Ljubljana is done. Now let’s repeat the operation for each component of each
 municipality. Municipalities can have separate pieces: normalizing to
 <code class="language-plaintext highlighter-rouge">MULTIPOLYGON</code> and then casting to <code class="language-plaintext highlighter-rouge">POLYGON</code> lets us handle them independently,
@@ -939,8 +931,7 @@ attributes as spatially constant before splitting the geometries.</p>
   </span><span class="n">st_cast</span><span class="p">(</span><span class="s2">"MULTIPOLYGON"</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w">
   </span><span class="n">st_cast</span><span class="p">(</span><span class="s2">"POLYGON"</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w">
   </span><span class="n">mutate</span><span class="p">(</span><span class="n">component_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">row_number</span><span class="p">())</span><span class="w">
-</span></code></pre></div></div>
-<h3 id="why-use-an-inward-margin">Why use an inward margin?</h3>
+</span></code></pre></div></div><h3 id="why-use-an-inward-margin">Why use an inward margin?<a href="#why-use-an-inward-margin" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Why use an inward margin?</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>In the Spanish project, we first select addresses within an inward margin of
 <strong>200 m</strong>. If none are found, we try <strong>50 m</strong>. This reduces the influence of
 points close to a boundary, where small mismatches between layers may affect
@@ -970,8 +961,7 @@ exclude useful information. Comparing other margins would be a useful next step.
 <p>The margin only selects points: the resulting areas cover the <strong>original</strong>
 component, not the smaller buffered geometry. If both attempts fail, we leave
 the component unassigned. We do not borrow the nearest point from outside the
-municipality.</p>
-<h3 id="three-cases-one-function">Three cases, one function</h3>
+municipality.</p><h3 id="three-cases-one-function">Three cases, one function<a href="#three-cases-one-function" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Three cases, one function</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>There are three cases to handle. With no points, we keep the component and
 assign <code class="language-plaintext highlighter-rouge">NA</code>. If all selected points share a code, we assign it to the whole
 component. We only need Voronoi when several codes are present: no need to split
@@ -1022,8 +1012,7 @@ an area that already has a single assignment.</p>
   </span><span class="n">build_areas</span><span class="p">(</span><span class="n">components</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="n">postal_points</span><span class="p">)</span><span class="w">
 </span><span class="p">})</span><span class="w"> </span><span class="o">|&gt;</span><span class="w">
   </span><span class="n">bind_rows</span><span class="p">()</span><span class="w">
-</span></code></pre></div></div>
-<h3 id="handling-unassigned-areas">Handling unassigned areas</h3>
+</span></code></pre></div></div><h3 id="handling-unassigned-areas">Handling unassigned areas<a href="#handling-unassigned-areas" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Handling unassigned areas</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>Can we fill any of the gaps? A component without points may belong to a
 municipality whose other components have information. We recover its code only
 if the municipality has <strong>one distinct recovered code</strong>. This is an imputation
@@ -1080,8 +1069,7 @@ municipal boundaries between areas sharing that code.</p>
   </span><span class="n">summarise</span><span class="p">(</span><span class="n">.groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"drop"</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w">
   </span><span class="n">keep_surfaces</span><span class="p">()</span><span class="w"> </span><span class="o">|&gt;</span><span class="w">
   </span><span class="n">st_cast</span><span class="p">(</span><span class="s2">"MULTIPOLYGON"</span><span class="p">)</span><span class="w">
-</span></code></pre></div></div>
-<h2 id="the-complete-map">The complete map</h2>
+</span></code></pre></div></div><h2 id="the-complete-map">The complete map<a href="#the-complete-map" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to The complete map</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>For the national overview, let’s color the areas by the first digit of their
 code. This keeps the map readable, without claiming that we have validated a
 classification of postal regions. Gray is reserved for unassigned components,
@@ -1119,8 +1107,7 @@ with their own legend entry.</p>
     </span><span class="p">)</span><span class="w">
   </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/2026-11-06-postal-codes-slovenia-postal-codes-1.webp" alt="Map of Slovenia with estimated postal areas clipped to municipal boundaries. Colors identify postal code groups and dark gray marks unassigned areas." width="100%" /></p>
-<h2 id="checking-the-result">Checking the result</h2>
+<p><img src="https://dieghernan.github.io/assets/img/blog/2026-11-06-postal-codes-slovenia-postal-codes-1.webp" alt="Map of Slovenia with estimated postal areas clipped to municipal boundaries. Colors identify postal code groups and dark gray marks unassigned areas." width="100%" /></p><h2 id="checking-the-result">Checking the result<a href="#checking-the-result" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Checking the result</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The map is ready, but let’s check the geometry before going further. Are the
 polygons valid? Do assigned and unassigned areas cover the territory? Are there
 any appreciable overlaps? The table reports overlaps within one square meter
@@ -1189,8 +1176,7 @@ of zero as zero to account for numerical differences in the geometry operations.
 </table>
 <p>These checks verify the geometry, <strong>not postal accuracy</strong>. We could cover an
 entire country with valid polygons and still have a poor approximation of its
-delivery areas.</p>
-<h2 id="back-to-spain">Back to Spain</h2>
+delivery areas.</p><h2 id="back-to-spain">Back to Spain<a href="#back-to-spain" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Back to Spain</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>We now have the full sequence: points, proximity areas, clipping and merging by
 postal code. The same steps work with much more detailed addresses, such as the
 CartoCiudad data in my <a href="https://dieghernan.github.io/projects/postal-codes-spain">Spanish postal codes
@@ -1207,8 +1193,7 @@ margins. For now, we have a working example that shows how the polygons are
 built, one step at a time.</p>
 <p>The title is a nod to Muse’s album <em>Black Holes and Revelations</em>.</p>
 <iframe class="chulapa-spotify d-block w-100 border-0 my-3 chulapa-rounded-lg" title="Black Holes and Revelations by Muse on Spotify" src="https://open.spotify.com/embed/album/0lw68yx3MhKflWFqCsGkIs" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-<p class="chulapa-spotify-link"><a class="text-reset" href="https://open.spotify.com/album/0lw68yx3MhKflWFqCsGkIs">Open Black Holes and Revelations by Muse on Spotify</a></p>
-<h2 id="references">References</h2>
+<p class="chulapa-spotify-link"><a class="text-reset" href="https://open.spotify.com/album/0lw68yx3MhKflWFqCsGkIs">Open Black Holes and Revelations by Muse on Spotify</a></p><h2 id="references">References<a href="#references" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to References</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <ul>
  <li>Goerlich, F. J. (2022). <em>Elaboración de un mapa de códigos postales de España
 con recursos libres: Cómo evitar pagar por disponer de información de

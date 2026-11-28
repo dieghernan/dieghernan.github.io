@@ -661,8 +661,7 @@ Rex Harrison and Stanley Holloway. But as a Spaniard, I can tell you it is
 prove it!</p>
 <p>In this post, I overlay a SpatRaster showing mean precipitation data with an
 extra set of plots on the margin to identify where the rain in Spain stays
-(mainly).</p>
-<h2 id="libraries">Libraries</h2>
+(mainly).</p><h2 id="libraries">Libraries<a href="#libraries" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Libraries</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>In this post, we will use the following libraries:</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">## Libraries</span><span class="w">
 
@@ -713,8 +712,7 @@ extra set of plots on the margin to identify where the rain in Spain stays
     </span><span class="n">legend.background</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">element_blank</span><span class="p">()</span><span class="w">
   </span><span class="p">)</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span></code></pre></div></div>
-<h2 id="the-plain-in-spain">The plain in Spain</h2>
+</span></code></pre></div></div><h2 id="the-plain-in-spain">The plain in Spain<a href="#the-plain-in-spain" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to The plain in Spain</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The plain (or as we call it, <em>La Meseta Central</em>) covers a large area of inland
 Spain, with a mean altitude of 650 meters above sea level.</p>
 <p>I didn’t find any accurate spatial data file with the bounds of the plain, so
@@ -920,8 +918,7 @@ visible even without plotting the outline.</p>
 
 </span><span class="n">plot_esp</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/20221212_hill_overlay-1.webp" alt="Relief map of Spain combining hillshade with elevation colors to distinguish mountain ranges from lower terrain." width="100%" /></p>
-<h2 id="the-rain-in-spain">The rain in Spain</h2>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20221212_hill_overlay-1.webp" alt="Relief map of Spain combining hillshade with elevation colors to distinguish mountain ranges from lower terrain." width="100%" /></p><h2 id="the-rain-in-spain">The rain in Spain<a href="#the-rain-in-spain" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to The rain in Spain</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>Let’s check now whether the rain falls mainly in the plain or not. We use here
 <code class="language-plaintext highlighter-rouge">geodata::worldclim_country()</code> to get the mean monthly precipitation by from
 <a href="https://www.worldclim.org/">WorldClim</a>:</p>
@@ -975,8 +972,7 @@ need to normalize the SpatRaster to the projection, extent and resolution of our
 
 </span><span class="n">autoplot</span><span class="p">(</span><span class="n">precip_avg_mask</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/20221212_prepare_precip-1.webp" alt="Map of mean annual precipitation in mainland Spain and the Balearic Islands. Higher values occur along the northern coast and lower values in the southeast." width="100%" /></p>
-<h3 id="creating-a-modified-palette">Creating a modified palette</h3>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20221212_prepare_precip-1.webp" alt="Map of mean annual precipitation in mainland Spain and the Balearic Islands. Higher values occur along the northern coast and lower values in the southeast." width="100%" /></p><h3 id="creating-a-modified-palette">Creating a modified palette<a href="#creating-a-modified-palette" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Creating a modified palette</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>We can now start representing our precipitation map. I chose here to create a
 custom palette with <strong>colorspace</strong> to better highlight the differences:</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">mypal</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">sequential_hcl</span><span class="p">(</span><span class="w">
@@ -1056,8 +1052,7 @@ indeed. Seville (located in the south on the <a href="https://goo.gl/maps/V8ZrDj
 Valley</a>) has circa 50 rainy days per
 year, featuring very hot and dry summers.</p>
 <iframe class="chulapa-spotify d-block w-100 border-0 my-3 chulapa-rounded-lg" title="The Rain in Spain from My Fair Lady on Spotify" src="https://open.spotify.com/embed/track/6E5hMCINTY7eAQdcMzCTgY" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-<p class="chulapa-spotify-link"><a class="text-reset" href="https://open.spotify.com/track/6E5hMCINTY7eAQdcMzCTgY">Open The Rain in Spain from My Fair Lady on Spotify</a></p>
-<h2 id="marginal-plots-finally">Marginal plots (finally)</h2>
+<p class="chulapa-spotify-link"><a class="text-reset" href="https://open.spotify.com/track/6E5hMCINTY7eAQdcMzCTgY">Open The Rain in Spain from My Fair Lady on Spotify</a></p><h2 id="marginal-plots-finally">Marginal plots (finally)<a href="#marginal-plots-finally" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Marginal plots (finally)</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>We can now start profiling our final plot. The idea is to create two bar charts,
 representing the value to be plotted (in this case, mean annual precipitation)
 by longitude and latitude.</p>
@@ -1096,8 +1091,7 @@ can insert those marginal plots easily on our main plot:</p>
 
 </span><span class="n">plot_main</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/20221212_precip_for_margin-1.webp" alt="Map of mean annual precipitation in Spain prepared for adding marginal profiles. Colors distinguish the wetter north from the drier southeast." width="100%" /></p>
-<h3 id="profiling-marginal-plots">Profiling marginal plots</h3>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20221212_precip_for_margin-1.webp" alt="Map of mean annual precipitation in Spain prepared for adding marginal profiles. Colors distinguish the wetter north from the drier southeast." width="100%" /></p><h3 id="profiling-marginal-plots">Profiling marginal plots<a href="#profiling-marginal-plots" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Profiling marginal plots</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>In the following code, I am drafting what the marginal plots would look like, so
 we can have a preview of the final result:</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Profiling marginal plots</span><span class="w">
@@ -1180,8 +1174,7 @@ we can have a preview of the final result:</p>
     </span><span class="n">linetype</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"dashed"</span><span class="w">
   </span><span class="p">))</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/20221212_profile_marg-2.webp" alt="Horizontal bar profile of mean annual precipitation by north-south position in Spain. Bar length and color encode rainfall in millimeters, with higher averages in the north." width="100%" /></p>
-<h3 id="putting-all-the-pieces-together">Putting all the pieces together</h3>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20221212_profile_marg-2.webp" alt="Horizontal bar profile of mean annual precipitation by north-south position in Spain. Bar length and color encode rainfall in millimeters, with higher averages in the north." width="100%" /></p><h3 id="putting-all-the-pieces-together">Putting all the pieces together<a href="#putting-all-the-pieces-together" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Putting all the pieces together</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>Finally, we use <code class="language-plaintext highlighter-rouge">cowplot::axis_canvas()</code> to create the marginal plots as we
 want:</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Last step: We combine plots</span><span class="w">
@@ -1274,8 +1267,7 @@ want:</p>
 </span><span class="n">gg_final</span><span class="w">
 </span></code></pre></div></div>
 <p><img src="https://dieghernan.github.io/assets/img/blog/20221212_finalplot-1.webp" alt="Map of mean annual precipitation in Spain with hillshade and marginal bar profiles above and to the right. Colors encode rainfall; the profiles summarize east-west and north-south averages." width="100%" /></p>
-<p>And with a bit of effort we got it.</p>
-<h2 id="recap">Recap</h2>
+<p>And with a bit of effort we got it.</p><h2 id="recap">Recap<a href="#recap" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Recap</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>Much of the code we have created relates to the theming and labels of the plot.
 Here you can find a simplified version:</p>
 <details>
@@ -1433,8 +1425,7 @@ Here you can find a simplified version:</p>
 </span><span class="n">gg_final_simp</span><span class="w">
 </span></code></pre></div></div>
  <p><img src="https://dieghernan.github.io/assets/img/blog/20221212_simplified-1.webp" alt="Simplified precipitation map of Spain with marginal bar profiles above and to the right. Colors encode rainfall, with higher averages in the north and west." width="100%" /></p>
-</details>
-<h2 id="references">References</h2>
+</details><h2 id="references">References<a href="#references" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to References</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <ul>
  <li>Fick, S. E., &amp; Hijmans, R. J. (2017). WorldClim 2: New 1-km spatial resolution
 climate surfaces for global land areas. <em>International Journal of Climatology,

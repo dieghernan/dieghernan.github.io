@@ -559,8 +559,7 @@ retrieved on February 10, 2019, although the data refers to 2017 (source:
 in maintenance mode. Its maintainers recommend <a href="https://riatelab.github.io/mapsf/"><strong>mapsf</strong></a>
 for new work. The original code and outputs are preserved and have not been
 revalidated against current package versions.</p>
-</div>
-<h2 id="web-scraping">Web scraping</h2>
+</div><h2 id="web-scraping">Web scraping<a href="#web-scraping" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Web scraping</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The first step is to scrape Wikipedia in order to get the final table. To do
 so, I will use the <strong>rvest</strong> package. You can get the <code class="language-plaintext highlighter-rouge">xpath</code> you want to
 scrape as explained <a href="https://stackoverflow.com/a/57972054/7877917">here</a>.</p>
@@ -638,8 +637,7 @@ scrape as explained <a href="https://stackoverflow.com/a/57972054/7877917">here<
 </span><span class="c1"># Map import from Eurostat</span><span class="w">
 </span><span class="n">WorldMap</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">gisco_get_countries</span><span class="p">(</span><span class="n">resolution</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="n">epsg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3857</span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
   </span><span class="n">select</span><span class="p">(</span><span class="n">ISO_3166_3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ISO3_CODE</span><span class="p">)</span><span class="w">
-</span></code></pre></div></div>
-<h2 id="merging-everything-together">Merging everything together</h2>
+</span></code></pre></div></div><h2 id="merging-everything-together">Merging everything together<a href="#merging-everything-together" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Merging everything together</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>Now let’s join and have a look to see what is going on. We use the
 <strong>countrycode</strong> package to retrieve the ISO3 codes of our scraped dataset:</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">library</span><span class="p">(</span><span class="n">countrycode</span><span class="p">)</span><span class="w">
@@ -656,8 +654,7 @@ scrape as explained <a href="https://stackoverflow.com/a/57972054/7877917">here<
     </span><span class="n">ISO_3166_3</span><span class="p">,</span><span class="w">
     </span><span class="n">RateDonperMill</span><span class="w">
   </span><span class="p">)</span><span class="w">
-</span></code></pre></div></div>
-<h2 id="make-the-svg-file">Make the <code class="language-plaintext highlighter-rouge">.svg</code> file</h2>
+</span></code></pre></div></div><h2 id="make-the-svg-file">Make the <code class="language-plaintext highlighter-rouge">.svg</code> file<a href="#make-the-svg-file" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Make the .svg file</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>As already explained, I would like to follow the Wikipedia conventions, so there
 are some things to bear in mind:</p>
 <ul>
@@ -725,8 +722,7 @@ one of my favorites, <strong>cartography</strong>:</p>
 <p><img src="https://dieghernan.github.io/assets/img/blog/20191016_imgpost.webp" alt="World choropleth map of organ donors per million people in 2017. Darker blue indicates higher donor rates and gray indicates missing data." /></p>
 <div role="note" aria-label="Note" class="callout-note">
  <p><strong>Update</strong>: The map is already part of the <a href="https://en.wikipedia.org/wiki/International_organ_donor_rates#Global_Summary">Wikipedia article</a>.</p>
-</div>
-<h2 id="references">References</h2>
+</div><h2 id="references">References<a href="#references" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to References</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <ul>
  <li>Harrower, M., &amp; Brewer, C. A. (2003). ColorBrewer.org: An online tool for
 selecting colour schemes for maps. <em>The Cartographic Journal, 40</em>(1), 27–37.

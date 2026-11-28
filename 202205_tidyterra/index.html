@@ -613,8 +613,7 @@ functions of <strong>tidyterra</strong>.</p>
       </span><span class="n">plot.margin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">margin</span><span class="p">(</span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span><span class="w">
     </span><span class="p">)</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span></code></pre></div></div>
-<h2 id="wait-volcano-is-flipped">Wait, <code class="language-plaintext highlighter-rouge">volcano</code> is flipped?</h2>
+</span></code></pre></div></div><h2 id="wait-volcano-is-flipped">Wait, <code class="language-plaintext highlighter-rouge">volcano</code> is flipped?<a href="#wait-volcano-is-flipped" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Wait, volcano is flipped?</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>Let’s check it out. Thanks to the package <strong>maptiles</strong> we can have a glimpse of
 the location of Maungawhau using map tiles, as in Google Maps. We will use
 <strong>tidyterra</strong> for displaying the map tile:</p>
@@ -648,8 +647,7 @@ the location of Maungawhau using map tiles, as in Google Maps. We will use
 <p><img src="https://dieghernan.github.io/assets/img/blog/20220525_tile-1.webp" alt="Street map of Maungawhau in Auckland, showing the crater, surrounding paths and nearby streets." width="100%" /></p>
 <p>Here we have a crisp RGB tile of Maungawhau. Now, the next question is how to
 match the <code class="language-plaintext highlighter-rouge">volcano</code> dataset (a matrix) with this tile (a geotagged map tile)?
-Let’s check it out.</p>
-<h2 id="working-with-spatrasters">Working with SpatRasters</h2>
+Let’s check it out.</p><h2 id="working-with-spatrasters">Working with SpatRasters<a href="#working-with-spatrasters" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Working with SpatRasters</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>Thanks to the <strong>terra</strong> package we can start converting <code class="language-plaintext highlighter-rouge">volcano</code> into a
 SpatRaster:</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">volcano_rast</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">rast</span><span class="p">(</span><span class="n">volcano</span><span class="p">)</span><span class="w">
@@ -743,8 +741,7 @@ template:</p>
   </span><span class="n">geom_spatraster</span><span class="p">(</span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">volcano2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
   </span><span class="n">scale_fill_viridis_c</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.75</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/20220525_create_volcano2-2.webp" alt="Street map of Maungawhau overlaid with a translucent elevation raster, aligning the terrain with the crater and surrounding streets." width="100%" /></p>
-<h2 id="an-easter-egg">An Easter egg</h2>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20220525_create_volcano2-2.webp" alt="Street map of Maungawhau overlaid with a translucent elevation raster, aligning the terrain with the crater and surrounding streets." width="100%" /></p><h2 id="an-easter-egg">An Easter egg<a href="#an-easter-egg" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to An Easter egg</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The <code class="language-plaintext highlighter-rouge">volcano</code> dataset may not be completely up to date. As a complement,
 <strong>tidyterra</strong> includes a <code class="language-plaintext highlighter-rouge">.tif</code> file with the same dimensions as our <code class="language-plaintext highlighter-rouge">volcano2</code>
 raster, but with the topographic values extracted from <a href="https://data.linz.govt.nz/layer/53405-auckland-lidar-1m-dem-2013/">Auckland LiDAR 1m DEM

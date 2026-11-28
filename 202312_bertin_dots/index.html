@@ -587,8 +587,7 @@ represent population density. Unlike conventional dot density maps, where dots
 represent a fixed number of individuals, symbol sizes here indicate density
 classes. I also explore a variation using a hexagonal grid instead of a
 rectangular one. This is the fifth issue of the series <a href="https://dieghernan.github.io/tags#beautiful_maps">Beautiful Maps with
-<strong>R</strong></a>.</p>
-<h2 id="libraries">Libraries</h2>
+<strong>R</strong></a>.</p><h2 id="libraries">Libraries<a href="#libraries" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Libraries</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>I will use the following libraries for loading, manipulating and plotting
 spatial data (both raster and vector):</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Base spatial packages</span><span class="w">
@@ -625,8 +624,7 @@ spatial data (both raster and vector):</p>
       </span><span class="n">plot.margin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">margin</span><span class="p">(</span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span><span class="w">
     </span><span class="p">)</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span></code></pre></div></div>
-<h2 id="get-the-data">Get the data</h2>
+</span></code></pre></div></div><h2 id="get-the-data">Get the data<a href="#get-the-data" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Get the data</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The first step is always to get the data we need. My final map uses a circular
 layout with Iberia in the middle (that is our observation window), so we can get
 the corresponding shapes and create a buffer around it.</p>
@@ -712,8 +710,7 @@ only the desired area with the subsequent improvement in terms of performance.</
   </span><span class="n">geom_spatraster</span><span class="p">(</span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pop_init</span><span class="p">,</span><span class="w"> </span><span class="n">maxcell</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">50000</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
   </span><span class="n">scale_fill_viridis_c</span><span class="p">(</span><span class="n">na.value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"transparent"</span><span class="p">,</span><span class="w"> </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.3</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/202312_base_raster-1.webp" alt="Population raster over the Iberian Peninsula with country and regional boundaries. Color represents population per raster cell." width="100%" /></p>
-<h2 id="data-wrangling">Data wrangling</h2>
+<p><img src="https://dieghernan.github.io/assets/img/blog/202312_base_raster-1.webp" alt="Population raster over the Iberian Peninsula with country and regional boundaries. Color represents population per raster cell." width="100%" /></p><h2 id="data-wrangling">Data wrangling<a href="#data-wrangling" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Data wrangling</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The GHSL information contains the estimated population in each cell. However,
 the file has a high resolution (more than 2 million cells), so for plotting
 purposes we are going to reduce (i.e. aggregate) the number of cells so we can
@@ -756,8 +753,7 @@ map, so we classify the density into different groups:</p>
     </span><span class="n">dens</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">1500</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="s2">"F"</span><span class="p">,</span><span class="w">
     </span><span class="kc">TRUE</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="s2">"G"</span><span class="w">
   </span><span class="p">))</span><span class="w">
-</span></code></pre></div></div>
-<h2 id="final-plot">Final plot</h2>
+</span></code></pre></div></div><h2 id="final-plot">Final plot<a href="#final-plot" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Final plot</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>And finally, the map. I save it as a high-resolution WebP.</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Final plot</span><span class="w">
 
@@ -811,8 +807,7 @@ map, so we classify the density into different groups:</p>
 
 </span><span class="n">final_plot</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/202312_finalmap-1.webp" alt="Dot density map of the Iberian Peninsula. Larger dots represent higher population density, revealing dense urban clusters and sparsely populated interiors." width="100%" /></p>
-<h2 id="alternative-hexagonal-grid">Alternative hexagonal grid</h2>
+<p><img src="https://dieghernan.github.io/assets/img/blog/202312_finalmap-1.webp" alt="Dot density map of the Iberian Peninsula. Larger dots represent higher population density, revealing dense urban clusters and sparsely populated interiors." width="100%" /></p><h2 id="alternative-hexagonal-grid">Alternative hexagonal grid<a href="#alternative-hexagonal-grid" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Alternative hexagonal grid</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The previous plot is based on the centroids of each cell of the raster, which
 is, by definition, a rectangular grid. I would also like to experiment with
 hexagonal grids (i.e. a grid of hexagons) since I have the feeling that they
@@ -946,8 +941,7 @@ the aggregated cells:</p>
 </span><span class="n">final_plot_hex</span><span class="w">
 </span></code></pre></div></div>
 <p><img src="https://dieghernan.github.io/assets/img/blog/202312_finalmap_hex-1.webp" alt="Dot density map of the Iberian Peninsula based on a hexagonal grid. Larger dots represent higher population density, highlighting urban clusters." width="100%" /></p>
-<p>And that’s it! Which one do you like the most? Let me know in the comments.</p>
-<h2 id="references">References</h2>
+<p>And that’s it! Which one do you like the most? Let me know in the comments.</p><h2 id="references">References<a href="#references" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to References</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <ul>
  <li>Bertin, J. (1967). <em>Sémiologie graphique : Les diagrammes, les réseaux, les
 cartes</em>. Mouton; Gauthier-Villars.

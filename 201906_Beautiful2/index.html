@@ -596,15 +596,13 @@ in the right place. I am aware that there are some <strong>R</strong> packages o
 <a href="https://github.com/RobertMyles/flagfillr">there</a>, but we focus here on the
 option provided by <code class="language-plaintext highlighter-rouge">cartography::getPngLayer()</code>, which basically converts your
 image into a raster. See also Paul Murrell’s article <strong>“Raster Images in R
-Graphics”</strong> <a href="https://journal.r-project.org/archive/2011/RJ-2011-008/RJ-2011-008.pdf">(<em>The R Journal, Volume 3/1, June 2011</em>)</a>.</p>
-<h2 id="required-r-packages">Required <strong>R</strong> packages</h2>
+Graphics”</strong> <a href="https://journal.r-project.org/archive/2011/RJ-2011-008/RJ-2011-008.pdf">(<em>The R Journal, Volume 3/1, June 2011</em>)</a>.</p><h2 id="required-r-packages">Required <strong>R</strong> packages<a href="#required-r-packages" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Required R packages</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">library</span><span class="p">(</span><span class="n">dplyr</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">sf</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">cartography</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">mapSpain</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">giscoR</span><span class="p">)</span><span class="w">
-</span></code></pre></div></div>
-<h2 id="choosing-a-good-source-for-our-shape">Choosing a good source for our shape</h2>
+</span></code></pre></div></div><h2 id="choosing-a-good-source-for-our-shape">Choosing a good source for our shape<a href="#choosing-a-good-source-for-our-shape" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Choosing a good source for our shape</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>In this post, I am going to plot a map of Spain with its
 <a href="https://en.wikipedia.org/wiki/Autonomous_communities_of_Spain">autonomous communities (plus 2 autonomous cities)</a>,
 which are the first-level administrative divisions of the country.
@@ -642,8 +640,7 @@ I will also use <strong>giscoR</strong> to get the world around Spain.</p>
 </span><span class="n">plot</span><span class="p">(</span><span class="n">bboxcan</span><span class="p">,</span><span class="w"> </span><span class="n">add</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 <p><img src="https://dieghernan.github.io/assets/img/blog/20190618_preparing-1.webp" alt="Map of Spain with autonomous community boundaries and a separate box for the Canary Islands." /></p>
-<p>Now we have it! A nice map of Spain with a layout based on the <a href="https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Maps/Conventions/Location_maps">Wikipedia convention for location maps</a>.</p>
-<h2 id="loading-the-flag">Loading the flag</h2>
+<p>Now we have it! A nice map of Spain with a layout based on the <a href="https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Maps/Conventions/Location_maps">Wikipedia convention for location maps</a>.</p><h2 id="loading-the-flag">Loading the flag<a href="#loading-the-flag" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Loading the flag</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>As a first example, I chose <a href="https://en.wikipedia.org/wiki/Asturias">Asturias</a>
 to build my code. The goal here is to create a <code class="language-plaintext highlighter-rouge">RasterBrick</code> from the desired
 <code class="language-plaintext highlighter-rouge">*.png</code> file, add the necessary geographical information and use the shape of
@@ -739,8 +736,7 @@ otherwise the plot will look quite poor. Here I show an extreme example.</p>
 </span></code></pre></div></div>
 <p><img src="https://dieghernan.github.io/assets/img/blog/20190618_allCCAA-1.webp" alt="Map of Spain with each autonomous community filled with its flag and the Canary Islands shown in an inset." /></p>
 <p>We are done now. If you have suggestions, you can leave a comment. As always,
-if you enjoyed the post, you can share it on your preferred social network.</p>
-<h2 id="references">References</h2>
+if you enjoyed the post, you can share it on your preferred social network.</p><h2 id="references">References<a href="#references" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to References</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <ul>
  <li>Murrell, P. (2011). Raster images in R graphics. <em>The R Journal, 3</em>(1),
 48–54. <a href="https://doi.org/10.32614/RJ-2011-008">https://doi.org/10.32614/RJ-2011-008</a></li>

@@ -545,14 +545,12 @@
 	</div>
        <div class="e-content"><p>This vignette shows how to use the database provided in the GitHub project
 <a href="https://dieghernan.github.io/projects/countrycodes/">Country Codes and International Organizations &amp; Groups</a>
-with the <strong>sf</strong> package in <strong>R</strong>.</p>
-<h2 id="required-r-packages">Required <strong>R</strong> packages</h2>
+with the <strong>sf</strong> package in <strong>R</strong>.</p><h2 id="required-r-packages">Required <strong>R</strong> packages<a href="#required-r-packages" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Required R packages</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">library</span><span class="p">(</span><span class="n">sf</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">jsonlite</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">rnaturalearth</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">dplyr</span><span class="p">)</span><span class="w">
-</span></code></pre></div></div>
-<h2 id="reading-the-data">Reading the data</h2>
+</span></code></pre></div></div><h2 id="reading-the-data">Reading the data<a href="#reading-the-data" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Reading the data</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The first step is to read the provided database (in this example, the <code class="language-plaintext highlighter-rouge">json</code>
 file) and extract one international organization. In this example, we will plot
 the <a href="https://en.wikipedia.org/wiki/Commonwealth_of_Nations">Commonwealth of Nations</a>.</p>
@@ -693,8 +691,7 @@ of each country.</p>
      <td style="text-align: left">member</td>
    </tr>
  </tbody>
-</table>
-<h2 id="replacing-the-data-on-a-map">Replacing the data on a map</h2>
+</table><h2 id="replacing-the-data-on-a-map">Replacing the data on a map<a href="#replacing-the-data-on-a-map" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Replacing the data on a map</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>In this example the <strong>rnaturalearth</strong> package is used for retrieving an <code class="language-plaintext highlighter-rouge">sf</code>
 object. The code below replaces the <code class="language-plaintext highlighter-rouge">data.frame</code> part of the <code class="language-plaintext highlighter-rouge">sf</code> object with
 the dedicated database.</p>
@@ -722,8 +719,7 @@ the dedicated database.</p>
   </span><span class="p">)</span><span class="w">
 </span><span class="n">tiny</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">left_join</span><span class="p">(</span><span class="n">tiny</span><span class="p">,</span><span class="w"> </span><span class="n">ISOCommon</span><span class="p">)</span><span class="w">
 </span><span class="n">tiny</span><span class="o">$</span><span class="n">C</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">coalesce</span><span class="p">(</span><span class="n">tiny</span><span class="o">$</span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="n">tiny</span><span class="o">$</span><span class="n">C_sov</span><span class="p">)</span><span class="w">
-</span></code></pre></div></div>
-<h2 id="plotting-a-map-wikipedia-style">Plotting a map: Wikipedia style</h2>
+</span></code></pre></div></div><h2 id="plotting-a-map-wikipedia-style">Plotting a map: Wikipedia style<a href="#plotting-a-map-wikipedia-style" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Plotting a map: Wikipedia style</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>Now we will try to plot a map resembling the one presented in the
 <a href="https://en.wikipedia.org/wiki/Commonwealth_of_Nations">Wikipedia page</a> for the
 Commonwealth.</p>

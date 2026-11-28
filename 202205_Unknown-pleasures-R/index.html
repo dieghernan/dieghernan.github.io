@@ -619,8 +619,7 @@ Christiansen</a>.</p>
 <p>Since then, these kinds of plots have become very popular, known as <strong>ridge
 plots</strong> or <strong>joyplots</strong>, in honor of Joy Division. In this post, I produce
 “joyplots” with <strong>R</strong> for specific regions of the world using elevation data for
-creating the ridges.</p>
-<h2 id="creating-joyplot-maps-with-r">Creating joyplot maps with <strong>R</strong></h2>
+creating the ridges.</p><h2 id="creating-joyplot-maps-with-r">Creating joyplot maps with <strong>R</strong><a href="#creating-joyplot-maps-with-r" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Creating joyplot maps with R</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>This topic has already been covered by other authors, such as <a href="https://danielredondo.com/blog/2020-01-25-joy_division/">Daniel
 Redondo</a> (Spanish) and
 <a href="https://cartographicperspectives.org/index.php/journal/article/view/1536/1726">Travis M.
@@ -832,11 +831,9 @@ parameter:</p>
 </span></code></pre></div></div>
 <p><img src="https://dieghernan.github.io/assets/img/blog/20220501_andalucia_joyplot-1.webp" alt="Ridgeline map of Andalusia with elevation profiles drawn as light lines on a dark background, resembling the Unknown Pleasures album cover." width="100%" /></p>
 <iframe class="chulapa-spotify d-block w-100 border-0 my-3 chulapa-rounded-lg" title="Unknown Pleasures by Joy Division on Spotify" src="https://open.spotify.com/embed/album/5Dgqy4bBg09Rdw7CQM545s" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-<p class="chulapa-spotify-link"><a class="text-reset" href="https://open.spotify.com/album/5Dgqy4bBg09Rdw7CQM545s">Open Unknown Pleasures by Joy Division on Spotify</a></p>
-<h2 id="variations">Variations</h2>
+<p class="chulapa-spotify-link"><a class="text-reset" href="https://open.spotify.com/album/5Dgqy4bBg09Rdw7CQM545s">Open Unknown Pleasures by Joy Division on Spotify</a></p><h2 id="variations">Variations<a href="#variations" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Variations</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>We can produce some variations of the same map using several parameters and
-other artifacts.</p>
-<h3 id="using-geom_density_ridges">Using <code class="language-plaintext highlighter-rouge">geom_density_ridges()</code></h3>
+other artifacts.</p><h3 id="using-geom_density_ridges">Using <code class="language-plaintext highlighter-rouge">geom_density_ridges()</code><a href="#using-geom_density_ridges" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Using geom_density_ridges()</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>We can use <code class="language-plaintext highlighter-rouge">geom_density_ridges()</code> with <code class="language-plaintext highlighter-rouge">stat = "identity"</code> to draw a similar
 map with the supplied elevation values.</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">ggplot</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w">
@@ -856,8 +853,7 @@ map with the supplied elevation values.</p>
   </span><span class="n">theme_void</span><span class="p">(</span><span class="n">base_family</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">map_regular</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
   </span><span class="n">theme</span><span class="p">(</span><span class="n">plot.background</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">element_rect</span><span class="p">(</span><span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"black"</span><span class="p">))</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/20220501_andalucia_ridges_dens-1.webp" alt="Ridgeline map of Andalusia with more closely spaced elevation profiles, revealing finer terrain detail." width="100%" /></p>
-<h3 id="land-only">Land only</h3>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20220501_andalucia_ridges_dens-1.webp" alt="Ridgeline map of Andalusia with more closely spaced elevation profiles, revealing finer terrain detail." width="100%" /></p><h3 id="land-only">Land only<a href="#land-only" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Land only</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>If we use <code class="language-plaintext highlighter-rouge">geom_ridgeline()</code> it is quite easy to remove some parts of the lines,
 as the parameter <code class="language-plaintext highlighter-rouge">min_height</code> allows us to control the minimum height to be
 plotted. I found this much more difficult when using <code class="language-plaintext highlighter-rouge">geom_density_ridges()</code>,
@@ -882,8 +878,7 @@ maximum height.</p>
   </span><span class="n">theme_void</span><span class="p">(</span><span class="n">base_family</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">map_regular</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
   </span><span class="n">theme</span><span class="p">(</span><span class="n">plot.background</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">element_rect</span><span class="p">(</span><span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"black"</span><span class="p">))</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/20220501_andalucia_landonly-1.webp" alt="Ridgeline map of Andalusia with lines outside the land boundary removed, leaving the regional outline visible against a black background." width="100%" /></p>
-<h3 id="with-colors">With colors</h3>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20220501_andalucia_landonly-1.webp" alt="Ridgeline map of Andalusia with lines outside the land boundary removed, leaving the regional outline visible against a black background." width="100%" /></p><h3 id="with-colors">With colors<a href="#with-colors" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to With colors</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>To create horizontal bands, group the raster rows by their <code class="language-plaintext highlighter-rouge">y</code> coordinates and
 assign a color to each band.</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Classify on three different bands</span><span class="w">
@@ -916,8 +911,7 @@ assign a color to each band.</p>
     </span><span class="m">.95</span><span class="w">
   </span><span class="p">))</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/20220501_andalucia_colors-1.webp" alt="Ridgeline map of Andalusia with white elevation profiles over alternating green and white horizontal bands." width="100%" /></p>
-<h3 id="combine-with-another-object">Combine with another object</h3>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20220501_andalucia_colors-1.webp" alt="Ridgeline map of Andalusia with white elevation profiles over alternating green and white horizontal bands." width="100%" /></p><h3 id="combine-with-another-object">Combine with another object<a href="#combine-with-another-object" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Combine with another object</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>For example, using an <code class="language-plaintext highlighter-rouge">sf</code> object:</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">highres</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">gisco_get_nuts</span><span class="p">(</span><span class="w">
   </span><span class="n">nuts_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ES61"</span><span class="p">,</span><span class="w">
@@ -965,8 +959,7 @@ assign a color to each band.</p>
   </span><span class="n">theme_void</span><span class="p">(</span><span class="n">base_family</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">map_regular</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
   </span><span class="n">theme</span><span class="p">(</span><span class="n">plot.background</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">element_rect</span><span class="p">(</span><span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"black"</span><span class="p">))</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/20220501_andalucia_frame-1.webp" alt="Ridgeline map of Andalusia with light elevation profiles on a dark background, enclosed by a rectangular frame." width="100%" /></p>
-<h2 id="references">References</h2>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20220501_andalucia_frame-1.webp" alt="Ridgeline map of Andalusia with light elevation profiles on a dark background, enclosed by a rectangular frame." width="100%" /></p><h2 id="references">References<a href="#references" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to References</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <ul>
  <li>Craft, H. D., Jr. (1970). <em>Radio observations of the pulse profiles and
 dispersion measures of twelve pulsars</em> [Doctoral dissertation, Cornell

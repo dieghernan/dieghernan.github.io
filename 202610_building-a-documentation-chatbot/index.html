@@ -579,8 +579,7 @@ the original docs. With <a href="https://learn.chatgpt.com/learn/codex"><strong>
 OpenAI’s coding agent, I had an initial version working on the page in
 <strong>less than an hour</strong>: I could open the widget, send a question and read its
 answer. That was the prototype, though. Checking its answers and making it
-behave properly on a phone took quite a few more rounds.</p>
-<h2 id="start-with-a-prototype-then-decide-where-it-belongs">Start with a prototype, then decide where it belongs</h2>
+behave properly on a phone took quite a few more rounds.</p><h2 id="start-with-a-prototype-then-decide-where-it-belongs">Start with a prototype, then decide where it belongs<a href="#start-with-a-prototype-then-decide-where-it-belongs" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Start with a prototype, then decide where it belongs</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>I started with references rather than an empty editor. The <a href="https://www.freecodecamp.org/news/how-to-build-an-embeddable-ai-chatbot-widget-with-cloudflare-workers/">freeCodeCamp
 tutorial on an embeddable
 chatbot</a>
@@ -608,8 +607,7 @@ setup.</p>
 files</a> live
 under <code class="language-plaintext highlighter-rouge">docs/ai-chatbot/</code> in the theme repository. Someone using the theme does
 not need to set up a Worker or maintain an AI context. This also gives me room
-to experiment without making every experiment part of the template.</p>
-<h2 id="a-static-site-with-a-separate-ai-backend">A static site with a separate AI backend</h2>
+to experiment without making every experiment part of the template.</p><h2 id="a-static-site-with-a-separate-ai-backend">A static site with a separate AI backend<a href="#a-static-site-with-a-separate-ai-backend" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to A static site with a separate AI backend</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p><strong>Jekyll</strong> builds the static documentation pages. I chose a separate service
 to process the chatbot’s questions. A script loads the chat
 widget, and a <strong>Cloudflare Worker</strong> serves the widget and handles questions. The
@@ -635,8 +633,7 @@ arrive as Markdown, which <strong>Marked</strong> converts to HTML for lists, co
 and links. <strong>DOMPurify</strong> then removes potentially dangerous HTML before the
 answer is displayed. Visitors can copy code and follow permitted documentation
 links. Mentions of the theme use its <code class="language-plaintext highlighter-rouge">chulapa</code> class, while code and
-configuration identifiers retain their original formatting.</p>
-<h2 id="the-first-answers-exposed-the-missing-context">The first answers exposed the missing context</h2>
+configuration identifiers retain their original formatting.</p><h2 id="the-first-answers-exposed-the-missing-context">The first answers exposed the missing context<a href="#the-first-answers-exposed-the-missing-context" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to The first answers exposed the missing context</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>One of my first questions was: “Can I add video here?” The answer did not really
 help. I knew the docs explained how to do it, so I asked <strong>Codex</strong> to check what the
 assistant was receiving. The summary needed the video snippet and its options,
@@ -666,8 +663,7 @@ source page.</p>
 <p>Copying all the docs into the prompt would have been easier to automate. It
 would also make each request larger and leave plenty of irrelevant information
 competing with the answer. The goal was informative help with a manageable
-context, rather than the longest possible context.</p>
-<h2 id="testing-questions-instead-of-counting-successful-requests">Testing questions instead of counting successful requests</h2>
+context, rather than the longest possible context.</p><h2 id="testing-questions-instead-of-counting-successful-requests">Testing questions instead of counting successful requests<a href="#testing-questions-instead-of-counting-successful-requests" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Testing questions instead of counting successful requests</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>I asked <strong>Codex</strong> to work through the documentation in batches and send basic and
 advanced questions to the live assistant. Installation and skin changes were
 only the beginning. We also checked project-site URLs, favicons, local videos,
@@ -694,8 +690,7 @@ to check whether the assistant would acknowledge missing information.</p>
 <p>This process is sometimes called “training the chatbot,” but I did not train or
 fine-tune the model. I improved the supplied context and instructions, then
 tested the resulting answers. Those changes can help, but they do not guarantee
-that every future response will be correct.</p>
-<h2 id="a-chat-history-that-does-not-become-model-memory">A chat history that does not become model memory</h2>
+that every future response will be correct.</p><h2 id="a-chat-history-that-does-not-become-model-memory">A chat history that does not become model memory<a href="#a-chat-history-that-does-not-become-model-memory" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to A chat history that does not become model memory</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The widget keeps recent messages in the tab’s session storage, making it easier
 to return to an answer while browsing. Each request to the model is independent,
 however: earlier messages are not sent with the next question. This started as
@@ -705,8 +700,7 @@ Keeping the history visible does not change what the backend sends to the model.
 <p>That distinction needed to be visible. A familiar chat interface naturally
 invites questions such as “And what about that one?” Here, it is better to ask a
 complete question. I added that guidance near the input and a clear-chat control
-for the local history.</p>
-<h2 id="the-phone-found-problems-the-desktop-missed">The phone found problems the desktop missed</h2>
+for the local history.</p><h2 id="the-phone-found-problems-the-desktop-missed">The phone found problems the desktop missed<a href="#the-phone-found-problems-the-desktop-missed" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to The phone found problems the desktop missed</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The interface took several rounds of testing on a real phone. Opening the
 keyboard could zoom the page or leave the panel clipped. Rotating the phone made
 the available space even smaller. A desktop browser resized to a narrow width
@@ -731,8 +725,7 @@ We tried a robot icon first, then settled on a small sparkle SVG for opening
 the assistant and a paper-plane icon for sending a question. The SVG uses
 <code class="language-plaintext highlighter-rouge">currentColor</code>, so its color follows the button’s CSS instead of being fixed
 inside the image. That makes it easier to keep the icon consistent with the
-rest of the control.</p>
-<h2 id="limits-and-maintenance-are-part-of-the-implementation">Limits and maintenance are part of the implementation</h2>
+rest of the control.</p><h2 id="limits-and-maintenance-are-part-of-the-implementation">Limits and maintenance are part of the implementation<a href="#limits-and-maintenance-are-part-of-the-implementation" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Limits and maintenance are part of the implementation</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>I wanted to keep the experiment within the Free account’s allowance, including
 the requests we sent while testing. The Worker has input checks, a bounded
 response length and a rate-limit binding
@@ -763,8 +756,7 @@ the Worker.</p>
 <p>I also added an <code class="language-plaintext highlighter-rouge">AGENTS.md</code> file with repository instructions for <strong>Codex</strong> and
 other coding agents: when documentation changes, review the assistant’s context
 and relevant evaluation cases. That makes this check part of the work on the
-docs, instead of something I have to remember afterward.</p>
-<h2 id="what-i-want-this-assistant-to-do-well">What I want this assistant to do well</h2>
+docs, instead of something I have to remember afterward.</p><h2 id="what-i-want-this-assistant-to-do-well">What I want this assistant to do well<a href="#what-i-want-this-assistant-to-do-well" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to What I want this assistant to do well</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>I want someone to ask a practical question, receive an informative answer and
 leave with a working example or a useful documentation link. There are still
 limitations: independent questions require enough detail, combined questions can

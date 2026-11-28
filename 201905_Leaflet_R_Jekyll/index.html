@@ -637,12 +637,10 @@ remote theme that I created.</p>
    </ol>
  </li>
 </ol>
-<p>Ready? Let’s go!</p>
-<h3 id="the-githubjekyll-part">The GitHub/Jekyll part</h3>
+<p>Ready? Let’s go!</p><h3 id="the-githubjekyll-part">The GitHub/Jekyll part<a href="#the-githubjekyll-part" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to The GitHub/Jekyll part</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>The first step is to install the required libraries on your GitHub
 page. As Jekyll basically transforms Markdown into HTML, this step
-is a matter of <strong>what to include</strong> and <strong>where</strong> in your own repository.</p>
-<h4 id="1-what-to-include">1. What to include</h4>
+is a matter of <strong>what to include</strong> and <strong>where</strong> in your own repository.</p><h4 id="1-what-to-include">1. What to include<a href="#1-what-to-include" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to 1. What to include</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h4>
 <p>This part is not really hard. When looking at the source code of the
 <a href="https://rstudio.github.io/leaflet/">Leaflet for R</a> site, you can see this
 chunk:</p>
@@ -687,8 +685,7 @@ that URL to the libraries in our installation:</p>
 <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://rstudio.github.io/leaflet/libs/leaflet-binding/leaflet.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
 </code></pre></div></div>
 <p>You can have a look at my implementation in
-<a href="https://github.com/dieghernan/dieghernan.github.io/blob/master/_includes/leaflet.html"><code class="language-plaintext highlighter-rouge">./_includes/leaflet.html</code></a>.</p>
-<h4 id="2-where-to-include">2. Where to include</h4>
+<a href="https://github.com/dieghernan/dieghernan.github.io/blob/master/_includes/leaflet.html"><code class="language-plaintext highlighter-rouge">./_includes/leaflet.html</code></a>.</p><h4 id="2-where-to-include">2. Where to include<a href="#2-where-to-include" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to 2. Where to include</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h4>
 <p>This is a little more complicated, depending on the structure of your
 Jekyll template. The code chunk should be included in the <code class="language-plaintext highlighter-rouge">&lt;head&gt;</code>
 section of your page, so you would need to find where to put it. In the
@@ -701,9 +698,7 @@ case of <span class="chulapa">Chulapa</span> it is on
 site, include these libraries only when you need them. In my case, I added
 a custom variable in my YAML front matter for those posts with a leaflet
 map, <code class="language-plaintext highlighter-rouge">leafletmap: true</code>. Go to step 4 for a working example.</p>
-</div>
-<h3 id="the-rstudio-part">The RStudio part</h3>
-<h4 id="3-creating-the-leaflet-map">3. Creating the leaflet map</h4>
+</div><h3 id="the-rstudio-part">The RStudio part<a href="#the-rstudio-part" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to The RStudio part</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3><h4 id="3-creating-the-leaflet-map">3. Creating the leaflet map<a href="#3-creating-the-leaflet-map" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to 3. Creating the leaflet map</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h4>
 <p>Now it’s time to create a leaflet map with <strong>RStudio</strong>. I will keep it
 simple for this post, so I took the first example provided in <a href="https://rstudio.github.io/leaflet/">Leaflet
 for R - Introduction</a>.</p>
@@ -717,8 +712,7 @@ for R - Introduction</a>.</p>
 <p>It is assumed that you are <a href="https://rmarkdown.rstudio.com/authoring_quick_tour.html#rendering_output">creating a post with
 <strong>RStudio</strong></a>,
 so the code presented above should be embedded in an <code class="language-plaintext highlighter-rouge">.Rmd</code> file.</p>
-<div id="step4"><span id="4-set-up-the-yaml-front-matter-"></span></div>
-<h4 id="4-set-up-the-yaml-front-matter">4. Set up the YAML front matter</h4>
+<div id="step4"><span id="4-set-up-the-yaml-front-matter-"></span></div><h4 id="4-set-up-the-yaml-front-matter">4. Set up the YAML front matter<a href="#4-set-up-the-yaml-front-matter" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to 4. Set up the YAML front matter</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h4>
 <p>Before knitting your <code class="language-plaintext highlighter-rouge">.Rmd</code>, you have to set up the <a href="https://bookdown.org/yihui/rmarkdown/markdown-document.html">YAML front
 matter</a>.
 Here it is <strong>essential</strong> to set up the option <code class="language-plaintext highlighter-rouge">always_allow_html: yes</code>,
@@ -739,9 +733,7 @@ created with this front matter:</p>
 <span class="nn">---</span>
 </code></pre></div></div>
 <p>We are almost there! Now “Knit” your code and get the corresponding
-<code class="language-plaintext highlighter-rouge">.md</code> file.</p>
-<h3 id="the-markdown-part">The Markdown part</h3>
-<h4 id="5-modifying-the-md-file"><del>5. Modifying the <code class="language-plaintext highlighter-rouge">.md</code> file</del></h4>
+<code class="language-plaintext highlighter-rouge">.md</code> file.</p><h3 id="the-markdown-part">The Markdown part<a href="#the-markdown-part" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to The Markdown part</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3><h4 id="5-modifying-the-md-file"><del>5. Modifying the <code class="language-plaintext highlighter-rouge">.md</code> file</del><a href="#5-modifying-the-md-file" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to 5. Modifying the .md file</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h4>
 <div role="note" aria-label="Note" class="callout-note">
  <p><strong>Update</strong>: This is no longer needed. I have kept it here for reference.
 You can skip to the next section.</p>
@@ -774,8 +766,7 @@ widget id (<code class="language-plaintext highlighter-rouge">7ab57412f7b1df4d57
 the leaflet widget. In this case, the map will adapt to the width of
 the page with a fixed height of 216px. I put <a href="https://dieghernan.github.io/201905_Leaflet_R_Jekyll/#extra">some examples</a> of
 different size options at the end of the post so you can have a look and see
-which one is more suitable for your needs.</p>
-<h4 id="6-publish-your-post">6. Publish your post</h4>
+which one is more suitable for your needs.</p><h4 id="6-publish-your-post">6. Publish your post<a href="#6-publish-your-post" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to 6. Publish your post</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h4>
 <p>Now you just have to publish your post as usual! If everything has been
 properly set, when Jekyll builds your post it will include the
 libraries in the header and make the magic happen, just like this:</p>
@@ -785,19 +776,16 @@ libraries in the header and make the magic happen, just like this:</p>
  <p>Have you checked the YAML front matter of your <code class="language-plaintext highlighter-rouge">.md</code> file? Have another look,
 especially if you have followed my <a href="https://dieghernan.github.io/201905_Leaflet_R_Jekyll//#pro-tip">tip</a>.</p>
 </div>
-<div id="extra"><span id="gallery-size-of-a-leaflet-map-"></span></div>
-<h3 id="gallery-size-of-a-leaflet-map">Gallery: size of a leaflet map</h3>
+<div id="extra"><span id="gallery-size-of-a-leaflet-map-"></span></div><h3 id="gallery-size-of-a-leaflet-map">Gallery: size of a leaflet map<a href="#gallery-size-of-a-leaflet-map" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Gallery: size of a leaflet map</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p class="callout-caution" role="note" aria-label="Note">For a complete understanding of this section, it is
 recommended to access it on multiple devices, so you can see the
 different behavior on different screens. Google Chrome allows you to
 simulate different devices <a href="https://developers.google.com/web/tools/chrome-devtools/device-mode/">(more info
-here)</a>.</p>
-<h4 id="fixed-size">Fixed size</h4>
+here)</a>.</p><h4 id="fixed-size">Fixed size<a href="#fixed-size" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Fixed size</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h4>
 <p>With these examples, you can see how to control the absolute size of the
 leaflet map. The disadvantage of this method is that the size would be
 fixed for all the devices, so maps sized for smartphones or tablets
-wouldn’t look as nice on laptops, and vice versa.</p>
-<h5 id="example-1-672x480px">Example 1: 672x480px</h5>
+wouldn’t look as nice on laptops, and vice versa.</p><h5 id="example-1-672x480px">Example 1: 672x480px<a href="#example-1-672x480px" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Example 1: 672x480px</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h5>
 <p>Fixed size in pixels. The default on my machine:</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">leaflet</span><span class="p">(</span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">leafletOptions</span><span class="p">(</span><span class="n">minZoom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.25</span><span class="p">,</span><span class="w"> </span><span class="n">maxZoom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8</span><span class="p">))</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
   </span><span class="n">addTiles</span><span class="p">()</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
@@ -805,8 +793,7 @@ wouldn’t look as nice on laptops, and vice versa.</p>
   </span><span class="n">setView</span><span class="p">(</span><span class="m">-3.56948</span><span class="p">,</span><span class="w"> </span><span class="m">40.49181</span><span class="p">,</span><span class="w"> </span><span class="n">zoom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 <div id="htmlwidget-0e60ff221279290607a4" style="width:672px;height:480px;" class="leaflet html-widget"></div>
-<script type="application/json" data-for="htmlwidget-0e60ff221279290607a4">{"x":{"options":{"minZoom":1.25,"maxZoom":8,"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addTiles","args":["//{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",null,null,{"minZoom":0,"maxZoom":18,"tileSize":256,"subdomains":"abc","errorTileUrl":"","tms":false,"noWrap":false,"zoomOffset":0,"zoomReverse":false,"opacity":1,"zIndex":1,"detectRetina":false,"attribution":"&copy; <a href=\"http://openstreetmap.org\">OpenStreetMap<\/a> contributors, <a href=\"http://creativecommons.org/licenses/by-sa/2.0/\">CC-BY-SA<\/a>"}]},{"method":"setMaxBounds","args":[-90,-200,90,200]}],"setView":[[40.49181,-3.56948],3,[]]},"evals":[],"jsHooks":[]}</script>
-<h5 id="example-2-200x300px">Example 2: 200x300px</h5>
+<script type="application/json" data-for="htmlwidget-0e60ff221279290607a4">{"x":{"options":{"minZoom":1.25,"maxZoom":8,"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addTiles","args":["//{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",null,null,{"minZoom":0,"maxZoom":18,"tileSize":256,"subdomains":"abc","errorTileUrl":"","tms":false,"noWrap":false,"zoomOffset":0,"zoomReverse":false,"opacity":1,"zIndex":1,"detectRetina":false,"attribution":"&copy; <a href=\"http://openstreetmap.org\">OpenStreetMap<\/a> contributors, <a href=\"http://creativecommons.org/licenses/by-sa/2.0/\">CC-BY-SA<\/a>"}]},{"method":"setMaxBounds","args":[-90,-200,90,200]}],"setView":[[40.49181,-3.56948],3,[]]},"evals":[],"jsHooks":[]}</script><h5 id="example-2-200x300px">Example 2: 200x300px<a href="#example-2-200x300px" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Example 2: 200x300px</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h5>
 <p>Let’s go narrow and long with <code class="language-plaintext highlighter-rouge">html "width:200px;height:300px;"</code>:</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">leaflet</span><span class="p">(</span><span class="w">
   </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">leafletOptions</span><span class="p">(</span><span class="n">minZoom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.25</span><span class="p">,</span><span class="w"> </span><span class="n">maxZoom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8</span><span class="p">),</span><span class="w">
@@ -817,11 +804,9 @@ wouldn’t look as nice on laptops, and vice versa.</p>
   </span><span class="n">setView</span><span class="p">(</span><span class="m">-3.56948</span><span class="p">,</span><span class="w"> </span><span class="m">40.49181</span><span class="p">,</span><span class="w"> </span><span class="n">zoom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 <div id="htmlwidget-fb456eae6cf883f81850" style="width:200px;height:300px;" class="leaflet html-widget"></div>
-<script type="application/json" data-for="htmlwidget-fb456eae6cf883f81850">{"x":{"options":{"minZoom":1.25,"maxZoom":8,"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addTiles","args":["//{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",null,null,{"minZoom":0,"maxZoom":18,"tileSize":256,"subdomains":"abc","errorTileUrl":"","tms":false,"noWrap":false,"zoomOffset":0,"zoomReverse":false,"opacity":1,"zIndex":1,"detectRetina":false,"attribution":"&copy; <a href=\"http://openstreetmap.org\">OpenStreetMap<\/a> contributors, <a href=\"http://creativecommons.org/licenses/by-sa/2.0/\">CC-BY-SA<\/a>"}]},{"method":"setMaxBounds","args":[-90,-200,90,200]}],"setView":[[40.49181,-3.56948],3,[]]},"evals":[],"jsHooks":[]}</script>
-<h4 id="responsive-size">Responsive size</h4>
+<script type="application/json" data-for="htmlwidget-fb456eae6cf883f81850">{"x":{"options":{"minZoom":1.25,"maxZoom":8,"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addTiles","args":["//{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",null,null,{"minZoom":0,"maxZoom":18,"tileSize":256,"subdomains":"abc","errorTileUrl":"","tms":false,"noWrap":false,"zoomOffset":0,"zoomReverse":false,"opacity":1,"zIndex":1,"detectRetina":false,"attribution":"&copy; <a href=\"http://openstreetmap.org\">OpenStreetMap<\/a> contributors, <a href=\"http://creativecommons.org/licenses/by-sa/2.0/\">CC-BY-SA<\/a>"}]},{"method":"setMaxBounds","args":[-90,-200,90,200]}],"setView":[[40.49181,-3.56948],3,[]]},"evals":[],"jsHooks":[]}</script><h4 id="responsive-size">Responsive size<a href="#responsive-size" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Responsive size</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h4>
 <p><strong>Recommended option.</strong> These maps will adapt to the width of your
-screen, no matter what device you are using.</p>
-<h5 id="example-3-100-width">Example 3: 100% width</h5>
+screen, no matter what device you are using.</p><h5 id="example-3-100-width">Example 3: 100% width<a href="#example-3-100-width" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Example 3: 100% width</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h5>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">leaflet</span><span class="p">(</span><span class="w">
   </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">leafletOptions</span><span class="p">(</span><span class="n">minZoom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.25</span><span class="p">,</span><span class="w"> </span><span class="n">maxZoom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8</span><span class="p">),</span><span class="w">
   </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"100%"</span><span class="w">

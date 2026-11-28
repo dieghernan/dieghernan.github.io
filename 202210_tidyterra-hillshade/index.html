@@ -625,8 +625,7 @@ produce these types of maps.</p>
 <a href="https://dominicroye.github.io/blog/hillshade-effect/">post</a> on creating shadow
 effects on map reliefs. In this first post of the series, I replicate that
 technique with a slight variation (e.g. not making use of <strong>ggnewscale</strong>) and
-discuss the potential choice of a color palette for this kind of map.</p>
-<h2 id="libraries">Libraries</h2>
+discuss the potential choice of a color palette for this kind of map.</p><h2 id="libraries">Libraries<a href="#libraries" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Libraries</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>I will use the following libraries:</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">## Libraries</span><span class="w">
 
@@ -675,8 +674,7 @@ discuss the potential choice of a color palette for this kind of map.</p>
     </span><span class="n">strip.text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">element_text</span><span class="p">(</span><span class="n">family</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">map_title</span><span class="p">,</span><span class="w"> </span><span class="n">face</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"bold"</span><span class="p">),</span><span class="w">
     </span><span class="n">plot.margin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">margin</span><span class="p">(</span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span><span class="w">
   </span><span class="p">)</span><span class="w">
-</span></code></pre></div></div>
-<h2 id="get-the-data">Get the data</h2>
+</span></code></pre></div></div><h2 id="get-the-data">Get the data<a href="#get-the-data" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Get the data</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The first step is to get the altitude data. I use the <strong>geodata</strong> package for
 simplicity, but you can also use <strong>elevatr</strong>, which is much more comprehensive.
 However, <strong>elevatr</strong> produces the result as a <code class="language-plaintext highlighter-rouge">RasterLayer</code>, so you would need
@@ -722,8 +720,7 @@ to convert the object to <code class="language-plaintext highlighter-rouge">Spat
   </span><span class="n">facet_wrap</span><span class="p">(</span><span class="n">vars</span><span class="p">(</span><span class="n">lyr</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w">
   </span><span class="n">example_theme</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/20221017-1-autoplot-1.webp" alt="Elevation map of Romania. Colors represent altitude and highlight the arc of the Carpathian Mountains." width="100%" /></p>
-<h2 id="hillshading">Hillshading</h2>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20221017-1-autoplot-1.webp" alt="Elevation map of Romania. Colors represent altitude and highlight the arc of the Carpathian Mountains." width="100%" /></p><h2 id="hillshading">Hillshading<a href="#hillshading" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Hillshading</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The next step is to calculate the hillshade. Royé has a very detailed discussion
 <a href="https://dominicroye.github.io/blog/hillshade-effect/#calculate-the-hillshade">here</a>,
 so I would not go into details. Basically what we want to create is a layer that
@@ -801,8 +798,7 @@ number of cells are the same.</p>
 
 </span><span class="n">hill_plot</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/20221017-3-hillalt-1.webp" alt="Alternative grayscale hillshade map of Romania, showing terrain relief with a different shading calculation." width="100%" /></p>
-<h2 id="selecting-colors">Selecting colors</h2>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20221017-3-hillalt-1.webp" alt="Alternative grayscale hillshade map of Romania, showing terrain relief with a different shading calculation." width="100%" /></p><h2 id="selecting-colors">Selecting colors<a href="#selecting-colors" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Selecting colors</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The selection of colors for elevation maps is a key aspect when designing this
 kind of visualization since colors can be confused with environmental phenomena
 (Patterson and Jenny, 2011). For example, by convention green colors are
@@ -920,8 +916,7 @@ extra touch rounding up and down the range of values to the nearest 500.</p>
 <p>I finally selected for my plot the <code class="language-plaintext highlighter-rouge">"dem_poster"</code> palette, but this is
 completely a personal choice. You should select the palette you feel more
 comfortable with. See the full range of color palettes provided by <strong>tidyterra</strong>
-<a href="https://dieghernan.github.io/tidyterra/articles/palettes.html">here</a>.</p>
-<h2 id="final-plot">Final plot</h2>
+<a href="https://dieghernan.github.io/tidyterra/articles/palettes.html">here</a>.</p><h2 id="final-plot">Final plot<a href="#final-plot" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Final plot</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>We can combine the elevation colors and hillshade with a multiply blend. This
 preserves more of the elevation palette’s saturation than the original overlay,
 which used <code class="language-plaintext highlighter-rouge">alpha = 0.4</code>. The hillshade darkens the colors to reveal the
@@ -1025,8 +1020,7 @@ used by <strong>ggblend</strong>.</p>
 </span></code></pre></div></div>
 <p><img src="https://dieghernan.github.io/assets/img/blog/20221017-6-finalplot-1.webp" alt="Relief map of Romania with elevation colors and hillshade highlighting the Carpathian arc, accompanied by an altitude legend." width="100%" /></p>
 <iframe class="chulapa-spotify d-block w-100 border-0 my-3 chulapa-rounded-lg" title="High by Lighthouse Family on Spotify" src="https://open.spotify.com/embed/track/1KP6ieHBqTmEjqLy75gAEn" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-<p class="chulapa-spotify-link"><a class="text-reset" href="https://open.spotify.com/track/1KP6ieHBqTmEjqLy75gAEn">Open High by Lighthouse Family on Spotify</a></p>
-<h2 id="references">References</h2>
+<p class="chulapa-spotify-link"><a class="text-reset" href="https://open.spotify.com/track/1KP6ieHBqTmEjqLy75gAEn">Open High by Lighthouse Family on Spotify</a></p><h2 id="references">References<a href="#references" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to References</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <ul>
  <li>Grossenbacher, T. (2019, April 19). Bivariate maps with ggplot2 and sf. <em>Timo
 Grossenbacher</em>.

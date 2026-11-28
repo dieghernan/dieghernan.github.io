@@ -583,8 +583,7 @@ segments easier to follow. The function now handles mixed inputs and splits
 each polygon ring separately.</p>
 </div>
 <p>This post introduces a user-defined function that splits <code class="language-plaintext highlighter-rouge">LINESTRING</code> and
-<code class="language-plaintext highlighter-rouge">POLYGON</code> geometries into individual line segments.</p>
-<h2 id="required-r-packages">Required <strong>R</strong> packages</h2>
+<code class="language-plaintext highlighter-rouge">POLYGON</code> geometries into individual line segments.</p><h2 id="required-r-packages">Required <strong>R</strong> packages<a href="#required-r-packages" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Required R packages</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">library</span><span class="p">(</span><span class="n">sf</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">rnaturalearth</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">dplyr</span><span class="p">)</span><span class="w">
@@ -616,8 +615,7 @@ each polygon ring separately.</p>
       </span><span class="n">plot.margin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">margin</span><span class="p">(</span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span><span class="w">
     </span><span class="p">)</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span></code></pre></div></div>
-<h2 id="the-problem">The problem</h2>
+</span></code></pre></div></div><h2 id="the-problem">The problem<a href="#the-problem" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to The problem</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The <strong>sf</strong> package includes
 <a href="https://r-spatial.github.io/sf/reference/st_cast.html">st_cast()</a>, a powerful
 function that transforms geometries into other types of geometries (i.e.
@@ -674,8 +672,7 @@ function that transforms geometries into other types of geometries (i.e.
 <iframe class="chulapa-spotify d-block w-100 border-0 my-3 chulapa-rounded-lg" title="Hold the
 Line by Toto on Spotify" src="https://open.spotify.com/embed/track/4aVuWgvD0X63hcOCnZtNFA" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
 <p class="chulapa-spotify-link"><a class="text-reset" href="https://open.spotify.com/track/4aVuWgvD0X63hcOCnZtNFA">Open Hold the
-Line by Toto on Spotify</a></p>
-<h2 id="an-approach">An approach</h2>
+Line by Toto on Spotify</a></p><h2 id="an-approach">An approach<a href="#an-approach" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to An approach</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>One way to split a line is to create a <code class="language-plaintext highlighter-rouge">LINESTRING</code> for each pair of consecutive
 vertices. Here is the outline of mainland Spain before and after splitting.</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">test</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">ne_countries</span><span class="p">(</span><span class="n">country</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"spain"</span><span class="p">,</span><span class="w"> </span><span class="n">returnclass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sf"</span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
@@ -712,8 +709,7 @@ vertices. Here is the outline of mainland Spain before and after splitting.</p>
   </span><span class="n">facet_wrap</span><span class="p">(</span><span class="n">vars</span><span class="p">(</span><span class="n">stage</span><span class="p">),</span><span class="w"> </span><span class="n">nrow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
   </span><span class="n">labs</span><span class="p">(</span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"One boundary, many segments"</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/20190505_testspain-1.webp" alt="Two outlines of mainland Spain. The left panel shows a continuous line and the right panel uses alternating colors to reveal individual segments." width="100%" /></p>
-<h2 id="the-function-stdh_cast_substring">The function <code class="language-plaintext highlighter-rouge">stdh_cast_substring()</code></h2>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20190505_testspain-1.webp" alt="Two outlines of mainland Spain. The left panel shows a continuous line and the right panel uses alternating colors to reveal individual segments." width="100%" /></p><h2 id="the-function-stdh_cast_substring">The function <code class="language-plaintext highlighter-rouge">stdh_cast_substring()</code><a href="#the-function-stdh_cast_substring" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to The function stdh_cast_substring()</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>Finally, I wrapped the solution into a function and extended it a little bit:</p>
 <ul>
  <li>The input can be an <code class="language-plaintext highlighter-rouge">sf</code> or <code class="language-plaintext highlighter-rouge">sfc</code> object containing lines, polygons or both.

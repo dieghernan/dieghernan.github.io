@@ -563,8 +563,7 @@ distribution. How to map the data with the heavy-tailed distribution?
 <footer class="blockquote-footer text-right">
 Jiang (2013)
 </footer>
-</blockquote>
-<h2 id="abstract">Abstract</h2>
+</blockquote><h2 id="abstract">Abstract<a href="#abstract" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Abstract</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>This article explains how <code class="language-plaintext highlighter-rouge">classIntervals()</code> in <strong>classInt</strong> implements
 head/tail breaks (Jiang, 2013). A worked example follows the algorithm one
 iteration at a time. The case study compares head/tail breaks, Fisher–Jenks
@@ -576,8 +575,7 @@ and compares head/tail breaks with Fisher–Jenks and quantiles. The original
 publication date has been preserved.</p>
  <p>See also the <a href="https://r-spatial.github.io/classInt/articles/headtailsR.html"><strong>classInt</strong> package
 vignette</a>.</p>
-</div>
-<h2 id="introduction">Introduction</h2>
+</div><h2 id="introduction">Introduction<a href="#introduction" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Introduction</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p><strong>Head/tail breaks</strong> is a classification scheme introduced by Jiang (2013) for
 revealing hierarchies in data with many small values and a few large ones. The
 related <strong>ht-index</strong> summarizes how deeply this pattern recurs across scales
@@ -659,8 +657,7 @@ discussions of extreme events (Taleb, 2008).</p>
     </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Density"</span><span class="w">
   </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/20200405_charheavytail-2.webp" alt="Histogram of 1,000 simulated Pareto observations. Most values cluster near the lower end of the scale, while a long right tail extends beyond 500." width="100%" /></p>
-<h2 id="breaking-method">Breaking method</h2>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20200405_charheavytail-2.webp" alt="Histogram of 1,000 simulated Pareto observations. Most values cluster near the lower end of the scale, while a long right tail extends beyond 500." width="100%" /></p><h2 id="breaking-method">Breaking method<a href="#breaking-method" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Breaking method</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The method itself consists of a four-step process performed recursively until a
 stopping condition is satisfied. Given a vector of values \(v = (a_1, a_2,
 ..., a_n)\), the process can be described as follows:</p>
@@ -712,8 +709,7 @@ flowchart TD
 <p>Each iteration produces a new break at the arithmetic mean of the current
 sample. Once the stopping condition is met, the final set of breaks is obtained
 by collecting the successive means computed throughout the process:</p>
-\[breaks = (\mu_1, \mu_2, \mu_3, ..., \mu_k )\]
-<h2 id="step-by-step-example">Step-by-step example</h2>
+\[breaks = (\mu_1, \mu_2, \mu_3, ..., \mu_k )\]<h2 id="step-by-step-example">Step-by-step example<a href="#step-by-step-example" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Step-by-step example</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>Jiang (2019) summarizes the original procedure in this pseudocode<sup id="fnref:1"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>:</p>
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Recursive function Head/tail Breaks:
  Rank the input data from the largest to the smallest
@@ -871,8 +867,7 @@ iteration. That exceeds the 40% threshold and stops the loop.</p>
 </table>
 <p>The break vector includes the original minimum and maximum, plus the means
 computed during the iterations. Here the original data are <code class="language-plaintext highlighter-rouge">sample_par</code>, since
-<code class="language-plaintext highlighter-rouge">var</code> is replaced by the head inside the loop.</p>
-<h2 id="implementation-in-the-classint-package">Implementation in the <strong>classInt</strong> package</h2>
+<code class="language-plaintext highlighter-rouge">var</code> is replaced by the head inside the loop.</p><h2 id="implementation-in-the-classint-package">Implementation in the <strong>classInt</strong> package<a href="#implementation-in-the-classint-package" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Implementation in the classInt package</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The implementation in <code class="language-plaintext highlighter-rouge">classIntervals()</code> reproduces these results:</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Compare with classInt</span><span class="w">
 </span><span class="n">ht_sample_par</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">classIntervals</span><span class="p">(</span><span class="w">
@@ -986,8 +981,7 @@ higher thresholds let the algorithm continue for more iterations.</p>
 </span></code></pre></div></div>
 <p><img src="https://dieghernan.github.io/assets/img/blog/20200405_examplesimp-1.webp" alt="Four panels compare head/tail breaks thresholds of 0, 0.2, 0.4 and 1 against the empirical cumulative distribution of a Pareto sample. Higher thresholds produce more classes, with boundaries concentrated near the lower values." width="100%" /></p>
 <p>Even at <code class="language-plaintext highlighter-rouge">thr = 0</code>, the algorithm makes the initial split at the mean.
-Together with the minimum and maximum, this gives two classes.</p>
-<h2 id="case-study">Case study</h2>
+Together with the minimum and maximum, this gives two classes.</p><h2 id="case-study">Case study<a href="#case-study" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Case study</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>Jiang (2013) proposed head/tail breaks as a way to reveal the hierarchy in
 heavy-tailed data. Here we compare <code class="language-plaintext highlighter-rouge">headtails</code>, <code class="language-plaintext highlighter-rouge">fisher</code> (Fisher–Jenks) and
 <code class="language-plaintext highlighter-rouge">quantile</code> using <code class="language-plaintext highlighter-rouge">afcon</code> from <strong>spData</strong>. Each method uses the same number
@@ -1330,8 +1324,7 @@ in each of the other three panels.</p>
 Fisher–Jenks spreads the middle and lower values across more classes, which
 makes distinctions among countries in West Africa easier to see in this
 example. Quantiles keep class sizes similar. The choice depends on which part
-of the distribution the map needs to emphasize.</p>
-<h2 id="references">References</h2>
+of the distribution the map needs to emphasize.</p><h2 id="references">References<a href="#references" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to References</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <ul>
  <li>Anselin, L., &amp; O’Loughlin, J. (1992). Geography of international conflict and
 cooperation: Spatial dependence and regional context in Africa. In M. D. Ward
