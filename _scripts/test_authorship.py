@@ -23,14 +23,14 @@ class AuthorshipTests(unittest.TestCase):
     def test_home_exposes_the_canonical_personal_identity(self):
         cards = [item for item in parsed(SITE / "index.html")["items"] if "h-card" in item["type"]]
         card, = cards
-        self.assertEqual(card["properties"]["name"], ["Diego HH"])
+        self.assertEqual(card["properties"]["name"], ["dieghernan"])
         self.assertEqual(card["properties"]["uid"], [HOME])
         self.assertEqual(card["properties"]["url"][0], HOME)
 
     def test_articles_keep_their_own_author_identity(self):
         cases = [
-            ("202610_orange-peel/index.html", "Diego HH", HOME, HOME + "assets/img/site/avatar.png"),
-            ("202610_webmentions/index.html", "Diego HH", HOME, HOME + "assets/img/site/avatar.png"),
+            ("202610_orange-peel/index.html", "dieghernan", HOME, HOME + "assets/img/site/avatar.png"),
+            ("202610_webmentions/index.html", "dieghernan", HOME, HOME + "assets/img/site/avatar.png"),
             ("202203_Corona-timelapse/index.html", "Rodrigo Hernangómez", GUEST_URL, "https://github.com/rodrihgh.png"),
         ]
         for relative, name, url, photo in cases:
@@ -47,14 +47,14 @@ class AuthorshipTests(unittest.TestCase):
         for filename in ("rbloggers.xml", "rweekly.xml"):
             with self.subTest(feed=filename):
                 feed = ET.parse(SITE / filename).getroot()
-                self.assertEqual(feed.findtext("a:author/a:name", namespaces=ns), "Diego HH")
+                self.assertEqual(feed.findtext("a:author/a:name", namespaces=ns), "dieghernan")
                 self.assertEqual(feed.findtext("a:author/a:uri", namespaces=ns), HOME)
                 entries = feed.findall("a:entry", ns)
                 self.assertGreater(len(entries), 0)
                 for entry in entries:
                     name = entry.findtext("a:author/a:name", namespaces=ns)
                     expected = GUEST_URL if name == "Rodrigo Hernangómez" else HOME
-                    self.assertIn(name, ("Diego HH", "Rodrigo Hernangómez"))
+                    self.assertIn(name, ("dieghernan", "Rodrigo Hernangómez"))
                     self.assertEqual(entry.findtext("a:author/a:uri", namespaces=ns), expected)
 
     def test_all_blog_pages_declare_feed_and_entry_authors(self):
@@ -67,7 +67,7 @@ class AuthorshipTests(unittest.TestCase):
                 feed, = [item for item in parsed(path)["items"] if "h-feed" in item["type"]]
                 feed_author, = feed["properties"]["author"]
                 self.assertEqual(feed["properties"]["name"], ["Blog"])
-                self.assertEqual(feed_author["properties"]["name"], ["Diego HH"])
+                self.assertEqual(feed_author["properties"]["name"], ["dieghernan"])
                 self.assertEqual(feed_author["properties"]["url"], [HOME])
                 expected_url = HOME + path.relative_to(SITE).as_posix().removesuffix("index.html")
                 self.assertEqual(feed["properties"]["url"], [expected_url])
@@ -85,7 +85,7 @@ class AuthorshipTests(unittest.TestCase):
                         self.assertEqual(properties["url"], [GUEST_URL])
                         self.assertEqual(properties["photo"][0]["value"], "https://github.com/rodrihgh.png")
                     else:
-                        self.assertEqual(properties["name"], ["Diego HH"])
+                        self.assertEqual(properties["name"], ["dieghernan"])
                         self.assertEqual(properties["url"], [HOME])
                         self.assertEqual(properties["photo"][0]["value"], HOME + "assets/img/site/avatar.png")
         self.assertEqual(guest_entries, [HOME + "202203_Corona-timelapse/"])
