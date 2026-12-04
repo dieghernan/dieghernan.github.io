@@ -23,6 +23,7 @@ og_image_alt: >-
 syndication:
   - https://www.r-bloggers.com/2026/12/never-trust-a-map/
   - https://oneworldwithr.substack.com/p/never-trust-a-map
+  - https://dev.to/dieghernan/never-trust-a-map-2bbk
 tags:
   - maps
   - sf
