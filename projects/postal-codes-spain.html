@@ -6,7 +6,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa -->
     <!-- Repo: https://github.com/dieghernan/chulapa -->
-    <!-- Page build 2026-12-11 -->
+    <!-- Page build 2026-12-13 -->
     <!-- Jekyll Version 4.4.1 -->
     <!-- Google structured data -->
     <script type="application/ld+json">
@@ -474,7 +474,8 @@
 			</ul>
 			</div></div>
 </nav>
-			<div id="chulapa-content" tabindex="-1"></div><div class="h-entry d-flex flex-column flex-fill">
+			<div id="chulapa-content" tabindex="-1"></div>
+	<div class="h-entry d-flex flex-column flex-fill">
   <a class="u-url d-none" href="https://dieghernan.github.io/projects/postal-codes-spain">Invisible link to canonical for Microformats</a>
     <img class="u-photo u-featured d-none" src="https://dieghernan.github.io/assets/img/misc/postal-codes-spain.jpg" alt="Map of estimated postal code areas in Spain with prefix 28.">
   <a class="u-bridgy-fed d-none" href="https://fed.brid.gy/" hidden="from-humans">Invisible link for fed.brid.gy</a>
@@ -541,7 +542,7 @@
 <p><strong>Códigos postales de España</strong> provides estimated postal code areas for Spain,
 built from open address data from <a href="https://www.cartociudad.es/web/portal/">CartoCiudad</a>
 and administrative boundaries. Explore the results on interactive maps and
-download the data for use in <strong>R</strong>, <strong>Python</strong> or <strong>QGIS</strong>.</p><h2 id="background">Background<a href="#background" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Background</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+download the data for use in <strong>R</strong>, <strong>Python</strong> or <strong>QGIS</strong>.</p><h2 id="background" aria-label="Background">Background<a href="#background" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Background</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>Postal code polygons are useful for linking addresses and statistics to areas
 on a map. According to <a href="https://doi.org/10.12842/WPIVIE_0322">Goerlich (2022)</a>,
 the Correos polygons available through CartoCiudad stopped being offered for
@@ -553,13 +554,13 @@ which describes how to estimate postal areas from CartoCiudad addresses using
 GIS tools. This project applies the approach developed in
 <a href="https://www.uv.es/goerlich/Ivie/CodPost.html">Francisco José Goerlich’s 2022 work</a>,
 with its own choices for selecting addresses and handling areas without an
-assignment.</p><h2 id="maps-and-data">Maps and data<a href="#maps-and-data" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Maps and data</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+assignment.</p><h2 id="maps-and-data" aria-label="Maps and data">Maps and data<a href="#maps-and-data" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Maps and data</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The <a href="https://dieghernan.github.io/codigospostales/">project website</a> includes
 interactive maps and two GeoPackage downloads: a full version for spatial
 analysis and a simplified version for visualization. Both include postal code
 areas and administrative areas pending assignment.</p>
 <p>The data is shared under a
-<a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International license</a>.</p><h3 id="interactive-map">Interactive map<a href="#interactive-map" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Interactive map</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
+<a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International license</a>.</p><h3 id="interactive-map" aria-label="Interactive map">Interactive map<a href="#interactive-map" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Interactive map</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>Search for a postal code or address, select a two-digit prefix and compare the
 estimated areas with CartoCiudad. The viewer uses the simplified data and does
 not display areas pending assignment. Its controls are in Spanish.</p>
@@ -569,7 +570,7 @@ not display areas pending assignment. Its controls are in Spanish.</p>
 </p>
 <div class="embed-responsive embed-responsive-4by3 my-2 chulapa-rounded-lg border border-primary">
   <iframe class="embed-responsive-item" title="Interactive map of estimated postal code areas in Spain" src="https://dieghernan.github.io/codigospostales/visor/mapa/#prefix=28" allowfullscreen="" loading="lazy"></iframe>
-</div><h2 id="methodology">Methodology<a href="#methodology" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Methodology</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+</div><h2 id="methodology" aria-label="Methodology">Methodology<a href="#methodology" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Methodology</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>Following Goerlich’s approach, the workflow treats each separate component of
 an administrative area independently. When the selected addresses share a
 single postal code, it assigns that code to the whole component. When several
@@ -586,7 +587,7 @@ Goerlich and Pedro Pérez Vázquez.</p>
 <p>These are estimated areas, not official postal boundaries. Coverage depends on
 the source addresses and some areas remain unassigned. The
 <a href="https://github.com/dieghernan/codigospostales">repository</a> documents the sources,
-methodology, limitations and steps to reproduce the data.</p><h2 id="references">References<a href="#references" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to References</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+methodology, limitations and steps to reproduce the data.</p><h2 id="references" aria-label="References">References<a href="#references" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to References</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <ul>
  <li>Centro Nacional de Información Geográfica. (n.d.). <em>CartoCiudad</em>
 [Data set]. <a href="https://www.cartociudad.es/web/portal/">https://www.cartociudad.es/web/portal/</a></li>
@@ -691,18 +692,18 @@ postales de España con SIG y datos abiertos. <em>Nosolosig</em>.
              <nav class="card-group" aria-label="Random articles"><div class="card  border chulapa-related">
        <div class="card-body">
          <p class="card-title chulapa-headingfont">
-            <a href="https://dieghernan.github.io/202002_cartography1/" class="chulapa-text-body-color">
-              New features in the <strong>cartography</strong> package
+            <a href="https://dieghernan.github.io/201906_Beautiful2/" class="chulapa-text-body-color">
+              Beautiful maps with <strong>R</strong> (II): Fun with flags
             </a>
          </p>
            <p class="card-text">
-              <small>Vignette of the package expansion</small>
+              <small>Put a picture on your map</small>
            </p></div>
        <div class="card-footer bg-transparent">
             <small>
               <i class="far fa-calendar" aria-hidden="true"></i>
-              <time datetime="2020-02-17T00:00:00+01:00">
-                February 17, 2020
+              <time datetime="2019-06-18T00:00:00+02:00">
+                June 18, 2019
               </time>
             </small>
        </div>
@@ -710,18 +711,18 @@ postales de España con SIG y datos abiertos. <em>Nosolosig</em>.
      <div class="card ml-sm-1 border chulapa-related">
        <div class="card-body">
          <p class="card-title chulapa-headingfont">
-            <a href="https://dieghernan.github.io/202002_Brexit/" class="chulapa-text-body-color">
-              We’ll miss you, UK
+            <a href="https://dieghernan.github.io/projects/Country-Codes-and-International-Organizations/" class="chulapa-text-body-color">
+              Country codes &amp; organizations
             </a>
          </p>
            <p class="card-text">
-              <small>Brexit and the consequences</small>
+              <small>A database with geocodes</small>
            </p></div>
        <div class="card-footer bg-transparent">
             <small>
               <i class="far fa-calendar" aria-hidden="true"></i>
-              <time datetime="2020-02-06T00:00:00+01:00">
-                February 06, 2020
+              <time datetime="2019-04-11T00:00:00+02:00">
+                April 11, 2019
               </time>
             </small>
        </div>
@@ -729,18 +730,18 @@ postales de España con SIG y datos abiertos. <em>Nosolosig</em>.
      <div class="card ml-sm-1 border chulapa-related">
        <div class="card-body">
          <p class="card-title chulapa-headingfont">
-            <a href="https://dieghernan.github.io/202203_Corona-timelapse/" class="chulapa-text-body-color">
-              Corona timelapse
+            <a href="https://dieghernan.github.io/202602_geobounds/" class="chulapa-text-body-color">
+              Introducing <strong>geobounds</strong>
             </a>
          </p>
            <p class="card-text">
-              <small>Travel restrictions amidst the COVID crisis across time - a German perspective</small>
+              <small>Easy access to administrative boundaries from geoBoundaries</small>
            </p></div>
        <div class="card-footer bg-transparent">
             <small>
               <i class="far fa-calendar" aria-hidden="true"></i>
-              <time datetime="2022-03-14T00:00:00+01:00">
-                March 14, 2022
+              <time datetime="2026-02-12T00:00:00+01:00">
+                February 12, 2026
               </time>
             </small>
        </div>

@@ -6,7 +6,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa -->
     <!-- Repo: https://github.com/dieghernan/chulapa -->
-    <!-- Page build 2026-12-11 -->
+    <!-- Page build 2026-12-13 -->
     <!-- Jekyll Version 4.4.1 -->
     <!-- Google structured data -->
     <script type="application/ld+json">
@@ -493,7 +493,8 @@
 			</ul>
 			</div></div>
 </nav>
-			<div id="chulapa-content" tabindex="-1"></div><div class="h-entry d-flex flex-column flex-fill">
+			<div id="chulapa-content" tabindex="-1"></div>
+	<div class="h-entry d-flex flex-column flex-fill">
   <a class="u-url d-none" href="https://dieghernan.github.io/202510_mapping-antarctica/">Invisible link to canonical for Microformats</a>
     <img class="u-photo u-featured d-none" src="https://dieghernan.github.io/assets/img/blog/202510_good_pol-1.webp" alt="South Pole-centered map of Antarctica after removing the polygon artifact. The landmass is continuous across the previously affected area.">
   <a class="u-bridgy-fed d-none" href="https://fed.brid.gy/" hidden="from-humans">Invisible link for fed.brid.gy</a>
@@ -545,7 +546,7 @@
 					<div class="col text-lg-center"><address class="d-inline d-lg-block mr-2 mx-lg-auto mb-lg-2 small chulapa-links-hover-only">
 						  <a class="pr-lg-0 p-region" href="https://www.google.com/maps/search/?api=1&query=Madrid%2C+Spain">
 						    <i class="fas fa-map-marker-alt fa-lg mr-1" aria-hidden="true"></i>Madrid, Spain</a>
-						</address><div class="d-inline my-1 mx-lg-0 chulapa-links-hover-only"><a class="mr-2 mx-lg-1 u-url" rel="me" href="https://x.com/dhernangomez" title="My Twitter/X" aria-label="My Twitter/X" ><i class="fab fa-square-x-twitter fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" rel="me" href="https://fosstodon.org/@dhernangomez" title="My Mastodon" aria-label="My Mastodon" ><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" rel="me" href="https://bsky.app/profile/dieghernan.bsky.social" title="My Bluesky" aria-label="My Bluesky" ><i class="fa-brands fa-square-bluesky fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" rel="me" href="https://github.com/dieghernan/" title="My GitHub" aria-label="My GitHub" ><i class="fab fa-github fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" rel="me" href="https://orcid.org/0000-0001-8457-4658" title="My Orcid" aria-label="My Orcid" ><i class="fa-brands fa-orcid fa-lg" aria-hidden="true"></i></a></div></div>
+						</address><div class="d-inline my-1 mx-lg-0 chulapa-links-hover-only"><a class="mr-2 mx-lg-1 u-url" href="https://x.com/dhernangomez" title="My Twitter/X" aria-label="My Twitter/X" ><i class="fab fa-square-x-twitter fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" href="https://fosstodon.org/@dhernangomez" title="My Mastodon" aria-label="My Mastodon" ><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" href="https://bsky.app/profile/dieghernan.bsky.social" title="My Bluesky" aria-label="My Bluesky" ><i class="fa-brands fa-square-bluesky fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" href="https://github.com/dieghernan/" title="My GitHub" aria-label="My GitHub" ><i class="fab fa-github fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" href="https://orcid.org/0000-0001-8457-4658" title="My Orcid" aria-label="My Orcid" ><i class="fa-brands fa-orcid fa-lg" aria-hidden="true"></i></a></div></div>
 				</div>
 				</div>
 </aside>
@@ -623,7 +624,7 @@ and produce clean orthographic maps.</p>
       </span><span class="n">plot.margin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">margin</span><span class="p">(</span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span><span class="w">
     </span><span class="p">)</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span></code></pre></div></div><h2 id="fixing-the-geometry">Fixing the geometry<a href="#fixing-the-geometry" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Fixing the geometry</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+</span></code></pre></div></div><h2 id="fixing-the-geometry" aria-label="Fixing the geometry">Fixing the geometry<a href="#fixing-the-geometry" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Fixing the geometry</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>First, we retrieve the Antarctic geometry from GISCO and transform it to an
 orthographic projection centered on the South Pole.</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">antarct</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">gisco_get_countries</span><span class="p">(</span><span class="n">year</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2024</span><span class="p">,</span><span class="w"> </span><span class="n">resolution</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">country</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ATA"</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w">
@@ -647,9 +648,9 @@ it by applying a 2-meter buffer:</p>
 </span><span class="n">ggplot</span><span class="p">(</span><span class="n">antarctica_fixed</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
   </span><span class="n">geom_sf</span><span class="p">(</span><span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"lightblue"</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/202510_good_pol-1.webp" alt="South Pole-centered map of Antarctica after removing the polygon artifact. The landmass is continuous across the previously affected area." width="100%" /></p><h2 id="plotting-examples">Plotting examples<a href="#plotting-examples" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Plotting examples</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+<p><img src="https://dieghernan.github.io/assets/img/blog/202510_good_pol-1.webp" alt="South Pole-centered map of Antarctica after removing the polygon artifact. The landmass is continuous across the previously affected area." width="100%" /></p><h2 id="plotting-examples" aria-label="Plotting examples">Plotting examples<a href="#plotting-examples" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Plotting examples</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>With the corrected geometry, we can draw the maps. Below are a few examples
-based on proposed Antarctic flag designs.</p><h3 id="graham-bartrams-proposal-1996">Graham Bartram’s proposal (1996)<a href="#graham-bartrams-proposal-1996" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Graham Bartram’s proposal (1996)</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
+based on proposed Antarctic flag designs.</p><h3 id="graham-bartrams-proposal-1996" aria-label="Graham Bartram’s proposal (1996)">Graham Bartram’s proposal (1996)<a href="#graham-bartrams-proposal-1996" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Graham Bartram’s proposal (1996)</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>A simple rendition of Bartram’s original concept:</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">bbox</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">st_bbox</span><span class="p">(</span><span class="n">antarctica_fixed</span><span class="p">)</span><span class="w"> </span><span class="c1"># For limits on the panel</span><span class="w">
 
@@ -668,7 +669,7 @@ based on proposed Antarctic flag designs.</p><h3 id="graham-bartrams-proposal-19
     </span><span class="n">ylim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">bbox</span><span class="p">[</span><span class="nf">c</span><span class="p">(</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">)])</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1.4</span><span class="w">
   </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/202510_bartram-1.webp" alt="Antarctic flag design with a white silhouette of the continent on a blue background." width="100%" /></p><h3 id="emblem-of-the-antarctic-treaty">Emblem of the Antarctic Treaty<a href="#emblem-of-the-antarctic-treaty" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Emblem of the Antarctic Treaty</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
+<p><img src="https://dieghernan.github.io/assets/img/blog/202510_bartram-1.webp" alt="Antarctic flag design with a white silhouette of the continent on a blue background." width="100%" /></p><h3 id="emblem-of-the-antarctic-treaty" aria-label="Emblem of the Antarctic Treaty">Emblem of the Antarctic Treaty<a href="#emblem-of-the-antarctic-treaty" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Emblem of the Antarctic Treaty</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>This example uses graticules to create a concentric “bullseye” pattern around
 Antarctica. Generating such graticules and merging meridians requires a few
 extra steps to avoid small gaps near the pole.</p>
@@ -740,7 +741,7 @@ pattern.</p>
   </span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
   </span><span class="n">labs</span><span class="p">(</span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Emblem of the Antarctic Treaty"</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/202510_treaty2-1.webp" alt="Antarctic Treaty emblem with a white Antarctic silhouette and polar coordinate grid on a dark blue background." width="100%" /></p><h3 id="bartrams-redesigned-antarctic-flag">Bartram’s redesigned Antarctic flag<a href="#bartrams-redesigned-antarctic-flag" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Bartram’s redesigned Antarctic flag</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
+<p><img src="https://dieghernan.github.io/assets/img/blog/202510_treaty2-1.webp" alt="Antarctic Treaty emblem with a white Antarctic silhouette and polar coordinate grid on a dark blue background." width="100%" /></p><h3 id="bartrams-redesigned-antarctic-flag" aria-label="Bartram’s redesigned Antarctic flag">Bartram’s redesigned Antarctic flag<a href="#bartrams-redesigned-antarctic-flag" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Bartram’s redesigned Antarctic flag</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
 <p>In 2024, Graham Bartram revealed a new version of his original flag as part of a
 global campaign to raise awareness about the growing problem of microplastic
 pollution. The new design keeps the familiar white outline of Antarctica but

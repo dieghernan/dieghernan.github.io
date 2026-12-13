@@ -6,7 +6,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa -->
     <!-- Repo: https://github.com/dieghernan/chulapa -->
-    <!-- Page build 2026-12-11 -->
+    <!-- Page build 2026-12-13 -->
     <!-- Jekyll Version 4.4.1 -->
     <!-- Google structured data -->
     <script type="application/ld+json">
@@ -507,7 +507,8 @@
 			</ul>
 			</div></div>
 </nav>
-			<div id="chulapa-content" tabindex="-1"></div><div class="h-entry d-flex flex-column flex-fill">
+			<div id="chulapa-content" tabindex="-1"></div>
+	<div class="h-entry d-flex flex-column flex-fill">
   <a class="u-url d-none" href="https://dieghernan.github.io/202210_tidyterra-hillshade/">Invisible link to canonical for Microformats</a>
     <img class="u-photo u-featured d-none" src="https://dieghernan.github.io/assets/img/blog/20221017-6-finalplot-1.webp" alt="Relief map of Romania with elevation colors and hillshade highlighting the Carpathian arc, accompanied by an altitude legend.">
   <a class="u-bridgy-fed d-none" href="https://fed.brid.gy/" hidden="from-humans">Invisible link for fed.brid.gy</a>
@@ -559,7 +560,7 @@
 					<div class="col text-lg-center"><address class="d-inline d-lg-block mr-2 mx-lg-auto mb-lg-2 small chulapa-links-hover-only">
 						  <a class="pr-lg-0 p-region" href="https://www.google.com/maps/search/?api=1&query=Madrid%2C+Spain">
 						    <i class="fas fa-map-marker-alt fa-lg mr-1" aria-hidden="true"></i>Madrid, Spain</a>
-						</address><div class="d-inline my-1 mx-lg-0 chulapa-links-hover-only"><a class="mr-2 mx-lg-1 u-url" rel="me" href="https://x.com/dhernangomez" title="My Twitter/X" aria-label="My Twitter/X" ><i class="fab fa-square-x-twitter fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" rel="me" href="https://fosstodon.org/@dhernangomez" title="My Mastodon" aria-label="My Mastodon" ><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" rel="me" href="https://bsky.app/profile/dieghernan.bsky.social" title="My Bluesky" aria-label="My Bluesky" ><i class="fa-brands fa-square-bluesky fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" rel="me" href="https://github.com/dieghernan/" title="My GitHub" aria-label="My GitHub" ><i class="fab fa-github fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" rel="me" href="https://orcid.org/0000-0001-8457-4658" title="My Orcid" aria-label="My Orcid" ><i class="fa-brands fa-orcid fa-lg" aria-hidden="true"></i></a></div></div>
+						</address><div class="d-inline my-1 mx-lg-0 chulapa-links-hover-only"><a class="mr-2 mx-lg-1 u-url" href="https://x.com/dhernangomez" title="My Twitter/X" aria-label="My Twitter/X" ><i class="fab fa-square-x-twitter fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" href="https://fosstodon.org/@dhernangomez" title="My Mastodon" aria-label="My Mastodon" ><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" href="https://bsky.app/profile/dieghernan.bsky.social" title="My Bluesky" aria-label="My Bluesky" ><i class="fa-brands fa-square-bluesky fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" href="https://github.com/dieghernan/" title="My GitHub" aria-label="My GitHub" ><i class="fab fa-github fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" href="https://orcid.org/0000-0001-8457-4658" title="My Orcid" aria-label="My Orcid" ><i class="fa-brands fa-orcid fa-lg" aria-hidden="true"></i></a></div></div>
 				</div>
 				</div>
 </aside>
@@ -629,7 +630,7 @@ produce these types of maps.</p>
 <a href="https://dominicroye.github.io/blog/hillshade-effect/">post</a> on creating shadow
 effects on map reliefs. In this first post of the series, I replicate that
 technique with a slight variation (e.g. not making use of <strong>ggnewscale</strong>) and
-discuss the potential choice of a color palette for this kind of map.</p><h2 id="libraries">Libraries<a href="#libraries" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Libraries</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+discuss the potential choice of a color palette for this kind of map.</p><h2 id="libraries" aria-label="Libraries">Libraries<a href="#libraries" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Libraries</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>I will use the following libraries:</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">## Libraries</span><span class="w">
 
@@ -678,7 +679,7 @@ discuss the potential choice of a color palette for this kind of map.</p><h2 id=
     </span><span class="n">strip.text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">element_text</span><span class="p">(</span><span class="n">family</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">map_title</span><span class="p">,</span><span class="w"> </span><span class="n">face</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"bold"</span><span class="p">),</span><span class="w">
     </span><span class="n">plot.margin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">margin</span><span class="p">(</span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span><span class="w">
   </span><span class="p">)</span><span class="w">
-</span></code></pre></div></div><h2 id="get-the-data">Get the data<a href="#get-the-data" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Get the data</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+</span></code></pre></div></div><h2 id="get-the-data" aria-label="Get the data">Get the data<a href="#get-the-data" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Get the data</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The first step is to get the altitude data. I use the <strong>geodata</strong> package for
 simplicity, but you can also use <strong>elevatr</strong>, which is much more comprehensive.
 However, <strong>elevatr</strong> produces the result as a <code class="language-plaintext highlighter-rouge">RasterLayer</code>, so you would need
@@ -724,7 +725,7 @@ to convert the object to <code class="language-plaintext highlighter-rouge">Spat
   </span><span class="n">facet_wrap</span><span class="p">(</span><span class="n">vars</span><span class="p">(</span><span class="n">lyr</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w">
   </span><span class="n">example_theme</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/20221017-1-autoplot-1.webp" alt="Elevation map of Romania. Colors represent altitude and highlight the arc of the Carpathian Mountains." width="100%" /></p><h2 id="hillshading">Hillshading<a href="#hillshading" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Hillshading</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20221017-1-autoplot-1.webp" alt="Elevation map of Romania. Colors represent altitude and highlight the arc of the Carpathian Mountains." width="100%" /></p><h2 id="hillshading" aria-label="Hillshading">Hillshading<a href="#hillshading" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Hillshading</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The next step is to calculate the hillshade. Royé has a very detailed discussion
 <a href="https://dominicroye.github.io/blog/hillshade-effect/#calculate-the-hillshade">here</a>,
 so I would not go into details. Basically what we want to create is a layer that
@@ -802,7 +803,7 @@ number of cells are the same.</p>
 
 </span><span class="n">hill_plot</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/20221017-3-hillalt-1.webp" alt="Alternative grayscale hillshade map of Romania, showing terrain relief with a different shading calculation." width="100%" /></p><h2 id="selecting-colors">Selecting colors<a href="#selecting-colors" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Selecting colors</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20221017-3-hillalt-1.webp" alt="Alternative grayscale hillshade map of Romania, showing terrain relief with a different shading calculation." width="100%" /></p><h2 id="selecting-colors" aria-label="Selecting colors">Selecting colors<a href="#selecting-colors" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Selecting colors</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The selection of colors for elevation maps is a key aspect when designing this
 kind of visualization since colors can be confused with environmental phenomena
 (Patterson and Jenny, 2011). For example, by convention green colors are
@@ -894,33 +895,33 @@ extra touch rounding up and down the range of values to the nearest 500.</p>
 </span></code></pre></div></div>
 <div class="chulapa-masonry m-2" data-photoswipe-gallery="masonry"><div itemscope="" itemtype="https://schema.org/ImageObject">
 <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-1.webp" aria-label="View image 1">
-  <img loading="lazy" class="chulapa-masonry-brick" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-1.webp" alt="Masonry Item #1" itemprop="contentUrl" />
+  <img loading="lazy" class="chulapa-masonry-brick" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-1.webp" alt="" itemprop="contentUrl" />
 </a>
  </div><div itemscope="" itemtype="https://schema.org/ImageObject">
 <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-2.webp" aria-label="View image 2">
-  <img loading="lazy" class="chulapa-masonry-brick" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-2.webp" alt="Masonry Item #2" itemprop="contentUrl" />
+  <img loading="lazy" class="chulapa-masonry-brick" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-2.webp" alt="" itemprop="contentUrl" />
 </a>
  </div><div itemscope="" itemtype="https://schema.org/ImageObject">
 <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-3.webp" aria-label="View image 3">
-  <img loading="lazy" class="chulapa-masonry-brick" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-3.webp" alt="Masonry Item #3" itemprop="contentUrl" />
+  <img loading="lazy" class="chulapa-masonry-brick" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-3.webp" alt="" itemprop="contentUrl" />
 </a>
  </div><div itemscope="" itemtype="https://schema.org/ImageObject">
 <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-4.webp" aria-label="View image 4">
-  <img loading="lazy" class="chulapa-masonry-brick" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-4.webp" alt="Masonry Item #4" itemprop="contentUrl" />
+  <img loading="lazy" class="chulapa-masonry-brick" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-4.webp" alt="" itemprop="contentUrl" />
 </a>
  </div><div itemscope="" itemtype="https://schema.org/ImageObject">
 <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-5.webp" aria-label="View image 5">
-  <img loading="lazy" class="chulapa-masonry-brick" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-5.webp" alt="Masonry Item #5" itemprop="contentUrl" />
+  <img loading="lazy" class="chulapa-masonry-brick" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-5.webp" alt="" itemprop="contentUrl" />
 </a>
  </div><div itemscope="" itemtype="https://schema.org/ImageObject">
 <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-6.webp" aria-label="View image 6">
-  <img loading="lazy" class="chulapa-masonry-brick" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-6.webp" alt="Masonry Item #6" itemprop="contentUrl" />
+  <img loading="lazy" class="chulapa-masonry-brick" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-6.webp" alt="" itemprop="contentUrl" />
 </a>
  </div></div>
 <p>I finally selected for my plot the <code class="language-plaintext highlighter-rouge">"dem_poster"</code> palette, but this is
 completely a personal choice. You should select the palette you feel more
 comfortable with. See the full range of color palettes provided by <strong>tidyterra</strong>
-<a href="https://dieghernan.github.io/tidyterra/articles/palettes.html">here</a>.</p><h2 id="final-plot">Final plot<a href="#final-plot" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Final plot</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+<a href="https://dieghernan.github.io/tidyterra/articles/palettes.html">here</a>.</p><h2 id="final-plot" aria-label="Final plot">Final plot<a href="#final-plot" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Final plot</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>We can combine the elevation colors and hillshade with a multiply blend. This
 preserves more of the elevation palette’s saturation than the original overlay,
 which used <code class="language-plaintext highlighter-rouge">alpha = 0.4</code>. The hillshade darkens the colors to reveal the
@@ -1024,7 +1025,7 @@ used by <strong>ggblend</strong>.</p>
 </span></code></pre></div></div>
 <p><img src="https://dieghernan.github.io/assets/img/blog/20221017-6-finalplot-1.webp" alt="Relief map of Romania with elevation colors and hillshade highlighting the Carpathian arc, accompanied by an altitude legend." width="100%" /></p>
 <iframe class="chulapa-spotify d-block w-100 border-0 my-3 chulapa-rounded-lg" title="High by Lighthouse Family on Spotify" src="https://open.spotify.com/embed/track/1KP6ieHBqTmEjqLy75gAEn" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-<p class="chulapa-spotify-link"><a class="text-reset" href="https://open.spotify.com/track/1KP6ieHBqTmEjqLy75gAEn">Open High by Lighthouse Family on Spotify</a></p><h2 id="references">References<a href="#references" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to References</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+<p class="chulapa-spotify-link"><a class="text-reset" href="https://open.spotify.com/track/1KP6ieHBqTmEjqLy75gAEn">Open High by Lighthouse Family on Spotify</a></p><h2 id="references" aria-label="References">References<a href="#references" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to References</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <ul>
  <li>Grossenbacher, T. (2019, April 19). Bivariate maps with ggplot2 and sf. <em>Timo
 Grossenbacher</em>.

@@ -6,7 +6,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa -->
     <!-- Repo: https://github.com/dieghernan/chulapa -->
-    <!-- Page build 2026-12-11 -->
+    <!-- Page build 2026-12-13 -->
     <!-- Jekyll Version 4.4.1 -->
     <!-- Google structured data -->
     <script type="application/ld+json">
@@ -477,7 +477,8 @@
 			</ul>
 			</div></div>
 </nav>
-			<div id="chulapa-content" tabindex="-1"></div><div class="h-entry d-flex flex-column flex-fill">
+			<div id="chulapa-content" tabindex="-1"></div>
+	<div class="h-entry d-flex flex-column flex-fill">
   <a class="u-url d-none" href="https://dieghernan.github.io/201904_Using-CountryCodes/">Invisible link to canonical for Microformats</a>
     <img class="u-photo u-featured d-none" src="https://dieghernan.github.io/assets/img/blog/20190427_mapfin-1.webp" alt="World map distinguishing Commonwealth member countries, their dependencies and other countries. Small island states are marked with circles.">
   <a class="u-bridgy-fed d-none" href="https://fed.brid.gy/" hidden="from-humans">Invisible link for fed.brid.gy</a>
@@ -527,7 +528,7 @@
 					<div class="col text-lg-center"><address class="d-inline d-lg-block mr-2 mx-lg-auto mb-lg-2 small chulapa-links-hover-only">
 						  <a class="pr-lg-0 p-region" href="https://www.google.com/maps/search/?api=1&query=Madrid%2C+Spain">
 						    <i class="fas fa-map-marker-alt fa-lg mr-1" aria-hidden="true"></i>Madrid, Spain</a>
-						</address><div class="d-inline my-1 mx-lg-0 chulapa-links-hover-only"><a class="mr-2 mx-lg-1 u-url" rel="me" href="https://x.com/dhernangomez" title="My Twitter/X" aria-label="My Twitter/X" ><i class="fab fa-square-x-twitter fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" rel="me" href="https://fosstodon.org/@dhernangomez" title="My Mastodon" aria-label="My Mastodon" ><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" rel="me" href="https://bsky.app/profile/dieghernan.bsky.social" title="My Bluesky" aria-label="My Bluesky" ><i class="fa-brands fa-square-bluesky fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" rel="me" href="https://github.com/dieghernan/" title="My GitHub" aria-label="My GitHub" ><i class="fab fa-github fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" rel="me" href="https://orcid.org/0000-0001-8457-4658" title="My Orcid" aria-label="My Orcid" ><i class="fa-brands fa-orcid fa-lg" aria-hidden="true"></i></a></div></div>
+						</address><div class="d-inline my-1 mx-lg-0 chulapa-links-hover-only"><a class="mr-2 mx-lg-1 u-url" href="https://x.com/dhernangomez" title="My Twitter/X" aria-label="My Twitter/X" ><i class="fab fa-square-x-twitter fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" href="https://fosstodon.org/@dhernangomez" title="My Mastodon" aria-label="My Mastodon" ><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" href="https://bsky.app/profile/dieghernan.bsky.social" title="My Bluesky" aria-label="My Bluesky" ><i class="fa-brands fa-square-bluesky fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" href="https://github.com/dieghernan/" title="My GitHub" aria-label="My GitHub" ><i class="fab fa-github fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" href="https://orcid.org/0000-0001-8457-4658" title="My Orcid" aria-label="My Orcid" ><i class="fa-brands fa-orcid fa-lg" aria-hidden="true"></i></a></div></div>
 				</div>
 				</div>
 </aside>
@@ -548,12 +549,12 @@
 	</div>
        <div class="e-content"><p>This vignette shows how to use the database provided in the GitHub project
 <a href="https://dieghernan.github.io/projects/countrycodes/">Country Codes and International Organizations &amp; Groups</a>
-with the <strong>sf</strong> package in <strong>R</strong>.</p><h2 id="required-r-packages">Required <strong>R</strong> packages<a href="#required-r-packages" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Required R packages</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+with the <strong>sf</strong> package in <strong>R</strong>.</p><h2 id="required-r-packages" aria-label="Required R packages">Required <strong>R</strong> packages<a href="#required-r-packages" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Required R packages</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">library</span><span class="p">(</span><span class="n">sf</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">jsonlite</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">rnaturalearth</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">dplyr</span><span class="p">)</span><span class="w">
-</span></code></pre></div></div><h2 id="reading-the-data">Reading the data<a href="#reading-the-data" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Reading the data</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+</span></code></pre></div></div><h2 id="reading-the-data" aria-label="Reading the data">Reading the data<a href="#reading-the-data" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Reading the data</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>The first step is to read the provided database (in this example, the <code class="language-plaintext highlighter-rouge">json</code>
 file) and extract one international organization. In this example, we will plot
 the <a href="https://en.wikipedia.org/wiki/Commonwealth_of_Nations">Commonwealth of Nations</a>.</p>
@@ -694,7 +695,7 @@ of each country.</p>
      <td style="text-align: left">member</td>
    </tr>
  </tbody>
-</table><h2 id="replacing-the-data-on-a-map">Replacing the data on a map<a href="#replacing-the-data-on-a-map" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Replacing the data on a map</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+</table><h2 id="replacing-the-data-on-a-map" aria-label="Replacing the data on a map">Replacing the data on a map<a href="#replacing-the-data-on-a-map" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Replacing the data on a map</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>In this example the <strong>rnaturalearth</strong> package is used for retrieving an <code class="language-plaintext highlighter-rouge">sf</code>
 object. The code below replaces the <code class="language-plaintext highlighter-rouge">data.frame</code> part of the <code class="language-plaintext highlighter-rouge">sf</code> object with
 the dedicated database.</p>
@@ -722,7 +723,7 @@ the dedicated database.</p>
   </span><span class="p">)</span><span class="w">
 </span><span class="n">tiny</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">left_join</span><span class="p">(</span><span class="n">tiny</span><span class="p">,</span><span class="w"> </span><span class="n">ISOCommon</span><span class="p">)</span><span class="w">
 </span><span class="n">tiny</span><span class="o">$</span><span class="n">C</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">coalesce</span><span class="p">(</span><span class="n">tiny</span><span class="o">$</span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="n">tiny</span><span class="o">$</span><span class="n">C_sov</span><span class="p">)</span><span class="w">
-</span></code></pre></div></div><h2 id="plotting-a-map-wikipedia-style">Plotting a map: Wikipedia style<a href="#plotting-a-map-wikipedia-style" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Plotting a map: Wikipedia style</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+</span></code></pre></div></div><h2 id="plotting-a-map-wikipedia-style" aria-label="Plotting a map: Wikipedia style">Plotting a map: Wikipedia style<a href="#plotting-a-map-wikipedia-style" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Plotting a map: Wikipedia style</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>Now we will try to plot a map resembling the one presented in the
 <a href="https://en.wikipedia.org/wiki/Commonwealth_of_Nations">Wikipedia page</a> for the
 Commonwealth.</p>
