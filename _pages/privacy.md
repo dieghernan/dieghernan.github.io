@@ -15,7 +15,7 @@ what the site collects, which services are involved and what you can do about
 it.
 
 You can reach me about privacy at
-[diego.hernangomezherrero@gmail.com](mailto:diego.hernangomezherrero@gmail.com).
+[dev.dieghernan@gmail.com](mailto:dev.dieghernan@gmail.com).
 
 ## The short version
 
