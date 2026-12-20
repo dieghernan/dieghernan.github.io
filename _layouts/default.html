@@ -63,6 +63,9 @@ header_in_content: true
         {% if page.show_kofi %}
           {% include custom/kofi.html %}
         {% endif %}
+        {% if page.show_newsletter and is_feed != true %}
+          {% include custom/newsletter.html %}
+        {% endif %}
       </{% if is_feed %}div{% else %}article{% endif %}>
     </div>
     {% include custom/syndication.html %}
