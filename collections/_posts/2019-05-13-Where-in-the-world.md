@@ -8,17 +8,17 @@ tags:
   - rspatial
   - rstats
   - music
-header_img: https://dieghernan.github.io/assets/img/blog/201905_Where-in-the-world.webp
+header_image: https://dieghernan.github.io/assets/img/blog/201905_Where-in-the-world.webp
 leafletmap: true
 always_allow_html: true
 output:
   md_document:
     variant: gfm
     preserve_yaml: true
-og_image_width: 741
-og_image_height: 370
-og_image_type: "image/webp"
-og_image_alt: "Dark world map with green routes connecting Spain to destinations marked by blue circles."
+social_image_width: 741
+social_image_height: 370
+social_image_type: "image/webp"
+social_image_alt: "Dark world map with green routes connecting Spain to destinations marked by blue circles."
 description: >-
   Explore the places I've flown to on an interactive Leaflet map.
 ---

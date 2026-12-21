@@ -1,6 +1,6 @@
 ---
 title: TextWatch Clima
-subtitle: A Pebble <i class="fas fa-skull-crossbones"></i> project
+subtitle: A Pebble <i class="bi bi-sign-dead-end" aria-hidden="true"></i> project
 excerpt: TextWatch Clima upgrades the classic TextWatch watch face by adding a set of new capabilities.
 tags:
   - discontinued
@@ -10,16 +10,16 @@ tags:
   - javascript
   - project
 date: 2017-02-16
-header_img: https://raw.githubusercontent.com/dieghernan/TextWatchClima/master/store/BannerRound.png
+header_image: https://raw.githubusercontent.com/dieghernan/TextWatchClima/master/store/BannerRound.png
 project_links:
   - url: https://dieghernan.github.io/TextWatchClima/
-    icon: fas fa-external-link-alt
+    icon: bi bi-box-arrow-up-right
     label: Visit the website
   - url: https://github.com/dieghernan/TextWatchClima
-    icon: fab fa-github
+    icon: bi bi-github
     label: See on GitHub
 permalink: /projects/TextWatchClima/
-og_image_alt: "TextWatch Clima watch face displaying the time in words on Pebble Time Round."
+social_image_alt: "TextWatch Clima watch face displaying the time in words on Pebble Time Round."
 description: >-
   TextWatch Clima upgrades the classic TextWatch watch face by adding a set of
   new capabilities.

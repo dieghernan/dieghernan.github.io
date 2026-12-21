@@ -24,12 +24,12 @@ tags:
   - rstats
   - music
   - r_bloggers
-header_img: https://dieghernan.github.io/assets/img/blog/202610_goode-map-1.webp
-og_image: https://dieghernan.github.io/assets/img/blog/202610_goode-map-1.webp
-og_image_width: 2100
-og_image_height: 1136
-og_image_type: "image/webp"
-og_image_alt: >-
+header_image: https://dieghernan.github.io/assets/img/blog/202610_goode-map-1.webp
+social_image: https://dieghernan.github.io/assets/img/blog/202610_goode-map-1.webp
+social_image_width: 2100
+social_image_height: 1136
+social_image_type: "image/webp"
+social_image_alt: >-
   World map with orange coastlines and graticules in the interrupted Goode
   homolosine projection, resembling a flattened orange peel.
 output:

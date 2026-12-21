@@ -30,11 +30,11 @@ output:
   md_document:
     variant: gfm
     preserve_yaml: yes
-header_img: "https://dieghernan.github.io/assets/img/blog/20220501_joyplots-1.webp"
-og_image_width: 2286
-og_image_height: 2400
-og_image_type: "image/webp"
-og_image_alt: >-
+header_image: "https://dieghernan.github.io/assets/img/blog/20220501_joyplots-1.webp"
+social_image_width: 2286
+social_image_height: 2400
+social_image_type: "image/webp"
+social_image_alt: >-
   Black poster with white elevation ridgelines forming the outline of Spain
   and the words Spain and Unknown Pleasures.
 ---

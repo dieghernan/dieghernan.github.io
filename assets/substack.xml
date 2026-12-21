@@ -2,7 +2,7 @@
 layout: null
 permalink: /substack.xml
 ---
-{%- assign og_image = site.og_image | default: site.author.avatar | default: site.github.owner_gravatar_url -%}
+{%- assign og_image = site.social_image | default: site.author.avatar | default: site.github.owner_gravatar_url -%}
 {%- include snippets/feed-entries.html -%}
 {%- include snippets/feed-updated.html -%}
 {%- assign feed_title_html = site.title | default: site.github.repository_name | default: "Recent entries" | markdownify -%}
@@ -51,7 +51,7 @@ permalink: /substack.xml
   {%- endif -%}
   {%- assign title_html = document.title | markdownify -%}
   {%- include snippets/feed-plain-text.html html=title_html -%}
-  {%- assign entry_image = document.og_image | default: document.header_img -%}
+  {%- assign entry_image = document.social_image | default: document.header_image -%}
   {%- assign entry_tags = document.tags | sort -%}
   {%- assign entry_base = canonical_path | absolute_url | uri_escape -%}
   {%- capture item_html -%}

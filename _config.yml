@@ -1,6 +1,5 @@
-# Chulapa configuration for One World
-# Sections follow https://dieghernan.github.io/chulapa/docs/02-config
-# Only configured site options are listed here.
+# Chulapa 2 configuration for One World
+# https://dieghernan.github.io/chulapa2/docs/configuration
 
 # Installation
 github:
@@ -8,7 +7,7 @@ github:
 remote_theme: dieghernan/chulapa2
 
 # A. Site settings/SEO
-locale: en-US
+lang: en-US
 title: One World
 subtitle: R packages, maps and open-source projects
 # chulapa2 defaults to "·"; keep chulapa's separator so page titles do not change.
@@ -20,13 +19,13 @@ repository: dieghernan/dieghernan.github.io
 timezone: Europe/Madrid
 
 # A.1. SEO and author
-og_image: /assets/img/site/social-preview.jpg
-og_image_alt: One World. R packages, maps and open-source projects by dieghernan,
-  with a raster map in magenta, orange, yellow and turquoise.
-og_image_width: 1200
-og_image_height: 630
-og_image_type: image/jpeg
-twitter_site: dhernangomez
+social_image: /assets/img/site/social-preview.jpg
+social_image_alt: One World. R packages, maps and open-source projects by
+  dieghernan, with a raster map in magenta, orange, yellow and turquoise.
+social_image_width: 1200
+social_image_height: 630
+social_image_type: image/jpeg
+x_handle: dhernangomez
 author:
   name: dieghernan
   url: https://dieghernan.github.io/
@@ -34,16 +33,16 @@ author:
   location: Madrid, Spain
   links:
   - url: https://x.com/dhernangomez
-    icon: fab fa-square-x-twitter
+    icon: bi bi-twitter-x
     label: My Twitter/X
   - url: https://fosstodon.org/@dhernangomez
-    icon: fa-brands fa-mastodon
+    icon: bi bi-mastodon
     label: My Mastodon
   - url: https://bsky.app/profile/dieghernan.bsky.social
-    icon: fa-brands fa-square-bluesky
+    icon: bi bi-bluesky
     label: My Bluesky
   - url: https://github.com/dieghernan
-    icon: fab fa-github
+    icon: bi bi-github
     label: My GitHub
   - url: https://orcid.org/0000-0001-8457-4658
     icon: fa-brands fa-orcid
@@ -59,8 +58,8 @@ indieweb_profile:
   gender_identity: cisgender man
   role: Open-source developer and maintainer
   note: >-
-    I build R packages and open-source tools for spatial data and cartography.
-    I share maps, projects and things I learn at One World.
+    I build R packages and open-source tools for spatial data and cartography. I
+    share maps, projects and things I learn at One World.
   locality: Madrid
   country: Spain
   geo:
@@ -96,19 +95,19 @@ publisher:
   location: Madrid, Spain
   links:
   - url: https://x.com/dhernangomez
-    icon: fab fa-square-x-twitter
+    icon: bi bi-twitter-x
     label: My Twitter/X
   - url: https://fosstodon.org/@dhernangomez
-    icon: fa-brands fa-mastodon
+    icon: bi bi-mastodon
     label: My Mastodon
   - url: https://bsky.app/profile/dieghernan.bsky.social
-    icon: fa-brands fa-square-bluesky
+    icon: bi bi-bluesky
     label: My Bluesky
   - url: https://github.com/dieghernan
-    icon: fab fa-github
+    icon: bi bi-github
     label: My GitHub
   - url: https://stackoverflow.com/users/7877917/dieghernan
-    icon: fab fa-stack-overflow
+    icon: bi bi-stack-overflow
     label: On StackOverflow
   - url: https://orcid.org/0000-0001-8457-4658
     icon: fa-brands fa-orcid
@@ -126,13 +125,10 @@ search:
   provider: algolia
   landing_page: /search.html
   algolia_logo: true
-  maxwords: 500
 algolia:
   application_id: KOIKA5PDQO
   index_name: blog
   nodes_to_index: 'p,h2,h3,h4,li'
-  attributeForDistinct: url
-  distinct: true
   search_only_api_key: 7f1fe42bef3f03458cb3a911ebc7e0ac
   files_to_exclude:
   - _layouts/*.html
@@ -149,20 +145,22 @@ algolia:
   - html
   - md
   settings:
+    attributeForDistinct: url
+    distinct: true
     removeWordsIfNoResults: allOptional
     searchableAttributes:
-      - title
-      - headings
-      - unordered(content)
-      - unordered(subtitle)
-      - unordered(categories)
-      - unordered(collection)
-      - unordered(tags)
+    - title
+    - headings
+    - unordered(content)
+    - unordered(subtitle)
+    - unordered(categories)
+    - unordered(collection)
+    - unordered(tags)
     customRanking:
-      - desc(include_on_search)
-      - desc(title)
-      - desc(content)
-      - desc(subtitle)
+    - desc(include_on_search)
+    - desc(title)
+    - desc(content)
+    - desc(subtitle)
     ignorePlurals:
     - en
     removeStopWords:
@@ -176,8 +174,6 @@ algolia:
     - singleWordSynonym
     indexLanguages:
     - en
-
-
 
 # A.5. Comments
 comments:
@@ -198,11 +194,11 @@ navbar:
     url: "/series/"
   - title: Resources
     child:
-    - title: <i class="fas fa-images me-1" aria-hidden="true"></i>Gallery
+    - title: <i class="bi bi-images me-1" aria-hidden="true"></i>Gallery
       url: "/gallery"
-    - title: <i class="fas fa-headphones me-1" aria-hidden="true"></i>Music
+    - title: <i class="bi bi-headphones me-1" aria-hidden="true"></i>Music
       url: "/music"
-    - title: <i class="fab fa-github me-1" aria-hidden="true"></i>GitHub
+    - title: <i class="bi bi-github me-1" aria-hidden="true"></i>GitHub
       url: "https://github.com/dieghernan/dieghernan.github.io"
   - title: Archives
     child:
@@ -217,23 +213,23 @@ navbar:
 footer:
   links:
   - label: RSS
-    icon: fa fa-rss
+    icon: bi bi-rss
     url: "./atom.xml"
   - label: GitHub
-    icon: fab fa-github
+    icon: bi bi-github
     url: https://github.com/dieghernan
   - label: R-bloggers
     icon: icon-r-bloggers
     url: https://www.r-bloggers.com/
   - label: Substack
-    icon: fa-brands fa-substack
+    icon: bi bi-substack
     url: https://oneworldwithr.substack.com/
   - label: Dev-to
     icon: fa-brands fa-dev
     url: https://dev.to/dieghernan/
 
 # C.1. Google Fonts
-googlefonts:
+google_fonts:
 - url: https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap
 - url: https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap
 
@@ -408,7 +404,6 @@ kramdown:
   entity_output: as_char
   toc_levels: 2..6
   smart_quotes: lsquo,rsquo,ldquo,rdquo
-  enable_coderay: false
 
 # XX.6. Sass/SCSS
 sass:

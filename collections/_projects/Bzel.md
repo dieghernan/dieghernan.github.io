@@ -1,6 +1,6 @@
 ---
 title: Bzel
-subtitle: A Pebble <i class="fas fa-skull-crossbones"></i> project
+subtitle: A Pebble <i class="bi bi-sign-dead-end" aria-hidden="true"></i> project
 excerpt: Bzel integrates the bezel into your watch face. Display minutes as digits, as a moving dot or as a fill in the bezel.
 tags:
   - discontinued
@@ -9,17 +9,17 @@ tags:
   - C
   - javascript
   - project
-header_img: https://raw.githubusercontent.com/dieghernan/Bzel/master/store/BannerBzel.png
+header_image: https://raw.githubusercontent.com/dieghernan/Bzel/master/store/BannerBzel.png
 date: 2017-05-25
 permalink: /projects/Bzel/
 project_links:
   - url: https://dieghernan.github.io/Bzel/
-    icon: fas fa-external-link-alt
+    icon: bi bi-box-arrow-up-right
     label: Visit the website
   - url: https://github.com/dieghernan/Bzel
-    icon: fab fa-github
+    icon: bi bi-github
     label: See on GitHub
-og_image_alt: "Bzel watch face showing minutes around the bezel of Pebble watches."
+social_image_alt: "Bzel watch face showing minutes around the bezel of Pebble watches."
 description: >-
   Bzel integrates the bezel into your watch face. Display minutes as digits, as
   a moving dot or as a fill in the bezel.

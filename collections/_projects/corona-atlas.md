@@ -13,18 +13,18 @@ tags:
   - rspatial
   - rstats
   - project
-header_img: "https://dieghernan.github.io/corona-atlas.de/assets/img/og_corona_atlas.png"
+header_image: "https://dieghernan.github.io/corona-atlas.de/assets/img/og_corona_atlas.png"
 date: 2021-04-30
 last_modified_at: 2026-10-07
 permalink: /projects/corona-atlas/
 project_links:
   - url: https://dieghernan.github.io/corona-atlas.de/
-    icon: fas fa-external-link-alt
+    icon: bi bi-box-arrow-up-right
     label: Visit the website
   - url: https://github.com/dieghernan/corona-atlas.de
-    icon: fab fa-github
+    icon: bi bi-github
     label: See on GitHub
-og_image_alt: "Historical map of international COVID-19 risk areas designated by German authorities."
+social_image_alt: "Historical map of international COVID-19 risk areas designated by German authorities."
 description: >-
   Historical interactive map of international COVID-19 risk areas, based on
   assessments by the German authorities during the project’s operation.

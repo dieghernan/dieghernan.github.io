@@ -7,20 +7,20 @@ tags:
   - csv
   - rstats
   - project
-header_img: https://dieghernan.github.io/assets/img/misc/countrycodes.png
+header_image: https://dieghernan.github.io/assets/img/misc/countrycodes.png
 permalink: /projects/Country-Codes-and-International-Organizations/
 redirect_from:
   - /projects/countrycodes/
 date: 2019-04-11
 project_links:
   - url: https://github.com/dieghernan/Country-Codes-and-International-Organizations
-    icon: fab fa-github
+    icon: bi bi-github
     label: See on GitHub
 show_toc: true
-og_image_width: 480
-og_image_height: 480
-og_image_type: "image/png"
-og_image_alt: "Illustration of the Country codes and international organizations project."
+social_image_width: 480
+social_image_height: 480
+social_image_type: "image/png"
+social_image_alt: "Illustration of the Country codes and international organizations project."
 description: >-
   Country and territory codes under different standards, with membership in
   international organizations.

@@ -12,18 +12,18 @@ tags:
   - rspatial
   - rstats
   - project
-header_img: https://dieghernan.github.io/assets/img/misc/gifs-social.jpg
-og_image: https://dieghernan.github.io/assets/img/misc/gifs-social.jpg
-og_image_width: 1200
-og_image_height: 630
-og_image_type: image/jpeg
-og_image_alt: "Large forest fires in Spain, 2010–2026. Dark map with orange circles sized by forest area burned."
+header_image: https://dieghernan.github.io/assets/img/misc/gifs-social.jpg
+social_image: https://dieghernan.github.io/assets/img/misc/gifs-social.jpg
+social_image_width: 1200
+social_image_height: 630
+social_image_type: image/jpeg
+social_image_alt: "Large forest fires in Spain, 2010–2026. Dark map with orange circles sized by forest area burned."
 project_links:
   - url: https://dieghernan.github.io/gifs/
-    icon: fas fa-external-link-alt
+    icon: bi bi-box-arrow-up-right
     label: Visit the website
   - url: https://github.com/dieghernan/gifs
-    icon: fab fa-github
+    icon: bi bi-github
     label: See on GitHub
 syndication:
   - https://dev.to/dieghernan/large-forest-fires-in-spain-3f4o

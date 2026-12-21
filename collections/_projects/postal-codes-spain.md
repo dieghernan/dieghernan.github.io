@@ -14,20 +14,20 @@ tags:
   - rspatial
   - rstats
   - project
-header_img: https://dieghernan.github.io/assets/img/misc/postal-codes-spain.webp
-og_image: https://dieghernan.github.io/assets/img/misc/postal-codes-spain.jpg
+header_image: https://dieghernan.github.io/assets/img/misc/postal-codes-spain.webp
+social_image: https://dieghernan.github.io/assets/img/misc/postal-codes-spain.jpg
 date: 2026-11-03
 project_links:
   - url: https://dieghernan.github.io/codigospostales/
-    icon: fas fa-external-link-alt
+    icon: bi bi-box-arrow-up-right
     label: Visit the website
   - url: https://github.com/dieghernan/codigospostales
-    icon: fab fa-github
+    icon: bi bi-github
     label: See on GitHub
-og_image_width: 1200
-og_image_height: 800
-og_image_type: "image/jpeg"
-og_image_alt: "Map of estimated postal code areas in Spain with prefix 28."
+social_image_width: 1200
+social_image_height: 800
+social_image_type: "image/jpeg"
+social_image_alt: "Map of estimated postal code areas in Spain with prefix 28."
 syndication:
   - https://dev.to/dieghernan/postal-codes-of-spain-4g3j
   - https://oneworldwithr.substack.com/p/postal-codes-spain

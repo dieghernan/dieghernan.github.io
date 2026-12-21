@@ -1,6 +1,6 @@
 ---
 title: Sfera
-subtitle: A Pebble <i class="fas fa-skull-crossbones"></i> project
+subtitle: A Pebble <i class="bi bi-sign-dead-end" aria-hidden="true"></i> project
 excerpt: Sfera for Pebble Time Round is a highly customizable watch face that gets the most out of the smartwatch's capabilities. Set your preferences and enjoy this beautifully designed watch face.
 tags:
   - discontinued
@@ -9,17 +9,17 @@ tags:
   - C
   - javascript
   - project
-header_img: https://raw.githubusercontent.com/dieghernan/Sfera/master/assets/SferaBanner.png
+header_image: https://raw.githubusercontent.com/dieghernan/Sfera/master/assets/SferaBanner.png
 date: 2017-03-14
 permalink: /projects/Sfera/
 project_links:
   - url: https://dieghernan.github.io/Sfera/
-    icon: fas fa-external-link-alt
+    icon: bi bi-box-arrow-up-right
     label: Visit the website
   - url: https://github.com/dieghernan/Sfera
-    icon: fab fa-github
+    icon: bi bi-github
     label: See on GitHub
-og_image_alt: "Sfera watch face on a Pebble Time Round."
+social_image_alt: "Sfera watch face on a Pebble Time Round."
 description: >-
   Sfera for Pebble Time Round is a highly customizable watch face that gets the
   most out of the smartwatch's capabilities. Set your preferences and enjoy

@@ -19,11 +19,11 @@ output:
   md_document:
     variant: gfm
     preserve_yaml: yes
-header_img: "https://dieghernan.github.io/assets/img/blog/og_jekyll.webp"
-og_image_width: 1200
-og_image_height: 630
-og_image_type: "image/webp"
-og_image_alt: "White document-and-picture icon on an abstract multicolored geometric background."
+header_image: "https://dieghernan.github.io/assets/img/blog/og_jekyll.webp"
+social_image_width: 1200
+social_image_height: 630
+social_image_type: "image/webp"
+social_image_alt: "White document-and-picture icon on an abstract multicolored geometric background."
 syndication:
   - https://dev.to/dieghernan/implementing-groupby-count-in-liquid-2f4d
 

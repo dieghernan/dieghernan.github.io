@@ -22,7 +22,7 @@ for (draft in drafts) {
   output <- diegpost_draft_v2(draft)
 
   metadata <- rmarkdown::yaml_front_matter(output)
-  cover_url <- c(metadata$og_image, metadata$header_img)[1]
+  cover_url <- c(metadata$social_image, metadata$header_image)[1]
   image_size <- NULL
   if (
     length(cover_url) &&
@@ -45,13 +45,13 @@ for (draft in drafts) {
     }
     if (!is.null(image_size)) {
       lines <- sub(
-        "^og_image_width:.*$",
-        paste("og_image_width:", image_size[2]),
+        "^social_image_width:.*$",
+        paste("social_image_width:", image_size[2]),
         lines
       )
       lines <- sub(
-        "^og_image_height:.*$",
-        paste("og_image_height:", image_size[1]),
+        "^social_image_height:.*$",
+        paste("social_image_height:", image_size[1]),
         lines
       )
     }

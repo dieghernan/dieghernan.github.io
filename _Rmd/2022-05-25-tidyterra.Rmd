@@ -24,7 +24,7 @@ output:
   md_document:
     variant: gfm
     preserve_yaml: yes
-header_img:
+header_image:
   https://dieghernan.github.io/assets/img/blog/20220525_easteregg-2.webp
 description: >-
   Use tidyterra to manipulate terra spatial objects with tidyverse methods and
@@ -32,10 +32,10 @@ description: >-
 schema_image:
   - https://dieghernan.github.io/assets/img/blog/20220525_easteregg-2.webp
   - https://dieghernan.github.io/assets/img/blog/20220525_easteregg-3.webp
-og_image_width: 2056
-og_image_height: 2100
-og_image_type: "image/webp"
-og_image_alt: >-
+social_image_width: 2056
+social_image_height: 2100
+social_image_type: "image/webp"
+social_image_alt: >-
   Street map of Maungawhau with an elevation overlay restricted to terrain
   above 130 meters. Lower ground remains visible on the base map.
 ---

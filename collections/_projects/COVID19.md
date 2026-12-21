@@ -9,18 +9,18 @@ tags:
   - sf
   - rstats
   - project
-header_img: https://dieghernan.github.io/COVID19/assets/img/header.png
+header_image: https://dieghernan.github.io/COVID19/assets/img/header.png
 permalink: /projects/COVID19
 project_links:
   - url: https://dieghernan.github.io/COVID19/
-    icon: fas fa-external-link-alt
+    icon: bi bi-box-arrow-up-right
     label: Visit the website
   - url: https://github.com/dieghernan/COVID19
-    icon: fab fa-github
+    icon: bi bi-github
     label: See on GitHub
 date: 2020-04-04
 last_modified_at: 2026-10-07
-og_image_alt: "Map of Spanish municipalities on a dark background for the historical COVID19 project."
+social_image_alt: "Map of Spanish municipalities on a dark background for the historical COVID19 project."
 description: >-
   Historical maps and charts of processed COVID-19 data for Spain, preserved as
   an archive of the discontinued project.

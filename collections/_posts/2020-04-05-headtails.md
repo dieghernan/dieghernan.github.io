@@ -6,7 +6,7 @@ tags:
   - rspatial
   - rstats
   - r_bloggers
-header_img: "https://dieghernan.github.io/assets/img/blog/20200405_og_africa-1.webp"
+header_image: "https://dieghernan.github.io/assets/img/blog/20200405_og_africa-1.webp"
 show_toc: true
 mathjax: true
 mermaid: true
@@ -23,10 +23,10 @@ description: >-
   distributions using R and the classInt package. Learn how the algorithm
   works and compare its results with Fisher–Jenks and quantile
   classifications through practical examples and maps.
-og_image_width: 1144
-og_image_height: 372
-og_image_type: "image/webp"
-og_image_alt: >-
+social_image_width: 1144
+social_image_height: 372
+social_image_type: "image/webp"
+social_image_alt: >-
   Close-up map of West and Central Africa showing colored proportional circles
   over country boundaries. Circle sizes and colors vary across locations, with
   several symbols overlapping in coastal areas.

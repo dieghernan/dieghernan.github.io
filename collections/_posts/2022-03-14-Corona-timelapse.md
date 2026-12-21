@@ -16,16 +16,16 @@ tags:
   - rstats
   - project
   - guest-author
-header_img: https://raw.githubusercontent.com/dieghernan/corona-atlas.de/master/timelapse/frames/D2021-04-16.png
-og_image_width: 1000
-og_image_height: 1000
-og_image_type: "image/png"
-og_image_alt: "Map of global COVID-19 risk classifications from the Robert Koch Institute on April 16, 2021. Countries are colored by risk status, with Germany highlighted in blue."
+header_image: https://raw.githubusercontent.com/dieghernan/corona-atlas.de/master/timelapse/frames/D2021-04-16.png
+social_image_width: 1000
+social_image_height: 1000
+social_image_type: "image/png"
+social_image_alt: "Map of global COVID-19 risk classifications from the Robert Koch Institute on April 16, 2021. Countries are colored by risk status, with Germany highlighted in blue."
 date: 2022-03-14
 last_modified_at: 2026-10-07
 project_links:
   - url: https://dieghernan.github.io/corona-atlas.de/en
-    icon: fas fa-external-link-alt
+    icon: bi bi-box-arrow-up-right
     label: Visit the website
 author:
   name: "Rodrigo Hernangómez"
@@ -35,19 +35,20 @@ author:
   location: Berlin, Germany
   links:
     - url: https://uselessness.science
-      icon: fas fa-external-link-alt
+      icon: bi bi-box-arrow-up-right
       label: Personal website
     - label: "LinkedIn"
-      icon: "fab fa-linkedin"
+      icon: "bi bi-linkedin"
       url: "https://www.linkedin.com/in/rodrigohgh/"
     - label: "Twitter/X"
-      icon: "fab fa-fw fa-square-x-twitter"
+      icon: "bi bi-twitter-x"
       url: "https://twitter.com/rodrihgh"
     - label: "GitHub"
-      icon: "fab fa-fw fa-github"
+      icon: "bi bi-github"
       url: "https://github.com/rodrihgh"
     - url: https://orcid.org/0000-0002-1284-4951
       icon: fa-brands fa-orcid
+      label: ORCID
 output:
   md_document:
     variant: gfm

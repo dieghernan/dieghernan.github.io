@@ -4,7 +4,7 @@
 
 This repository contains the source of [One World](https://dieghernan.github.io/), my personal blog and portfolio. I share R tutorials, mapping experiments and the tools I build along the way.
 
-The site runs on [**Jekyll**](https://jekyllrb.com/) with my [**Chulapa**](https://dieghernan.github.io/chulapa/) theme and is hosted on **GitHub Pages**.
+The site runs on [**Jekyll**](https://jekyllrb.com/) with my [**Chulapa 2**](https://dieghernan.github.io/chulapa2/) theme and is hosted on **GitHub Pages**.
 
 ## Explore the site
 

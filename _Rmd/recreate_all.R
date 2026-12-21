@@ -29,7 +29,7 @@ for (post in posts) {
 
   # Cropping changes the social image dimensions, so measure the final WebP.
   metadata <- rmarkdown::yaml_front_matter(output)
-  image_url <- c(metadata$og_image, metadata$header_img)[1]
+  image_url <- c(metadata$social_image, metadata$header_image)[1]
   if (
     !length(image_url) ||
       is.na(image_url) ||
@@ -50,13 +50,13 @@ for (post in posts) {
   for (path in c(input, output)) {
     lines <- readLines(path, warn = FALSE, encoding = "UTF-8")
     lines <- sub(
-      "^og_image_width:.*$",
-      paste("og_image_width:", image_size[2]),
+      "^social_image_width:.*$",
+      paste("social_image_width:", image_size[2]),
       lines
     )
     lines <- sub(
-      "^og_image_height:.*$",
-      paste("og_image_height:", image_size[1]),
+      "^social_image_height:.*$",
+      paste("social_image_height:", image_size[1]),
       lines
     )
     writeLines(lines, path, useBytes = TRUE)

@@ -15,7 +15,7 @@ tags:
   - rspatial
   - rstats
   - r_bloggers
-header_img: https://dieghernan.github.io/assets/img/blog/20190520_imgpost.webp
+header_image: https://dieghernan.github.io/assets/img/blog/20190520_imgpost.webp
 leafletmap: true
 always_allow_html: yes
 last_modified_at: 2021-05-30
@@ -23,10 +23,10 @@ output:
   md_document:
     variant: gfm
     preserve_yaml: true
-og_image_width: 504
-og_image_height: 504
-og_image_type: "image/webp"
-og_image_alt: "Street map of central Auckland with a blue location marker near the university."
+social_image_width: 504
+social_image_height: 504
+social_image_type: "image/webp"
+social_image_alt: "Street map of central Auckland with a blue location marker near the university."
 description: >-
   Get a Leaflet map made in R onto a Jekyll site in six steps.
 ---
@@ -35,7 +35,7 @@ Recently, I have been struggling when trying to embed a
 [leaflet](https://rstudio.github.io/leaflet) map created with
 **RStudio** on my blog, hosted on GitHub via
 [Jekyll](https://jekyllrb.com) (**Spoiler**: [I succeeded
-<i class="fa fa-thumbs-up"></i>](https://dieghernan.github.io/201905_Where-in-the-world/)).
+<i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>](https://dieghernan.github.io/201905_Where-in-the-world/)).
 In my case, I use the [<span
 class="chulapa">Chulapa</span>](https://dieghernan.github.io/chulapa/)
 remote theme that I created.

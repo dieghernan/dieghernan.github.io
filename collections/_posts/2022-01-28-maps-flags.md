@@ -22,7 +22,7 @@ tags:
   - rspatial
   - rstats
   - r_bloggers
-header_img: "https://dieghernan.github.io/assets/img/blog/20220128_flag-1.webp"
+header_image: "https://dieghernan.github.io/assets/img/blog/20220128_flag-1.webp"
 redirect_from:
   - /202101_maps-flags/
 output:
@@ -32,10 +32,10 @@ output:
 description: >-
   Use rasterpic to georeference flags and other images and turn them into
   basemaps in R.
-og_image_width: 2100
-og_image_height: 2100
-og_image_type: "image/webp"
-og_image_alt: >-
+social_image_width: 2100
+social_image_height: 2100
+social_image_type: "image/webp"
+social_image_alt: >-
   Map of Africa with national flags clipped to each country boundary.
 ---
 

@@ -18,11 +18,11 @@ output:
     variant: gfm
     preserve_yaml: yes
   html_document:
-header_img: https://dieghernan.github.io/assets/img/misc/compress-img.png
-og_image_width: 1200
-og_image_height: 630
-og_image_type: "image/png"
-og_image_alt: "White image-compression icon over a multicolored polygon background."
+header_image: https://dieghernan.github.io/assets/img/misc/compress-img.png
+social_image_width: 1200
+social_image_height: 630
+social_image_type: "image/png"
+social_image_alt: "White image-compression icon over a multicolored polygon background."
 description: >-
   Compress the size of your images with R, resmush and reSmush.it
 ---
@@ -261,7 +261,7 @@ There are other alternatives for optimizing images with **R**, but first…
 <div class="text-center my-5">
 
       <a class="btn btn-outline theme-secondary" aria-label="Sponsor @yihui" target="_top" href="https://github.com/sponsors/yihui?o=esb">
-      <i class="fa-regular fa-heart fa-lg me-3" aria-hidden="true" style="color: #bf3989;"></i><span class="fw-bold">Sponsor Yihui Xie</span>
+      <i class="bi bi-heart fs-lg me-3" aria-hidden="true" style="color: #bf3989;"></i><span class="fw-bold">Sponsor Yihui Xie</span>
       </a>
 </div>
 

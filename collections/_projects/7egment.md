@@ -1,6 +1,6 @@
 ---
 title: 7egment
-subtitle: A Pebble <i class="fas fa-skull-crossbones"></i> project
+subtitle: A Pebble <i class="bi bi-sign-dead-end" aria-hidden="true"></i> project
 excerpt: 7egment is a customizable watch face based on the classic 7-segment display that adds your location and current weather information in the language used on your watch and smartphone.
 tags:
   - discontinued
@@ -9,17 +9,17 @@ tags:
   - C
   - javascript
   - project
-header_img: https://raw.githubusercontent.com/dieghernan/7egment/master/store/Banner.png
+header_image: https://raw.githubusercontent.com/dieghernan/7egment/master/store/Banner.png
 date: 2017-05-17
 permalink: /projects/7egment/
 project_links:
   - url: https://dieghernan.github.io/7egment/
-    icon: fas fa-external-link-alt
+    icon: bi bi-box-arrow-up-right
     label: Visit the website
   - url: https://github.com/dieghernan/7egment
-    icon: fab fa-github
+    icon: bi bi-github
     label: See on GitHub
-og_image_alt: "7egment watch face showing a seven-segment time display on Pebble watches."
+social_image_alt: "7egment watch face showing a seven-segment time display on Pebble watches."
 description: >-
   7egment is a customizable watch face based on the classic 7-segment display
   that adds your location and current weather information in the language used

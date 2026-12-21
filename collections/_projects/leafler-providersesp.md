@@ -7,19 +7,19 @@ tags:
   - maps
   - project
 date: 2020-10-26
-header_img: https://dieghernan.github.io/assets/img/misc/leaflet-providersesp.png
+header_image: https://dieghernan.github.io/assets/img/misc/leaflet-providersesp.png
 permalink: /projects/leaflet-providersESP/
 project_links:
   - url: https://dieghernan.github.io/leaflet-providersESP/
-    icon: fas fa-external-link-alt
+    icon: bi bi-box-arrow-up-right
     label: Visit the website
   - url: https://github.com/dieghernan/leaflet-providersESP
-    icon: fab fa-github
+    icon: bi bi-github
     label: See on GitHub
-og_image_width: 1082
-og_image_height: 577
-og_image_type: "image/png"
-og_image_alt: "Map of Spain illustrating Leaflet-providersESP cartographic layers."
+social_image_width: 1082
+social_image_height: 577
+social_image_type: "image/png"
+social_image_alt: "Map of Spain illustrating Leaflet-providersESP cartographic layers."
 syndication:
   - https://dev.to/dieghernan/leaflet-providersesp-36g5
   - https://oneworldwithr.substack.com/p/leaflet-providersesp

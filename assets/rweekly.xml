@@ -2,7 +2,7 @@
 layout: null
 permalink: ./rweekly.xml
 ---
-{%- assign og_image = site.og_image | default: site.author.avatar | default: site.github.owner_gravatar_url -%}
+{%- assign og_image = site.social_image | default: site.author.avatar | default: site.github.owner_gravatar_url -%}
 {%- include snippets/feed-entries.html -%}
 {%- assign alldocs = alldocs | where_exp: "item", "item.tags contains 'r_bloggers'" -%}
 {%- include snippets/feed-updated.html -%}
@@ -52,7 +52,7 @@ permalink: ./rweekly.xml
   {%- endif -%}
   {%- assign title_html = document.title | markdownify -%}
   {%- include snippets/feed-plain-text.html html=title_html -%}
-  {%- assign entry_image = document.og_image | default: document.header_img -%}
+  {%- assign entry_image = document.social_image | default: document.header_image -%}
   {%- assign entry_tags = document.tags | sort -%}
   {%- assign entry_id = document.url | replace: "index.html", "" | absolute_url | uri_escape -%}
   {%- assign entry_base = entry_id -%}
