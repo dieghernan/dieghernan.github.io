@@ -303,36 +303,5 @@ playlist.</p>
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_search.js"></script>
-    <!-- start custom scripts to be placed at the bottom of the page -->
-  <script>
-  (function () {
-    'use strict';
-  
-    function updateDiscontinued() {
-      document.querySelectorAll('.badge, .btn, h5, h2.h5').forEach(function (el) {
-        if (!el.textContent.includes('discontinued')) return;
-  
-        if (el.classList.contains('badge')) {
-          el.classList.replace('theme-primary', 'theme-danger');
-        }
-  
-        if (el.classList.contains('btn')) {
-          el.classList.replace('theme-primary', 'theme-danger');
-        }
-  
-        if (el.matches('h5, h2.h5')) {
-          el.classList.add('fg-danger');
-        }
-      });
-    }
-  
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', updateDiscontinued, { once: true });
-    } else {
-      updateDiscontinued();
-    }
-  })();
-  </script>
-<!-- end custom bottom scripts -->
   </body>
 </html>

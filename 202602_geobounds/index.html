@@ -905,36 +905,5 @@ this package will help you in your GIS journey.</p>
             data-copied-spoken="Code copied to clipboard"
             data-failed="Unable to copy"
             data-failed-spoken="Unable to copy code"></script>
-    <!-- start custom scripts to be placed at the bottom of the page -->
-  <script>
-  (function () {
-    'use strict';
-  
-    function updateDiscontinued() {
-      document.querySelectorAll('.badge, .btn, h5, h2.h5').forEach(function (el) {
-        if (!el.textContent.includes('discontinued')) return;
-  
-        if (el.classList.contains('badge')) {
-          el.classList.replace('theme-primary', 'theme-danger');
-        }
-  
-        if (el.classList.contains('btn')) {
-          el.classList.replace('theme-primary', 'theme-danger');
-        }
-  
-        if (el.matches('h5, h2.h5')) {
-          el.classList.add('fg-danger');
-        }
-      });
-    }
-  
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', updateDiscontinued, { once: true });
-    } else {
-      updateDiscontinued();
-    }
-  })();
-  </script>
-<!-- end custom bottom scripts -->
   </body>
 </html>
