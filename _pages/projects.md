@@ -52,7 +52,7 @@ Tools for working with spatial data, creating maps, citing software and optimizi
     <article class="card h-100 package-card" aria-labelledby="package-{{ package.name | slugify }}">
       <div class="card-body d-flex flex-column">
         <h3 class="h5 card-title" id="package-{{ package.name | slugify }}">{{ package.name | escape }}</h3>
-        <p class="card-text">{{ package.description | escape }}</p>
+        <p>{{ package.description | escape }}</p>
         <div class="mt-auto">
           <a href="{{ package.documentation | escape }}" class="me-5" aria-label="{{ package.name | escape }} documentation">Documentation</a>
           <a href="{{ package.source | escape }}" aria-label="{{ package.name | escape }} source code">Source code</a>

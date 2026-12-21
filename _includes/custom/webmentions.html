@@ -2,18 +2,18 @@
 <link rel="stylesheet" href="{{ '/assets/css/webmentions.css' | relative_url }}">
 <section class="webmentions mt-12 pt-7 border-top" aria-labelledby="webmentions-heading"
   data-webmentions data-target="{{ canonical_url | escape }}">
-  <header class="webmentions-header">
-    <h2 id="webmentions-heading" class="h4"><i class="fa-regular fa-comments me-3" aria-hidden="true"></i>Mentions and replies</h2>
+  <header>
+    <h2 id="webmentions-heading" class="h4 mb-2"><i class="fa-regular fa-comments me-3" aria-hidden="true"></i>Mentions and replies</h2>
     <p class="fg-secondary small">Conversations from across the web.</p>
   </header>
   <button class="btn btn-outline theme-primary mb-5" type="button" data-webmentions-load hidden>Load mentions</button>
-  <p class="webmentions-status small fg-secondary" role="status" data-webmentions-status></p>
-  <ol class="webmentions-replies" data-webmentions-results hidden></ol>
-  <div class="webmentions-reactions" data-webmentions-reactions hidden></div>
+  <p class="small fg-secondary my-6" role="status" data-webmentions-status></p>
+  <ol class="ps-7 mb-9" data-webmentions-results hidden></ol>
+  <div class="d-flex flex-column gap-7 mb-7" data-webmentions-reactions hidden></div>
   <noscript><p>JavaScript is needed to display mentions. You can still send one using the form below.</p></noscript>
-  <details class="webmentions-send mt-7">
-    <summary>Shared your thoughts on this post? <span class="fg-secondary">Drop your link here!</span></summary>
-    <form class="mt-5" method="post" action="https://webmention.io/dieghernan.github.io/webmention">
+  <details class="mt-7 small fw-bold">
+    <summary class="py-4"><span>Shared your thoughts on this post? <span class="fg-secondary">Drop your link here!</span></span></summary>
+    <form class="mt-5 p-5 border-start border-3" method="post" action="https://webmention.io/dieghernan.github.io/webmention">
       <p class="small" id="webmention-help">Publish a page that links to this post, then submit its URL. Webmention.io will check the link before the mention appears.</p>
       <input type="hidden" name="target" value="{{ canonical_url | escape }}">
       <label class="form-label" for="webmention-source">URL of your page</label>

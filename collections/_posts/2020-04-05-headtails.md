@@ -34,7 +34,7 @@ og_image_alt: >-
 
 <blockquote class="blockquote">
 
-<p class="small font-italic">
+<p class="small fst-italic">
 
 There are far more ordinary people (say, 80 percent) than extraordinary people
 (say, 20 percent), and this is often characterized by the 80/20 principle, based
