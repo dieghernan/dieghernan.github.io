@@ -77,13 +77,11 @@ estimated areas with CartoCiudad. The viewer uses the simplified data and does
 not display areas pending assignment. Its controls are in Spanish.
 
 <p class="d-flex flex-wrap">
-  <a class="btn btn-primary mr-2 mb-2" href="https://dieghernan.github.io/codigospostales/visor/mapa/#prefix=28">Open the map in a full window</a>
-  <a class="btn btn-outline-primary mb-2" href="https://dieghernan.github.io/codigospostales/visor/">Viewer guide</a>
+  <a class="btn btn-solid theme-primary me-3 mb-3" href="https://dieghernan.github.io/codigospostales/visor/mapa/#prefix=28">Open the map in a full window</a>
+  <a class="btn btn-outline theme-primary mb-3" href="https://dieghernan.github.io/codigospostales/visor/">Viewer guide</a>
 </p>
 
-<div class="embed-responsive embed-responsive-4by3 my-2 chulapa-rounded-lg border border-primary">
-  <iframe class="embed-responsive-item" title="Interactive map of estimated postal code areas in Spain" src="https://dieghernan.github.io/codigospostales/visor/mapa/#prefix=28" allowfullscreen loading="lazy"></iframe>
-</div>
+<iframe class="d-block w-100 ratio-4x3 my-3 rounded-4 border border-primary" title="Interactive map of estimated postal code areas in Spain" src="https://dieghernan.github.io/codigospostales/visor/mapa/#prefix=28" allowfullscreen loading="lazy"></iframe>
 
 ## Methodology
 

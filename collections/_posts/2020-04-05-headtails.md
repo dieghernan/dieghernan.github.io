@@ -45,7 +45,7 @@ distribution. How to map the data with the heavy-tailed distribution?
 
 </p>
 
-<footer class="blockquote-footer text-right">
+<footer class="blockquote-footer text-end">
 
 Jiang (2013)
 

@@ -38,7 +38,7 @@ new capabilities.
 **Available for all Pebble Classic, Pebble Time and Pebble 2 models**
 
 <div class="text-center">
-<a class="btn btn-primary my-3 text-white" href="https://apps.rebble.io/en_US/application/58a94da90dfc32d35b0002f8?section=watchfaces">Download from Rebble Appstore</a>
+<a class="btn btn-solid theme-primary my-5" href="https://apps.rebble.io/en_US/application/58a94da90dfc32d35b0002f8?section=watchfaces">Download from Rebble Appstore</a>
 </div>
 
 ## Features
@@ -119,15 +119,15 @@ new capabilities.
 ## Screenshots
 
 <div class="row">
-<div class="col-sm mb-1">
+<div class="sm:col mb-1">
         <img src="https://raw.githubusercontent.com/dieghernan/TextWatchClima/master/store/ScrShClass.gif" alt="Animated TextWatch Clima watch face on Pebble Classic.">
         <p class="caption">The Classic edition supports multilingual display and optional weather.</p>
 </div>
-<div class="col-sm mb-1">
+<div class="sm:col mb-1">
         <img src="https://raw.githubusercontent.com/dieghernan/TextWatchClima/master/store/ScrShTime.gif" alt="Animated TextWatch Clima watch face on Pebble Time.">
         <p class="caption">Text animation and fuzzy time are optional on this edition.</p>
 </div>
-<div class="col-sm mb-1">
+<div class="sm:col mb-1">
         <img src="https://raw.githubusercontent.com/dieghernan/TextWatchClima/master/store/ScrShRound.gif" alt="Animated TextWatch Clima watch face on Pebble Time Round.">
         <p class="caption">Weather, battery status and a night theme are additional options.</p>
 </div>

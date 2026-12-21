@@ -10,32 +10,33 @@ series_page: true
 
 {%- include snippets/series-documents.html -%}
 
-<main class="container-lg py-4 py-md-5 flex-fill">
-  <h1 class="mb-4">Series</h1>
+<main class="lg:container py-7 md:py-12 flex-fill">
+  <h1 class="mb-7">Series</h1>
   <p>Explore multipart tutorials on cartography, <strong>R</strong> and building sites with <span class="chulapa">Chulapa</span> and Jekyll.</p>
   <div class="row">
     {% for entry in site.series %}
       {% assign series_id = entry[0] %}
       {% include snippets/series-data.html id=series_id %}
-      {% if series_label_nonblank == empty %}{% continue %}{% endif %}
+      {% if series_label_check == empty %}{% continue %}{% endif %}
+      {% assign series_index_label = site.series[series_id].index_label | default: 'Chapters' %}
       {% assign series_accessible_name = series_label_text | escape_once %}
       {% include snippets/series-ordered-chapters.html id=series_id %}
       {% if series_chapters.size < 2 %}{% continue %}{% endif %}
       {% assign first_chapter = series_chapters | first %}
       {% assign cover = series_chapters | last %}
       {% assign cover_image = cover.header_img | default: cover.og_image %}
-      <div class="col-sm-6 col-lg-4 mb-4">
+      <div class="sm:col-6 lg:col-4 mb-7">
         <article class="card series-card h-100">
           {% if cover_image %}
             <img class="card-img-top series-card-cover" src="{{ cover_image | relative_url | escape }}"
               alt="{{ cover.og_image_alt | escape }}" decoding="async"{% if forloop.index > 3 %} loading="lazy"{% endif %}>
           {% endif %}
           <div class="card-body">
-            <div class="card-title h6 mb-2" id="{{ series_id | escape }}" role="heading" aria-level="2">{{ series_label_html }}</div>
+            <div class="card-title h6 mb-3" id="{{ series_id | escape }}" role="heading" aria-level="2">{{ series_label_html }}</div>
             <div class="card-text">
               <details class="small">
-                <summary>{{ series_chapters.size }} {{ series_index_label | downcase | escape_once }}<span class="sr-only"> in {{ series_accessible_name }}</span></summary>
-                <ol class="pl-4 mb-0 mt-2">
+                <summary>{{ series_chapters.size }} {{ series_index_label | downcase | escape_once }}<span class="visually-hidden"> in {{ series_accessible_name }}</span></summary>
+                <ol class="ps-7 mb-0 mt-3">
                   {% for chapter in series_chapters %}
                     <li class="mb-1"><a href="{{ chapter.url | relative_url | escape }}">{% include snippets/series-chapter-title.html chapter=chapter %}</a></li>
                   {% endfor %}
@@ -44,7 +45,7 @@ series_page: true
             </div>
           </div>
           <div class="card-footer bg-transparent">
-            <a class="btn btn-sm btn-primary" href="{{ first_chapter.url | relative_url | escape }}">Start reading<span class="sr-only"> {{ series_accessible_name }}</span></a>
+            <a class="btn btn-sm btn-solid theme-primary" href="{{ first_chapter.url | relative_url | escape }}">Start reading<span class="visually-hidden"> {{ series_accessible_name }}</span></a>
           </div>
         </article>
       </div>

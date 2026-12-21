@@ -5,12 +5,14 @@
 # Installation
 github:
 - metadata
-remote_theme: dieghernan/chulapa
+remote_theme: dieghernan/chulapa2
 
 # A. Site settings/SEO
 locale: en-US
 title: One World
 subtitle: R packages, maps and open-source projects
+# chulapa2 defaults to "·"; keep chulapa's separator so page titles do not change.
+title_separator: "|"
 description: R packages, spatial data, maps and open-source projects by dieghernan
 url: https://dieghernan.github.io
 baseurl: ''
@@ -122,6 +124,7 @@ goatcounter: https://dieghernan.goatcounter.com/count
 # A.4. Search engines
 search:
   provider: algolia
+  landing_page: /search.html
   algolia_logo: true
   maxwords: 500
 algolia:
@@ -195,11 +198,11 @@ navbar:
     url: "/series/"
   - title: Resources
     child:
-    - title: <i class="fas fa-images mr-1"></i>Gallery
+    - title: <i class="fas fa-images me-1" aria-hidden="true"></i>Gallery
       url: "/gallery"
-    - title: <i class="fas fa-headphones mr-1"></i>Music
+    - title: <i class="fas fa-headphones me-1" aria-hidden="true"></i>Music
       url: "/music"
-    - title: <i class="fab fa-github mr-1"></i>GitHub
+    - title: <i class="fab fa-github me-1" aria-hidden="true"></i>GitHub
       url: "https://github.com/dieghernan/dieghernan.github.io"
   - title: Archives
     child:
@@ -240,8 +243,6 @@ chulapa-skin:
   skin: gitdev
   vars:
     font-family-monospace: Fira Code
-    carousel-control-color: "#24292f"
-    carousel-indicator-active-bg: "#24292f"
 
 chulapa-skin-dark:
   highlight: one.dark
@@ -360,11 +361,6 @@ defaults:
   values:
     image_col: featured
 
-# XX.1. HTML compression
-compress_html:
-  clippings: all
-  blanklines: true
-
 # XX.2. Plugins
 plugins:
 - jekyll-github-metadata
@@ -411,12 +407,5 @@ kramdown:
 
 # XX.6. Sass/SCSS
 sass:
-  sass_dir: _sass
   style: compressed
-  quiet_deps: true
-  silence_deprecations:
-  - import
-  - global-builtin
-  - color-functions
-  - abs-percent
-  - function-units
+  sourcemap: never

@@ -15,30 +15,30 @@ seo_title: "One World: R packages, maps and open-source projects"
 og_title: "One World: R packages, maps and open-source projects"
 ---
 
-## <a href="./blog" class="text-body">Recent posts</a>
-{: .mb-5 }
+## <a href="./blog" class="fg-body text-decoration-none">Recent posts</a>
+{: .mb-12 }
 
 <div class="blog-listing-cards">
   {% include_cached components/indexcards.html cacheddocs=site.posts cachedlimit=3 %}
 </div>
 
-<div class="text-right mx-3">
-  <a href="./blog/" class="btn btn-primary border-0">Blog <i class="fa fa-chevron-right fa-lg" aria-hidden="true"></i><span class="sr-only">Go</span></a>
+<div class="text-end mx-5">
+  <a href="./blog/" class="btn btn-solid theme-primary border-0">Blog <i class="fa fa-chevron-right fa-lg" aria-hidden="true"></i><span class="visually-hidden">Go</span></a>
 </div>
 
 * * *
-{: .my-5 .bg-primary }
+{: .my-12 .opacity-100 }
 
-## <a href="./projects" class="text-body">Projects</a>
-{: .mb-5 }
+## <a href="./projects" class="fg-body text-decoration-none">Projects</a>
+{: .mb-12 }
 
-{%- assign alldocs = site.documents |
-                          where_exp: "item", "item.collection == 'projects'" | sort: date | reverse -%}
+{% assign alldocs = site.documents |
+                          where_exp: "item", "item.collection == 'projects'" | sort: date | reverse %}
 
 {% include_cached components/indexcards.html cacheddocs=alldocs cachedlimit=3 %}
 
-<div class="text-right mx-3">
-  <a href="./projects" class="btn btn-primary border-0">More projects <i class="fa fa-chevron-right fa-lg" aria-hidden="true"></i><span class="sr-only">Go</span></a>
+<div class="text-end mx-5">
+  <a href="./projects" class="btn btn-solid theme-primary border-0">More projects <i class="fa fa-chevron-right fa-lg" aria-hidden="true"></i><span class="visually-hidden">Go</span></a>
 </div>
 
 {% include custom/kofi.html %}

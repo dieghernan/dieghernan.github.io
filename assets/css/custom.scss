@@ -1,12 +1,7 @@
 ---
 ---
 @charset "utf-8";
-// Your custom css /scss here.fa
-
-pre code {
-  overflow: auto;
-  word-wrap: normal;
-}
+// Site styles. chulapa2 already scrolls code blocks sideways.
 
 .fa-orcid {
   color: #A6CE39 !important;
@@ -17,15 +12,12 @@ pre code {
   mask: url("../img/r-bloggers.svg") center / 1em 1em no-repeat;
 }
 
-.navbar .icon-r-bloggers {
+.chulapa-navbar .icon-r-bloggers,
+.chulapa-footer .icon-r-bloggers {
   display: inline-block;
   width: 1.25em;
   height: 1em;
   vertical-align: -0.125em;
-}
-
-.chulapa-footer-sociallink .icon-r-bloggers {
-  mask-position: center calc(50% - 1px);
 }
 
 .leaflet {
@@ -55,14 +47,13 @@ pre code {
   navigation: auto;
 }
 
-h1,h2,h3,h4,h5,h6 {
-    -webkit-font-feature-settings: "liga", "dlig";
-    -moz-font-feature-settings: "liga=1, dlig=1";
-    -moz-font-feature-settings: "liga", "dlig";
-    -ms-font-feature-settings: "liga", "dlig";
-    -o-font-feature-settings: "liga", "dlig";
-    font-feature-settings: "liga", "dlig";
-    text-rendering: optimizeLegibility;
+h1, h2, h3, h4, h5, h6 {
+  font-feature-settings: "liga", "dlig";
+  text-rendering: optimizeLegibility;
+}
+
+.package-card {
+  --bs-card-border-color: var(--bs-fg-4);
 }
 
 .series-card-cover {
@@ -70,35 +61,40 @@ h1,h2,h3,h4,h5,h6 {
   object-fit: cover;
 }
 
-@media (min-width: 768px) {
-  .blog-listing-cards .chulapa-card-img {
+@media (width >= 768px) {
+  .blog-listing-cards .chulapa-indexcard-image {
     flex-basis: 25%;
     max-width: 25%;
   }
 }
 
-@media (max-width: 767.98px) {
-  .blog-listing-header .hero-chulapa-image {
+@media (width < 768px) {
+  .blog-listing-header .chulapa-hero-photo {
     min-height: 0;
   }
 
   .blog-listing-header .chulapa-subtitle {
     margin-bottom: 0;
   }
-}
 
-@media (max-width: 767.98px) {
+  // Keep the breadcrumb on one line and truncate the current page's title.
   .col:has(> .chulapa-breadcrumb) {
     min-width: 0;
   }
 
   .chulapa-breadcrumb .breadcrumb {
     flex-wrap: nowrap;
-    padding-right: 0;
   }
 
-  .chulapa-breadcrumb .breadcrumb-item.active {
+  .chulapa-breadcrumb .breadcrumb-item[aria-current="page"] {
     flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .chulapa-breadcrumb .breadcrumb-item[aria-current="page"] .breadcrumb-link,
+  .chulapa-breadcrumb .breadcrumb-item[aria-current="page"] .breadcrumb-link span {
+    display: block;
+    min-width: 0;
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;

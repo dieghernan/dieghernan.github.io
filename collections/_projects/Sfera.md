@@ -38,7 +38,7 @@ beautifully designed watch face.
 <p class="caption">Users can choose analog, digital, dual or mixed clock modes.</p>
 
 <div class="text-center">
-<a class="btn btn-primary my-3 text-white" href="https://apps.rebble.io/en_US/application/58c2f7110dfc32a52a00081f?native=false&query=Sfera&section=watchfaces">Download from Rebble Appstore</a>
+<a class="btn btn-solid theme-primary my-5" href="https://apps.rebble.io/en_US/application/58c2f7110dfc32a52a00081f?native=false&query=Sfera&section=watchfaces">Download from Rebble Appstore</a>
 </div>
 
 ## Features
