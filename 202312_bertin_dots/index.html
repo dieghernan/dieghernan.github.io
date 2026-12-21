@@ -1,140 +1,32 @@
 <!doctype html>
-<html lang="en-US">
-<head>
-    <meta charset="utf-8">
-    <!-- Chulapa Jekyll Theme - v2.3.1.dev -->
+<html lang="en-US" data-bs-theme="light" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <head>
+    <!-- chulapa2 Jekyll Theme - v0.1.0-beta.1 -->
     <!-- MIT License -->
-    <!-- Docs: https://dieghernan.github.io/chulapa -->
-    <!-- Repo: https://github.com/dieghernan/chulapa -->
-    <!-- Page build 2026-12-20 -->
+    <!-- Docs: https://dieghernan.github.io/chulapa2 -->
+    <!-- Repo: https://github.com/dieghernan/chulapa2 -->
+    <!-- Page build 2026-12-21 -->
     <!-- Jekyll Version 4.4.1 -->
-    <!-- Google structured data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "@id": "https://dieghernan.github.io/202312_bertin_dots/#article",
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://dieghernan.github.io/202312_bertin_dots/"
-        },
-        "description": "Create Bertin-style dot density maps in R using Global Human Settlement Layer population data.",
-        "inLanguage": "en-US",
-        "isPartOf": [
-          {
-            "@id": "https://dieghernan.github.io/#website"
-          },
-          {
-            "@type": "CreativeWorkSeries",
-            "@id": "https://dieghernan.github.io/#series-beautiful-maps",
-            "name": "Beautiful maps with R"
-          }
-        ],
-        "keywords": ["beautiful_maps","maps","ggplot2","sf","terra","tidyterra","giscoR","rspatial","rstats","r_bloggers"],
-        "headline": "Beautiful maps with R (V): Point densities",
-        "image": ["https://dieghernan.github.io/assets/img/blog/202312_finalmap-1.webp"],
-        "datePublished": "2023-12-16T00:00:00+01:00",
-        "author": {"@id": "https://dieghernan.github.io/#author"},
-        "publisher": {
-          "@type": "Person",
-          "@id": "https://dieghernan.github.io/#publisher",
-          "name": "dieghernan",
-          "url": "https://dieghernan.github.io/",
-          "image": "https://dieghernan.github.io/assets/img/site/avatar.png"
-        }
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "@id": "https://dieghernan.github.io/202312_bertin_dots/#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "@id": "https://dieghernan.github.io/202312_bertin_dots/#breadcrumb-1",
-            "position": 1,
-            "name": "Blog",
-            "item": "https://dieghernan.github.io/blog/"
-          },
-          {
-            "@type": "ListItem",
-            "@id": "https://dieghernan.github.io/202312_bertin_dots/#breadcrumb-2",
-            "position": 2,
-            "item": "https://dieghernan.github.io/202312_bertin_dots/",
-            "name": "Beautiful maps with R (V): Point densities"
-          }
-        ]
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "@id": "https://dieghernan.github.io/202312_bertin_dots/",
-        "isPartOf": {"@id": "https://dieghernan.github.io/#website"},
-        "breadcrumb": {"@id": "https://dieghernan.github.io/202312_bertin_dots/#breadcrumb"},
-        "mainEntity": {"@id": "https://dieghernan.github.io/202312_bertin_dots/#article"},
-        "primaryImageOfPage": {
-          "@type": "ImageObject",
-          "@id": "https://dieghernan.github.io/202312_bertin_dots/#primaryimage",
-          "url": "https://dieghernan.github.io/assets/img/blog/202312_finalmap-1.webp"
-        },
-        "inLanguage": "en-US",
-        "name": "Beautiful maps with R (V): Point densities",
-        "description": "Create Bertin-style dot density maps in R using Global Human Settlement Layer population data."
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "@id": "https://dieghernan.github.io/#author",
-        "name": "dieghernan",
-        "url": "https://dieghernan.github.io/",
-        "image": "https://dieghernan.github.io/assets/img/site/avatar.png",
-        "homeLocation": {
-          "@type": "Place",
-          "name": "Madrid, Spain"
-        },
-        "sameAs": [
-          "https://x.com/dhernangomez",
-          "https://fosstodon.org/@dhernangomez",
-          "https://bsky.app/profile/dieghernan.bsky.social",
-          "https://github.com/dieghernan/",
-          "https://orcid.org/0000-0001-8457-4658"
-        ]
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": "https://dieghernan.github.io/#website",
-        "url": "https://dieghernan.github.io/",
-        "name": "One World",
-        "publisher": {"@id": "https://dieghernan.github.io/#publisher"}
-      }
-    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="citation_title" content="Beautiful maps with R (V): Point densities">
+    <meta name="citation_author" content="Diego Hernangómez">
+    <meta name="citation_publication_date" content="2023/12/16">
+    <meta name="citation_fulltext_html_url" content="https://dieghernan.github.io/202312_bertin_dots/">
     <title>Beautiful maps with R (V): Point densities | One World</title>
     <link rel="canonical" href="https://dieghernan.github.io/202312_bertin_dots/">
-    <!-- Atom feed -->
-    <link href="https://dieghernan.github.io/atom.xml" type="application/atom+xml" rel="alternate" title="Atom feed One World" >
-    <!-- RSS 2.0 feed -->
-    <link href="https://dieghernan.github.io/rss.xml" type="application/rss+xml" rel="alternate" title="RSS 2.0 feed One World" >
-    <link href="https://dieghernan.github.io/feed.json" type="application/feed+json" rel="alternate" title="JSON Feed One World">
-    <!-- Meta tags -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="author" content="dieghernan" >
-    <meta name="copyright" content="dieghernan" >
+    <meta property="og:url" content="https://dieghernan.github.io/202312_bertin_dots/">
     <meta name="description" content="Create Bertin-style dot density maps in R using Global Human Settlement Layer population data.">
-    <meta name="thumbnail" content="https://dieghernan.github.io/assets/img/blog/202312_finalmap-1.webp" >
-    <meta name="robots" content="index, follow">
-    <!-- OpenGraph -->
-    <meta property="og:title" content="Beautiful maps with R (V): Point densities | One World" >
-    <meta property="og:site_name" content="One World" >
-    <meta property="og:url" content="https://dieghernan.github.io/202312_bertin_dots/" >
-    <meta property="og:type" content="article" >
+    <meta property="og:description" content="Create Bertin-style dot density maps in R using Global Human Settlement Layer population data.">
+    <meta property="og:title" content="Beautiful maps with R (V): Point densities | One World">
+    <meta property="og:site_name" content="One World">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://dieghernan.github.io/assets/img/blog/202312_finalmap-1.webp">
+    <meta property="og:image:alt" content="Dot density map of the Iberian Peninsula. Larger dots represent higher population density, revealing dense urban clusters and sparsely populated interiors.">
+    <meta property="og:image:width" content="1870">
+    <meta property="og:image:height" content="2400">
+    <meta property="og:image:type" content="image/webp">
     <meta property="article:published_time" content="2023-12-16T00:00:00+01:00">
     <meta property="article:author" content="https://dieghernan.github.io/">
     <meta property="article:tag" content="beautiful_maps">
@@ -147,243 +39,147 @@
     <meta property="article:tag" content="rspatial">
     <meta property="article:tag" content="rstats">
     <meta property="article:tag" content="r_bloggers">
-    <meta property="og:description" content="Create Bertin-style dot density maps in R using Global Human Settlement Layer population data." >
-    <meta property="og:locale" content="en_US">
-    <meta property="og:image" content="https://dieghernan.github.io/assets/img/blog/202312_finalmap-1.webp" >
-    <meta property="og:image:alt" content="Dot density map of the Iberian Peninsula. Larger dots represent higher population density, revealing dense urban clusters and sparsely populated interiors." >
-    <meta property="og:image:width" content="1870" >
-    <meta property="og:image:height" content="2400" >
-    <meta property="og:image:type" content="image/webp" >
-    <!-- Twitter/X Cards -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:description" content="Create Bertin-style dot density maps in R using Global Human Settlement Layer population data.">
-    <meta name="twitter:site" content="@dhernangomez" >
-    <meta name="twitter:creator" content="@dhernangomez" >
-    <!-- CSS -->
-    <!-- Preconnect with Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <script src="https://kit.fontawesome.com/afe0d1dec9.js" crossorigin="anonymous"></script>
-    <link rel="preload" href="/assets/js/chulapa_script.min.js" as="script" >
-    <link rel="preload" href="/assets/fonts/Chulapa/Chulapa-Bold_vmod.otf" as="font" type="font/otf" crossorigin>
-    <link rel="stylesheet" id="maincss" href="/assets/css/main.css">
-    <link rel="stylesheet" id="csshigh" href="/assets/css/highlighter.css">
-    <script>
-    (function () {
-      'use strict';
-      var paths = {
-        light: ["/assets/css/main.css", "/assets/css/highlighter.css"],
-        dark: ["/assets/css/dark/main.css", "/assets/css/dark/highlighter.css"]
-      };
-      var themeColors = {
-        light: "",
-        dark: ""
-      };
-      function updateThemeColor(theme) {
-        var meta = document.querySelector('meta[data-chulapa-theme-color]');
-        var color = themeColors[theme];
-        if (!color) { if (meta) meta.remove(); return; }
-        if (!meta) {
-          meta = document.createElement('meta');
-          meta.name = 'theme-color';
-          meta.setAttribute('data-chulapa-theme-color', '');
-          document.head.appendChild(meta);
-        }
-        meta.content = color;
-      }
-      var key = 'chulapa-theme';
-      var mode = 'light';
-      var scheme = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-      var root = document.documentElement;
-      var request = 0;
-      function valid(value) { return ['light', 'dark', 'auto'].indexOf(value) !== -1; }
-      function resolved(value) { return value === 'dark' || (value === 'auto' && scheme && scheme.matches) ? 'dark' : 'light'; }
-      try { var stored = localStorage.getItem(key); if (valid(stored)) mode = stored; } catch (error) {}
-      var theme = resolved(mode);
-      root.dataset.theme = theme;
-      root.dataset.themeMode = mode;
-      root.style.colorScheme = theme;
-      updateThemeColor(theme);
-      /* A link error can come from an optional font import. Verify the end of
-         this exact generated sheet, never an imported or currently active sheet.
-         Unknown imports and inaccessible CSSOM keep the normal safe fallback. */
-      function usable(link, target, index, failed) {
-        try {
-          var rules = link.sheet.cssRules;
-          if (rules.length < 2) return false;
-          var last = rules[rules.length - 1];
-          var expected = (index === 0 ? 'main-' : 'highlighter-') + target;
-          if (!last || last.selectorText !== ':root' ||
-              last.style.getPropertyValue('--chulapa-css-ready').trim() !== expected) return false;
-          if (!failed) return true;
-          if (index !== 0) return false;
-          var imports = 0;
-          for (var i = 0; i < rules.length; i++) {
-            if (rules[i].type !== 3) continue; /* CSSImportRule */
-            var url = new URL(rules[i].href, document.baseURI);
-            if (url.origin !== 'https://fonts.googleapis.com' ||
-                (url.pathname !== '/css' && url.pathname !== '/css2')) return false;
-            imports++;
+    <meta name="twitter:site" content="@dhernangomez">
+    <link rel="alternate" type="application/atom+xml" href="https://dieghernan.github.io/atom.xml" title="Atom feed">
+    <link rel="alternate" type="application/rss+xml" href="https://dieghernan.github.io/rss.xml" title="RSS feed">
+    <link rel="alternate" type="application/feed+json" href="https://dieghernan.github.io/feed.json" title="JSON Feed">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://dieghernan.github.io/202312_bertin_dots/",
+            "url": "https://dieghernan.github.io/202312_bertin_dots/",
+            "isPartOf": { "@id": "https://dieghernan.github.io/#website" },
+            "inLanguage": "en-US",
+            "name": "Beautiful maps with R (V): Point densities",
+            "description": "Create Bertin-style dot density maps in R using Global Human Settlement Layer population data.",
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "@id": "https://dieghernan.github.io/202312_bertin_dots/#primaryimage",
+              "url": "https://dieghernan.github.io/assets/img/blog/202312_finalmap-1.webp"
+            },
+            "breadcrumb": { "@id": "https://dieghernan.github.io/202312_bertin_dots/#breadcrumb" },
+            "mainEntity": { "@id": "https://dieghernan.github.io/202312_bertin_dots/#article" }
+          },
+          {
+            "@type": "BlogPosting",
+            "@id": "https://dieghernan.github.io/202312_bertin_dots/#article",
+            "mainEntityOfPage": { "@id": "https://dieghernan.github.io/202312_bertin_dots/" },
+            "isPartOf": [
+              { "@id": "https://dieghernan.github.io/#series-beautiful-maps" }
+            ],
+            "headline": "Beautiful maps with R (V): Point densities",
+            "inLanguage": "en-US",
+            "description": "Create Bertin-style dot density maps in R using Global Human Settlement Layer population data.",
+            "datePublished": "2023-12-16T00:00:00+01:00",
+            "author": { "@id": "https://dieghernan.github.io/#author" },
+            "keywords": [
+              "beautiful_maps",
+              "maps",
+              "ggplot2",
+              "sf",
+              "terra",
+              "tidyterra",
+              "giscoR",
+              "rspatial",
+              "rstats",
+              "r_bloggers"
+            ],
+            "image": [
+              "https://dieghernan.github.io/assets/img/blog/202312_finalmap-1.webp"
+            ],
+            "publisher": { "@id": "https://dieghernan.github.io/#publisher" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://dieghernan.github.io/#author",
+            "name": "dieghernan",
+            "url": "https://dieghernan.github.io/",
+            "image": "https://dieghernan.github.io/assets/img/site/avatar.png",
+            "homeLocation": {
+              "@type": "Place",
+              "name": "Madrid, Spain"
+            },
+            "sameAs": [
+              "https://x.com/dhernangomez",
+              "https://fosstodon.org/@dhernangomez",
+              "https://bsky.app/profile/dieghernan.bsky.social",
+              "https://github.com/dieghernan",
+              "https://orcid.org/0000-0001-8457-4658"
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://dieghernan.github.io/#publisher",
+            "name": "dieghernan",
+            "url": "https://dieghernan.github.io/",
+            "image": "https://dieghernan.github.io/assets/img/site/avatar.png"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://dieghernan.github.io/202312_bertin_dots/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/202312_bertin_dots/#breadcrumb-1",
+                "position": 1,
+                "name": "Blog",
+                "item": "https://dieghernan.github.io/blog/"
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/202312_bertin_dots/#breadcrumb-2",
+                "position": 2,
+                "name": "Beautiful maps with R (V): Point densities"
+              }
+            ]
+          },
+          {
+            "@type": "CreativeWorkSeries",
+            "@id": "https://dieghernan.github.io/#series-beautiful-maps",
+            "name": "Beautiful maps with R",
+            "hasPart": [
+              { "@id": "https://dieghernan.github.io/201906_Beautiful1/#article" },
+              { "@id": "https://dieghernan.github.io/201906_Beautiful2/#article" },
+              { "@id": "https://dieghernan.github.io/201912_Beautiful3/#article" },
+              { "@id": "https://dieghernan.github.io/202201_maps-flags/#article" },
+              { "@id": "https://dieghernan.github.io/202312_bertin_dots/#article" }
+            ]
           }
-          return imports > 0;
-        } catch (error) { return false; }
+        ]
       }
-      /* Recover initial dark CSS failures without discarding the saved choice. */
-      if (theme === 'dark') {
-        var initialPending = ['maincss', 'csshigh'];
-        function stopInitialListeners() {
-          document.removeEventListener('error', initialFinished, true);
-          document.removeEventListener('load', initialFinished, true);
-        }
-        function initialFinished(event) {
-          var ids = ['maincss', 'csshigh'];
-          var link = event.target;
-          if (link !== document.getElementById(link.id)) return;
-          var index = initialPending.indexOf(link.id);
-          if (index === -1) return;
-          if (usable(link, 'dark', ids.indexOf(link.id), event.type === 'error')) {
-            initialPending.splice(index, 1);
-            if (!initialPending.length) stopInitialListeners();
-            return;
-          }
-          stopInitialListeners();
-          ++request;
-          ids.forEach(function (id, index) {
-            var current = document.getElementById(id);
-            if (current) current.href = paths.light[index];
-          });
-          root.dataset.theme = 'light';
-          root.style.colorScheme = 'light';
-          updateThemeColor('light');
-          controls();
-        }
-        document.addEventListener('error', initialFinished, true);
-        document.addEventListener('load', initialFinished, true);
-      }
-      /* Static light links also work when CSP blocks this script. Replace them
-         with parser-blocking dark links before body content can be painted. */
-      if (theme === 'dark') {
-        ['maincss', 'csshigh'].forEach(function (id, index) {
-          document.getElementById(id).remove();
-          document.write('<link rel="stylesheet" id="' + id + '" href="' + paths.dark[index] + '">');
-        });
-      }
-      function controls() {
-        var names = {light: 'Light', dark: 'Dark', auto: 'Auto'};
-        var icons = {light: 'fas fa-sun', dark: 'fas fa-moon', auto: 'fa fa-adjust'};
-        document.querySelectorAll('.chulapa-theme-selector').forEach(function (selector) {
-          var button = selector.querySelector('.chulapa-theme-toggle');
-          if (!button) { selector.hidden = true; return; }
-          button.setAttribute('aria-label', 'Color theme: ' + names[mode]);
-          button.title = 'Color theme: ' + names[mode];
-          var icon = button.querySelector('i');
-          var label = button.querySelector('.chulapa-theme-label');
-          if (icon) icon.className = icons[mode];
-          if (label) label.textContent = names[mode];
-          selector.querySelectorAll('[data-theme-mode]').forEach(function (option) {
-            var selected = option.dataset.themeMode === mode;
-            option.classList.toggle('active', selected);
-            option.setAttribute('aria-pressed', String(selected));
-          });
-          selector.hidden = false;
-        });
-      }
-      function apply(value) {
-        var ids = ['maincss', 'csshigh'];
-        var previous = ids.map(function (id) { return document.getElementById(id); });
-        /* Custom head overrides may remove the managed stylesheet pair. */
-        if (previous.some(function (link) { return !link || link.tagName !== 'LINK'; })) return false;
-        var target = resolved(value);
-        var currentRequest = ++request;
-        mode = value;
-        root.dataset.themeMode = mode;
-        controls();
-        if (target === root.dataset.theme) return true;
-        var links = paths[target].map(function (url) {
-          var link = document.createElement('link');
-          link.rel = 'stylesheet';
-          link.media = 'not all';
-          link.href = url;
-          return link;
-        });
-        var loaded = 0;
-        function discard() { links.forEach(function (link) { link.remove(); }); }
-        function failed() {
-          discard();
-          if (currentRequest === request) {
-            ++request;
-            controls();
-          }
-        }
-        links.forEach(function (link, index) {
-          var settled = false;
-          function finished(event) {
-            if (settled) return;
-            settled = true;
-            if (!usable(link, target, index, event.type === 'error')) { failed(); return; }
-            if (++loaded !== 2) return;
-            if (currentRequest !== request) { discard(); return; }
-            /* Do not overwrite stylesheets replaced by custom scripts while loading. */
-            if (previous.some(function (old, index) { return document.getElementById(ids[index]) !== old; })) { failed(); return; }
-            ids.forEach(function (id, index) {
-              previous[index].remove();
-              links[index].id = id;
-              links[index].media = 'all';
-            });
-            root.dataset.theme = target;
-            root.style.colorScheme = target;
-            updateThemeColor(target);
-          }
-          link.onerror = finished;
-          link.onload = finished;
-          /* Keep the custom stylesheet last in the cascade. */
-          document.head.insertBefore(link, previous[0]);
-        });
-        return true;
-      }
-      /* Preserve the prototype's entry point for custom controls, with one initialization read. */
-      window.chulapaSetThemeMode = function (value) {
-        if (!valid(value) || !apply(value)) return;
-        try { localStorage.setItem(key, mode); } catch (error) {}
-      };
-      document.addEventListener('DOMContentLoaded', controls);
-      document.addEventListener('click', function (event) {
-        var option = event.target.closest && event.target.closest('.chulapa-theme-selector [data-theme-mode]');
-        if (!option || !valid(option.dataset.themeMode)) return;
-        window.chulapaSetThemeMode(option.dataset.themeMode);
-        var button = option.closest('.chulapa-theme-selector').querySelector('.chulapa-theme-toggle');
-        if (button) button.focus();
-      });
-      window.addEventListener('storage', function (event) {
-        if (event.key === key || event.key === null) apply(valid(event.newValue) ? event.newValue : 'light');
-      });
-      if (scheme) {
-        var changed = function () { if (mode === 'auto') apply('auto'); };
-        if (scheme.addEventListener) scheme.addEventListener('change', changed);
-        else if (scheme.addListener) scheme.addListener(changed);
-      }
-    })();
     </script>
-    <!-- Custom css -->
-    <link rel="stylesheet" href="https://dieghernan.github.io/assets/css/custom.css" >
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.min.js"></script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <link rel="preload" href="https://dieghernan.github.io/assets/fonts/chulapa/Chulapa-Bold.woff2" as="font" type="font/woff2"
+          crossorigin>
+    <script src="https://dieghernan.github.io/assets/js/color-mode.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-FWXW2HLTVZ"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-FWXW2HLTVZ');
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-FWXW2HLTVZ");
     </script>
-    <script data-goatcounter="https://dieghernan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-    <meta name="citation_title" content="Beautiful maps with R (V): Point densities">
-    <meta name="citation_author" content="Diego Hernangómez">
-    <meta name="citation_publication_date" content="2023/12/16">
-    <meta name="citation_fulltext_html_url" content="https://dieghernan.github.io/202312_bertin_dots/">
+    <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://dieghernan.goatcounter.com/count"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+          integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+    <script defer src="https://kit.fontawesome.com/afe0d1dec9.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100..700&amp;family=Inter:wght@100..900&amp;family=Inter+Tight:wght@100..900&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
+    <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/assets/css/main.css">
+    <link rel="stylesheet" href="https://dieghernan.github.io/assets/css/custom.css">
+    <script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"
+            integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" crossorigin="anonymous"></script>
     <link rel="describedby" type="text/plain" href="/llms.txt">
+
+
     <!-- start custom head snippets -->
     <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
     <link rel="indieauth-metadata" href="https://indiekey.id/.well-known/oauth-authorization-server/s/j35a2ja6eg5casc2">
@@ -394,208 +190,225 @@
     <link rel="authorization_endpoint" href="https://indiekey.id/s/j35a2ja6eg5casc2/auth">
     <link rel="token_endpoint" href="https://indiekey.id/token">
     <link rel="microsub" href="https://aperture.p3k.io/microsub/1119">
+
     <!-- favicons -->
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicons/favicon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicons/favicon-16x16.png">
     <link rel="manifest" href="/assets/img/favicons/site.webmanifest">
-    <link rel="mask-icon" href="/assets/img/favicons/safari-pinned-tab.svg" color="#5bbad5">
     <link rel="icon" href="/assets/img/favicons/favicon.ico" sizes="any">
-    <meta name="msapplication-TileColor" content="#2b5797">
-    <meta name="msapplication-TileImage" content="/assets/img/favicons/mstile-144x144.png">
-    <meta name="msapplication-config" content="/assets/img/favicons/browserconfig.xml">
-    <meta name="theme-color" content="#000000">
     <meta name="follow.it-verification-code" content="pQEJ5nNhCNfeV1pq9UBP">
     <!-- end custom head snippets -->
     <!-- verification -->
     <meta name="disfora-site-verification" content="9bdeb6d8ec48224ae57697debee86af8">
-</head>
-<body class="d-flex flex-column" id="body">
-	<a class="sr-only sr-only-focusable chulapa-skip-link" href="#chulapa-content">Skip to content</a>
-	<nav class="navbar navbar-expand-lg sticky-top navbar-chulapa" aria-label="primary-navigation">
-	<div class="container-fluid mx-md-2">
-			<a class="navbar-brand font-weight-bold" href="https://dieghernan.github.io/"><img src="https://dieghernan.github.io/assets/img/favicons/android-chrome-72x72.png" width="30" height="30" class="d-inline-block align-top rounded-lg mr-1" alt="NavbarLogo">One World</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarToggler" aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation">
-				<span class="navbar-toggler-icon"></span>
-			</button>
-			<div class="collapse navbar-collapse" id="navbarToggler">
-				<ul class="navbar-nav ml-auto"><li class="nav-item">
-						<a class="nav-link " href="https://dieghernan.github.io/blog/">Blog</a>
-					</li><li class="nav-item">
-						<a class="nav-link " href="https://dieghernan.github.io/projects">Projects</a>
-					</li><li class="nav-item">
-						<a class="nav-link " href="https://dieghernan.github.io/series/">Series</a>
-					</li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle " id="Resources" data-toggle="dropdown" aria-expanded="false">Resources</button>
-						<div class="dropdown-menu dropdown-menu-right" role="group" aria-labelledby="Resources"><a class="dropdown-item " href="https://dieghernan.github.io/gallery"><i class="fas fa-images mr-1"></i>Gallery</a><a class="dropdown-item " href="https://dieghernan.github.io/music"><i class="fas fa-headphones mr-1"></i>Music</a><a class="dropdown-item " href="https://github.com/dieghernan/dieghernan.github.io"><i class="fab fa-github mr-1"></i>GitHub</a></div>
-					</li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle " id="Archives" data-toggle="dropdown" aria-expanded="false">Archives</button>
-						<div class="dropdown-menu dropdown-menu-right" role="group" aria-labelledby="Archives"><a class="dropdown-item " href="https://dieghernan.github.io/archive">By date</a><a class="dropdown-item " href="https://dieghernan.github.io/tags">By tags</a></div>
-					</li><li class="nav-item">
-						<a class="nav-link " href="https://dieghernan.github.io/about">About</a>
-					</li><li class="nav-item">
-						<a class="nav-link " href="https://dieghernan.github.io/search"><svg class="chulapa-icon"
-     aria-hidden="true"
-     width="1.25em" height="1.25em" fill="currentColor"
-     viewBox="0 0 640 640">
-  <!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->
- <path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" />
-</svg><span class="d-lg-none ml-1" aria-hidden="true">Search</span><span class="sr-only">Search</span>
-						</a>
-					</li>
-<li class="nav-item dropdown chulapa-theme-selector" hidden>
-  <button type="button" class="nav-link dropdown-toggle chulapa-theme-toggle" id="chulapa-theme-classic" data-toggle="dropdown" aria-expanded="false" aria-label="Color theme: Light" title="Color theme: Light">
-    <span class="chulapa-theme-icon" aria-hidden="true"><svg class="chulapa-icon"
-     aria-hidden="true"
-     width="1.25em" height="1.25em" fill="currentColor" data-icon-mode="light"
-     viewBox="0 0 640 640">
-  <!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->
- <path d="M320 32C328.4 32 336.3 36.4 340.6 43.7L396.1 136.3L500.9 110C509.1 108 517.8 110.4 523.7 116.3C529.6 122.2 532 131 530 139.1L503.7 243.8L596.4 299.3C603.6 303.6 608.1 311.5 608.1 319.9C608.1 328.3 603.7 336.2 596.4 340.5L503.7 396.1L530 500.8C532 509 529.6 517.7 523.7 523.6C517.8 529.5 509 532 500.9 530L396.2 503.7L340.7 596.4C336.4 603.6 328.5 608.1 320.1 608.1C311.7 608.1 303.8 603.7 299.5 596.4L243.9 503.7L139.2 530C131 532 122.4 529.6 116.4 523.7C110.4 517.8 108 509 110 500.8L136.2 396.1L43.6 340.6C36.4 336.2 32 328.4 32 320C32 311.6 36.4 303.7 43.7 299.4L136.3 243.9L110 139.1C108 130.9 110.3 122.3 116.3 116.3C122.3 110.3 131 108 139.2 110L243.9 136.2L299.4 43.6L301.2 41C305.7 35.3 312.6 31.9 320 31.9zM320 176C240.5 176 176 240.5 176 320C176 399.5 240.5 464 320 464C399.5 464 464 399.5 464 320C464 240.5 399.5 176 320 176zM320 416C267 416 224 373 224 320C224 267 267 224 320 224C373 224 416 267 416 320C416 373 373 416 320 416z" />
-</svg><svg class="chulapa-icon"
-     aria-hidden="true"
-     width="1.25em" height="1.25em" fill="currentColor" data-icon-mode="dark"
-     viewBox="0 0 640 640">
-  <!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->
- <path d="M320 64C178.6 64 64 178.6 64 320C64 461.4 178.6 576 320 576C388.8 576 451.3 548.8 497.3 504.6C504.6 497.6 506.7 486.7 502.6 477.5C498.5 468.3 488.9 462.6 478.8 463.4C473.9 463.8 469 464 464 464C362.4 464 280 381.6 280 280C280 207.9 321.5 145.4 382.1 115.2C391.2 110.7 396.4 100.9 395.2 90.8C394 80.7 386.6 72.5 376.7 70.3C358.4 66.2 339.4 64 320 64z" />
-</svg><svg class="chulapa-icon"
-     aria-hidden="true"
-     width="1.25em" height="1.25em" fill="currentColor" data-icon-mode="auto"
-     viewBox="0 0 640 640">
-  <!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->
- <path d="M512 320C512 214 426 128 320 128L320 512C426 512 512 426 512 320zM64 320C64 178.6 178.6 64 320 64C461.4 64 576 178.6 576 320C576 461.4 461.4 576 320 576C178.6 576 64 461.4 64 320z" />
-</svg></span>
-    <span class="chulapa-theme-label">Light</span>
-  </button>
- <div class="dropdown-menu dropdown-menu-right" role="group" aria-labelledby="chulapa-theme-classic">
-    <button type="button" class="dropdown-item" data-theme-mode="light" aria-pressed="true"><svg class="chulapa-icon mr-1"
-     aria-hidden="true"
-     width="1.25em" height="1.25em" fill="currentColor"
-     viewBox="0 0 640 640">
-  <!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->
- <path d="M320 32C328.4 32 336.3 36.4 340.6 43.7L396.1 136.3L500.9 110C509.1 108 517.8 110.4 523.7 116.3C529.6 122.2 532 131 530 139.1L503.7 243.8L596.4 299.3C603.6 303.6 608.1 311.5 608.1 319.9C608.1 328.3 603.7 336.2 596.4 340.5L503.7 396.1L530 500.8C532 509 529.6 517.7 523.7 523.6C517.8 529.5 509 532 500.9 530L396.2 503.7L340.7 596.4C336.4 603.6 328.5 608.1 320.1 608.1C311.7 608.1 303.8 603.7 299.5 596.4L243.9 503.7L139.2 530C131 532 122.4 529.6 116.4 523.7C110.4 517.8 108 509 110 500.8L136.2 396.1L43.6 340.6C36.4 336.2 32 328.4 32 320C32 311.6 36.4 303.7 43.7 299.4L136.3 243.9L110 139.1C108 130.9 110.3 122.3 116.3 116.3C122.3 110.3 131 108 139.2 110L243.9 136.2L299.4 43.6L301.2 41C305.7 35.3 312.6 31.9 320 31.9zM320 176C240.5 176 176 240.5 176 320C176 399.5 240.5 464 320 464C399.5 464 464 399.5 464 320C464 240.5 399.5 176 320 176zM320 416C267 416 224 373 224 320C224 267 267 224 320 224C373 224 416 267 416 320C416 373 373 416 320 416z" />
-</svg>Light</button>
-    <button type="button" class="dropdown-item" data-theme-mode="dark" aria-pressed="false"><svg class="chulapa-icon mr-1"
-     aria-hidden="true"
-     width="1.25em" height="1.25em" fill="currentColor"
-     viewBox="0 0 640 640">
-  <!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->
- <path d="M320 64C178.6 64 64 178.6 64 320C64 461.4 178.6 576 320 576C388.8 576 451.3 548.8 497.3 504.6C504.6 497.6 506.7 486.7 502.6 477.5C498.5 468.3 488.9 462.6 478.8 463.4C473.9 463.8 469 464 464 464C362.4 464 280 381.6 280 280C280 207.9 321.5 145.4 382.1 115.2C391.2 110.7 396.4 100.9 395.2 90.8C394 80.7 386.6 72.5 376.7 70.3C358.4 66.2 339.4 64 320 64z" />
-</svg>Dark</button>
-    <button type="button" class="dropdown-item" data-theme-mode="auto" aria-pressed="false"><svg class="chulapa-icon mr-1"
-     aria-hidden="true"
-     width="1.25em" height="1.25em" fill="currentColor"
-     viewBox="0 0 640 640">
-  <!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->
- <path d="M512 320C512 214 426 128 320 128L320 512C426 512 512 426 512 320zM64 320C64 178.6 178.6 64 320 64C461.4 64 576 178.6 576 320C576 461.4 461.4 576 320 576C178.6 576 64 461.4 64 320z" />
-</svg>Auto</button>
- </div>
-</li>
-			</ul>
-			</div></div>
-</nav>
-			<div id="chulapa-content" tabindex="-1"></div>
-	<div class="h-entry d-flex flex-column flex-fill">
-  <a class="u-url d-none" href="https://dieghernan.github.io/202312_bertin_dots/">Invisible link to canonical for Microformats</a>
-    <img class="u-photo u-featured d-none" src="https://dieghernan.github.io/assets/img/blog/202312_finalmap-1.webp" alt="Dot density map of the Iberian Peninsula. Larger dots represent higher population density, revealing dense urban clusters and sparsely populated interiors.">
-  <a class="u-bridgy-fed d-none" href="https://fed.brid.gy/" hidden="from-humans">Invisible link for fed.brid.gy</a>
- <main class="d-flex flex-column flex-fill">
-<header class="header-chulapa"><div class="container-fluid header-chulapa-img w-100" style="background-image: url('https://dieghernan.github.io/assets/img/blog/202312_finalmap-1.webp')">
-     </div><div class="container-lg mt-2">
-       <div class="row">
-           <div class="col-lg-8 offset-lg-2">
-           <h1 class="p-name">Beautiful maps with <strong>R</strong> (V): Point densities</h1><p class="lead chulapa-subtitle p-summary">Bertin’s dot density maps with <strong>R</strong> and GHSL</p>
-           <hr class="mb-0">
-			</div>
-		</div>
-	</div>
-</header>
- <div class="container-lg pb-3 flex-fill">
-<div class="row my-1 pr-1 pr-lg-0">
-<div class="col-lg-5 offset-lg-2 col small">
- <nav aria-label="breadcrumb" class="chulapa-breadcrumb">
-  <ol class="breadcrumb my-0 py-0 chulapa-bg-transparent pl-0" itemscope itemtype="https://schema.org/BreadcrumbList" itemid="https://dieghernan.github.io/202312_bertin_dots/#breadcrumb">
-            <li class="breadcrumb-item" itemprop="itemListElement" itemscope
-          itemtype="https://schema.org/ListItem" itemid="https://dieghernan.github.io/202312_bertin_dots/#breadcrumb-1"><a href="https://dieghernan.github.io/blog/" itemprop="item"><span itemprop="name">Blog</span></a>
-         <meta itemprop="position" content="1" ></li>
-      <li class="breadcrumb-item active" aria-current="page" itemprop="itemListElement" itemscope
-          itemtype="https://schema.org/ListItem" itemid="https://dieghernan.github.io/202312_bertin_dots/#breadcrumb-2">
-      <link itemprop="item" href="https://dieghernan.github.io/202312_bertin_dots/">
-        <span itemprop="name">Beautiful maps with R (V): Point densities</span>
-       <meta itemprop="position" content="2" >
-     </li>
- </ol>
- </nav>
- <div class="chulapaDateSocial">
-            <time datetime="2023-12-16T00:00:00+01:00" class="dt-published" >16 Dec 2023</time>
-        </div></div>
-         <div class="col-auto col-lg-3 lead chulapaDateSocial chulapa-share-links d-flex align-self-start flex-wrap justify-content-end mr-n1">
-            <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdieghernan.github.io%2F202312_bertin_dots%2F&amp;text=Beautiful+maps+with+R+%28V%29%3A+Point+densities&amp;via=dhernangomez&amp;hashtags=beautiful_maps%2Cmaps%2Cggplot2%2Csf%2Cterra%2Ctidyterra%2CgiscoR%2Crspatial%2Crstats%2Cr_bloggers" title="Share on X" aria-label="Share on X"><i class="fab fa-square-x-twitter fa-lg" aria-hidden="true"></i></a>
-            <a class="ml-1" href="https://bsky.app/intent/compose?text=Beautiful+maps+with+R+%28V%29%3A+Point+densities+https%3A%2F%2Fdieghernan.github.io%2F202312_bertin_dots%2F+%23beautiful_maps+%23maps+%23ggplot2+%23sf+%23terra+%23tidyterra+%23giscoR+%23rspatial+%23rstats+%23r_bloggers" title="Share on Bluesky" aria-label="Share on Bluesky"><i class="fa-brands fa-square-bluesky fa-lg" aria-hidden="true"></i></a>
-            <a class="ml-1 d-none d-sm-inline" href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fdieghernan.github.io%2F202312_bertin_dots%2F" title="Share on Facebook" aria-label="Share on Facebook"><i class="fab fa-facebook-square fa-lg" aria-hidden="true"></i></a>
-            <a class="ml-1 d-none d-sm-inline" href="https://api.whatsapp.com/send?text=Beautiful+maps+with+R+%28V%29%3A+Point+densities+https%3A%2F%2Fdieghernan.github.io%2F202312_bertin_dots%2F" title="Share on WhatsApp" aria-label="Share on WhatsApp"><i class="fab fa-whatsapp-square fa-lg" aria-hidden="true"></i></a>
-            <a class="ml-1 d-none d-sm-inline" href="https://www.linkedin.com/shareArticle?url=https%3A%2F%2Fdieghernan.github.io%2F202312_bertin_dots%2F&amp;title=Beautiful+maps+with+R+%28V%29%3A+Point+densities" title="Share on LinkedIn" aria-label="Share on LinkedIn"><i class="fab fa-linkedin fa-lg" aria-hidden="true"></i></a>
-         </div></div>
-   <div class="row pt-2">
-     <aside class="col-lg-2 mt-lg-3 small"><div class="h-card p-author chulapa-post-author"><a class="u-url d-none" href="https://dieghernan.github.io/">dieghernan</a><div class="row d-flex align-items-center mb-2"><img src="https://dieghernan.github.io/assets/img/site/avatar.png" alt="dieghernan" class="ml-3 mr-0 mx-lg-auto mb-lg-1 chulapa-avatar-size u-photo"><div class="col-9 col-lg-12 text-lg-center p-name">
-						dieghernan
-					</div>
-				</div>
-				<div class="row mb-2 mb-lg-0">
-					<div class="col text-lg-center"><address class="d-inline d-lg-block mr-2 mx-lg-auto mb-lg-2 small chulapa-links-hover-only">
-						  <a class="pr-lg-0 p-region" href="https://www.google.com/maps/search/?api=1&query=Madrid%2C+Spain">
-						    <i class="fas fa-map-marker-alt fa-lg mr-1" aria-hidden="true"></i>Madrid, Spain</a>
-						</address><div class="d-inline my-1 mx-lg-0 chulapa-links-hover-only"><a class="mr-2 mx-lg-1 u-url" href="https://x.com/dhernangomez" title="My Twitter/X" aria-label="My Twitter/X" ><i class="fab fa-square-x-twitter fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" href="https://fosstodon.org/@dhernangomez" title="My Mastodon" aria-label="My Mastodon" ><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" href="https://bsky.app/profile/dieghernan.bsky.social" title="My Bluesky" aria-label="My Bluesky" ><i class="fa-brands fa-square-bluesky fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" href="https://github.com/dieghernan/" title="My GitHub" aria-label="My GitHub" ><i class="fab fa-github fa-lg" aria-hidden="true"></i></a><a class="mr-2 mx-lg-1 u-url" href="https://orcid.org/0000-0001-8457-4658" title="My Orcid" aria-label="My Orcid" ><i class="fa-brands fa-orcid fa-lg" aria-hidden="true"></i></a></div></div>
-				</div>
-				</div>
-</aside>
-     <article id="maincontent" class="col-lg-8 mt-3">
-	<button type="button" class="btn btn-primary btn-sm rounded-right position-fixed chulapa-btn-sidebar bs-canvas-anim chulapa-btn-nofocus chulapa-fa-static" id='chulapa-sidetoc-toggle' onclick="openSideBar()" aria-label="Open Sidebar" aria-expanded="false" aria-controls="sideBar" hidden>
-		<i class="fa-solid fa-plus"></i><span class="sr-only">Open Sidebar</span>
-	</button>
-	<div class="bs-canvas bs-canvas-anim bs-canvas-left position-fixed navbar-chulapa h-100" id='sideBar' aria-hidden="true" inert>
-		<p class="pt-2 pb-1 px-3">
-			<button type="button" class="navbar-text close chulapa-btn-nofocus chulapa-fa-static" aria-label="Close" onclick="closeSideBar()">
-				<i class="fa-solid fa-times"></i><span class="sr-only">Close Sidebar</span>
-			</button>
-		</p>
-		<nav class="navbar-nav px-3 my-auto" aria-label="Sidebar table of contents">
-		 <p class="mb-2"><a class="nav-link font-weight-bold lead" href="#">Beautiful maps with <strong>R</strong> (V): Point densities</a></p>
-			<ul class="nav flex-column" id="sidetoc"><li class="nav-item nav d-block"><a href="#libraries" class="nav-link">Libraries</a></li><li class="nav-item nav d-block"><a href="#get-the-data" class="nav-link">Get the data</a></li><li class="nav-item nav d-block"><a href="#data-wrangling" class="nav-link">Data wrangling</a></li><li class="nav-item nav d-block"><a href="#final-plot" class="nav-link">Final plot</a></li><li class="nav-item nav d-block"><a href="#alternative-hexagonal-grid" class="nav-link">Alternative hexagonal grid</a></li><li class="nav-item nav d-block"><a href="#references" class="nav-link">References</a></li></ul>
-		</nav>   
-	</div>
-<!-- chulapa-search-skip -->
-<div class="chulapa-series-indices chulapa-series-columns-1 small mb-3">
-<div class="chulapa-series">
-<div class="font-weight-bold">
- <div>Beautiful maps with R</div>
- <div class="chulapa-series-position">Issue 5 of 5</div>
-</div>
-<div class="chulapa-series-controls">
- <progress class="chulapa-series-progress" value="5" max="5" aria-label="Beautiful maps with R progress, Issue 5 of 5">5 of 5</progress>
- <nav aria-label="Beautiful maps with R previous and next" class="d-flex flex-wrap align-items-center"><a class="btn btn-sm chulapa-series-link mr-1" href="/202201_maps-flags/" title="Beautiful maps with R (IV): Fun with flags revisited"><i class="fa fa-chevron-left mr-1" aria-hidden="true"></i>Previous<span class="sr-only">: Beautiful maps with R (IV): Fun with flags revisited</span></a><button type="button" class="btn btn-sm chulapa-series-link" disabled>Next<i class="fa fa-chevron-right ml-1" aria-hidden="true"></i></button></nav>
-</div>
-<details class="chulapa-series-index mt-1">
-  <summary>Issues<span class="sr-only">: Beautiful maps with R</span></summary>
- <nav aria-label="Beautiful maps with R">
-   <ol class="mb-0 pl-4"><li><a class="chulapa-series-item" href="/201906_Beautiful1/">Beautiful maps with R (I): Fishnets, honeycombs and pixels</a></li><li><a class="chulapa-series-item" href="/201906_Beautiful2/">Beautiful maps with R (II): Fun with flags</a></li><li><a class="chulapa-series-item" href="/201912_Beautiful3/">Beautiful maps with R (III): Patterns and hatched maps</a></li><li><a class="chulapa-series-item" href="/202201_maps-flags/">Beautiful maps with R (IV): Fun with flags revisited</a></li><li class="text-muted"><span aria-current="page" class="chulapa-series-item font-weight-bold">Beautiful maps with R (V): Point densities <i class="fas fa-arrow-left" aria-hidden="true"></i></span></li></ol>
- </nav>
-</details>
-</div>
-</div>
-<!-- /chulapa-search-skip -->
-       <div class="e-content"><p>Recently, the <a href="https://r-graph-gallery.com/"><strong>R</strong> Graph Gallery</a> published a
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
+    <header class="sticky-top" id="site-header">
+      <nav class="chulapa-navbar navbar lg:navbar-expand bg-1 border-bottom" aria-label="Primary">
+        <div class="lg:container">
+          <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/">
+            <img src="https://dieghernan.github.io/assets/img/favicons/android-chrome-72x72.png" width="30" height="30" alt="">
+            <span>One World</span>
+          </a>
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
+                  data-more-label="More">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="primary-menu-title"><span>One World</span></h2>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+            </div>
+            <div class="drawer-body">
+              <ul class="navbar-nav text-start">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/blog/"><span>Blog</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/projects"><span>Projects</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/series/"><span>Series</span></a>
+                </li>
+                <li class="nav-item position-relative">
+                  <button class="nav-link" type="button" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" id="primary-submenu-4"
+                          aria-controls="primary-submenu-4-items">
+                    <span>Resources</span> <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="primary-submenu-4-items" aria-labelledby="primary-submenu-4">
+                    <a class="menu-item" href="https://dieghernan.github.io/gallery"><span><i class="bi bi-images me-1" aria-hidden="true"></i>Gallery</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/music"><span><i class="bi bi-headphones me-1" aria-hidden="true"></i>Music</span></a>
+                    <a class="menu-item" href="https://github.com/dieghernan/dieghernan.github.io"><span><i class="bi bi-github me-1" aria-hidden="true"></i>GitHub</span></a>
+                  </div>
+                </li>
+                <li class="nav-item position-relative">
+                  <button class="nav-link" type="button" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" id="primary-submenu-5"
+                          aria-controls="primary-submenu-5-items">
+                    <span>Archives</span> <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="primary-submenu-5-items" aria-labelledby="primary-submenu-5">
+                    <a class="menu-item" href="https://dieghernan.github.io/archive"><span>By date</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/tags"><span>By tags</span></a>
+                  </div>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/about"><span>About</span></a>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+          <div class="d-flex align-items-center gap-1 ms-auto">
+            <a class="btn-icon chulapa-navbar-action chulapa-search-toggle" href="https://dieghernan.github.io/search.html"
+               aria-label="Search" title="Search"
+               data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+            </a>
+            <div class="position-relative" id="site-color-mode-control" data-color-mode-control hidden>
+              <button class="btn-icon chulapa-navbar-action" type="button" id="site-color-mode" data-bs-toggle="menu"
+                      data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
+                      aria-label="Color mode"
+                      data-state-label="Color mode: %mode%">
+                <span class="bi bi-sun-fill" id="site-color-mode-icon" data-color-mode-icon aria-hidden="true"></span>
+              </button>
+              <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
+                <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
+                  <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
+                </button>
+                <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
+                  <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
+                </button>
+                <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
+                  <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
+                </button>
+              </div>
+            </div>
+            <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </nav>
+      <dialog class="dialog dialog-lg dialog-scrollable sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
+        <div class="dialog-header">
+          <h2 class="dialog-title fs-md" id="chulapa-search-title">Search</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close search"></button>
+        </div>
+        <div class="dialog-body">
+          <div class="chulapa-search d-flex flex-column gap-4" data-chulapa-search="algolia" data-mode="dialog"
+               data-status-suggested="Suggested results"
+               data-status-none="No results for “%query%”"
+               data-status-one="1 result"
+               data-status-other="%count% results"
+               data-status-unavailable="Search is not available right now."
+               data-index="blog" data-app="KOIKA5PDQO"
+               data-search-key="7f1fe42bef3f03458cb3a911ebc7e0ac" data-site-root="https://dieghernan.github.io/">
+            <form role="search" action="/search.html" method="get">
+              <label class="visually-hidden" for="chulapa-search-dialog-input">Search</label>
+              <label class="form-control form-adorn">
+                <div class="form-adorn-icon" aria-hidden="true">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                </div>
+                <input class="form-ghost" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
+                     autocomplete="off" spellcheck="false" autofocus>
+              </label>
+            </form>
+            <p class="chulapa-search-status small fg-2 mb-0" role="status" id="chulapa-search-dialog-status"></p>
+            <ol class="chulapa-search-results d-flex flex-column gap-4 list-unstyled mb-0" aria-label="Search results"></ol>
+            <p class="chulapa-search-all mb-0" hidden><a href="/search.html">See all results</a></p>
+            <p class="chulapa-search-attribution text-end mb-0">
+              <a href="https://www.algolia.com/?utm_source=instantsearch.js&amp;utm_medium=website&amp;utm_campaign=poweredby" aria-label="Search by Algolia"><!-- Logo paths: https://github.com/algolia/instantsearch/blob/master/packages/instantsearch.js/src/components/PoweredBy/PoweredBy.tsx -->
+          <svg class="chulapa-algolia-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 572 64" width="143" height="16" aria-hidden="true" focusable="false">
+            <path d="M16 48.3c-3.4 0-6.3-.6-8.7-1.7A12.4 12.4 0 0 1 1.9 42C.6 40 0 38 0 35.4h6.5a6.7 6.7 0 0 0 3.9 6c1.4.7 3.3 1.1 5.6 1.1 2.2 0 4-.3 5.4-1a7 7 0 0 0 3-2.4 6 6 0 0 0 1-3.4c0-1.5-.6-2.8-1.9-3.7-1.3-1-3.3-1.6-5.9-1.8l-4-.4c-3.7-.3-6.6-1.4-8.8-3.4a10 10 0 0 1-3.3-7.9c0-2.4.6-4.6 1.8-6.4a12 12 0 0 1 5-4.3c2.2-1 4.7-1.6 7.5-1.6s5.5.5 7.6 1.6a12 12 0 0 1 5 4.4c1.2 1.8 1.8 4 1.8 6.7h-6.5a6.4 6.4 0 0 0-3.5-5.9c-1-.6-2.6-1-4.4-1s-3.2.3-4.4 1c-1.1.6-2 1.4-2.6 2.4-.5 1-.8 2-.8 3.1a5 5 0 0 0 1.5 3.6c1 1 2.6 1.7 4.7 1.9l4 .3c2.8.2 5.2.8 7.2 1.8 2.1 1 3.7 2.2 4.9 3.8a9.7 9.7 0 0 1 1.7 5.8c0 2.5-.7 4.7-2 6.6a13 13 0 0 1-5.6 4.4c-2.4 1-5.2 1.6-8.4 1.6Zm35.6 0c-2.6 0-4.8-.4-6.7-1.3a13 13 0 0 1-4.7-3.5 17.1 17.1 0 0 1-3.6-10.4v-1c0-2 .3-3.8 1-5.6a13 13 0 0 1 7.3-8.3 15 15 0 0 1 6.3-1.4A13.2 13.2 0 0 1 64 24.3c1 2.2 1.6 4.6 1.6 7.2V34H39.4v-4.3h21.8l-1.8 2.2c0-2-.3-3.7-.9-5.1a7.3 7.3 0 0 0-2.7-3.4c-1.2-.7-2.7-1.1-4.6-1.1s-3.4.4-4.7 1.3a8 8 0 0 0-2.9 3.6c-.6 1.5-.9 3.3-.9 5.4 0 2 .3 3.7 1 5.3a7.9 7.9 0 0 0 2.8 3.7c1.3.8 3 1.3 5 1.3s3.8-.5 5.1-1.3c1.3-1 2.1-2 2.4-3.2h6a11.8 11.8 0 0 1-7 8.7 16 16 0 0 1-6.4 1.2ZM80 48c-2.2 0-4-.3-5.7-1a8.4 8.4 0 0 1-3.7-3.3 9.7 9.7 0 0 1-1.3-5.2c0-2 .5-3.8 1.5-5.2a9 9 0 0 1 4.3-3.1c1.8-.7 4-1 6.7-1H89v4.1h-7.5c-2 0-3.4.5-4.4 1.4-1 1-1.6 2.1-1.6 3.6s.5 2.7 1.6 3.6c1 1 2.5 1.4 4.4 1.4 1.1 0 2.2-.2 3.2-.7 1-.4 1.9-1 2.6-2 .6-1 1-2.4 1-4.2l1.7 2.1c-.2 2-.7 3.8-1.5 5.2a9 9 0 0 1-3.4 3.3 12 12 0 0 1-5.3 1Zm9.5-.7v-8.8h-1v-10c0-1.8-.5-3.2-1.4-4.1-1-1-2.4-1.4-4.2-1.4a142.9 142.9 0 0 0-10.2.4v-5.6a74.8 74.8 0 0 1 8.6-.4c3 0 5.5.4 7.5 1.2s3.4 2 4.4 3.6c1 1.7 1.4 4 1.4 6.7v18.4h-5Zm12.9 0V17.8h5v12.3h-.2c0-4.2 1-7.4 2.8-9.5a11 11 0 0 1 8.3-3.1h1v5.6h-2a9 9 0 0 0-6.3 2.2c-1.5 1.5-2.2 3.6-2.2 6.4v15.6h-6.4Zm34.4 1a15 15 0 0 1-6.6-1.3c-1.9-.9-3.4-2-4.7-3.5a15.5 15.5 0 0 1-2.7-5c-.6-1.7-1-3.6-1-5.4v-1c0-2 .4-3.8 1-5.6a15 15 0 0 1 2.8-4.9c1.3-1.5 2.8-2.6 4.6-3.5a16.4 16.4 0 0 1 13.3.2c2 1 3.5 2.3 4.8 4a12 12 0 0 1 2 6H144c-.2-1.6-1-3-2.2-4.1a7.5 7.5 0 0 0-5.2-1.7 8 8 0 0 0-4.7 1.3 8 8 0 0 0-2.8 3.6 13.8 13.8 0 0 0 0 10.3c.6 1.5 1.5 2.7 2.8 3.6s2.8 1.3 4.8 1.3c1.5 0 2.7-.2 3.8-.8a7 7 0 0 0 2.6-2c.7-1 1-2 1.2-3.2h6.2a11 11 0 0 1-2 6.2 15.1 15.1 0 0 1-11.8 5.5Zm19.7-1v-40h6.4V31h-1.3c0-3 .4-5.5 1.1-7.6a9.7 9.7 0 0 1 3.5-4.8A9.9 9.9 0 0 1 172 17h.3c3.5 0 6 1.1 7.9 3.5 1.7 2.3 2.6 5.7 2.6 10v16.8h-6.4V29.6c0-2.1-.6-3.8-1.8-5a6.4 6.4 0 0 0-4.8-1.8c-2 0-3.7.7-5 2a7.8 7.8 0 0 0-1.9 5.5v17h-6.4Zm63.8 1a12.2 12.2 0 0 1-10.9-6.2 19 19 0 0 1-1.8-7.3h1.4v12.5h-5.1v-40h6.4v19.8l-2 3.5c.2-3.1.8-5.7 1.9-7.7a11 11 0 0 1 4.4-4.5c1.8-1 3.9-1.5 6.1-1.5a13.4 13.4 0 0 1 12.8 9.1c.7 1.9 1 3.8 1 6v1c0 2.2-.3 4.1-1 6a13.6 13.6 0 0 1-13.2 9.4Zm-1.2-5.5a8.4 8.4 0 0 0 7.9-5c.7-1.5 1.1-3.3 1.1-5.3s-.4-3.8-1.1-5.3a8.7 8.7 0 0 0-3.2-3.6 9.6 9.6 0 0 0-9.2-.2 8.5 8.5 0 0 0-3.3 3.2c-.8 1.4-1.3 3-1.3 5v2.3a9 9 0 0 0 1.3 4.8 9 9 0 0 0 3.4 3c1.4.7 2.8 1 4.4 1Zm27.3 3.9-10-28.9h6.5l9.5 28.9h-6Zm-7.5 12.2v-5.7h4.9c1 0 2-.1 2.9-.4a4 4 0 0 0 2-1.4c.4-.7.9-1.6 1.2-2.7l8.6-30.9h6.2l-9.3 32.4a14 14 0 0 1-2.5 5 8.9 8.9 0 0 1-4 2.8c-1.5.6-3.4.9-5.6.9h-4.4Zm9-12.2v-5.2h6.4v5.2H248Z"/>
+            <path d="M534.4 9.1H528a.8.8 0 0 1-.7-.7V1.8c0-.4.2-.7.6-.8l6.5-1c.4 0 .8.2.9.6v7.8c0 .4-.4.7-.8.7zM428 35.2V.8c0-.5-.3-.8-.7-.8h-.2l-6.4 1c-.4 0-.7.4-.7.8v35c0 1.6 0 11.8 12.3 12.2.5 0 .8-.4.8-.8V43c0-.4-.3-.7-.6-.8-4.5-.5-4.5-6-4.5-7zm106.5-21.8H528c-.4 0-.7.4-.7.8v34c0 .4.3.8.7.8h6.5c.4 0 .8-.4.8-.8v-34c0-.5-.4-.8-.8-.8zm-17.7 21.8V.8c0-.5-.3-.8-.8-.8l-6.5 1c-.4 0-.7.4-.7.8v35c0 1.6 0 11.8 12.3 12.2.4 0 .8-.4.8-.8V43c0-.4-.3-.7-.7-.8-4.4-.5-4.4-6-4.4-7zm-22.2-20.6a16.5 16.5 0 0 1 8.6 9.3c.8 2.2 1.3 4.8 1.3 7.5a19.4 19.4 0 0 1-4.6 12.6 14.8 14.8 0 0 1-5.2 3.6c-2 .9-5.2 1.4-6.8 1.4a21 21 0 0 1-6.7-1.4 15.4 15.4 0 0 1-8.6-9.3 21.3 21.3 0 0 1 0-14.4 15.2 15.2 0 0 1 8.6-9.3c2-.8 4.3-1.2 6.7-1.2s4.6.4 6.7 1.2zm-6.7 27.6c2.7 0 4.7-1 6.2-3s2.2-4.3 2.2-7.8-.7-6.3-2.2-8.3-3.5-3-6.2-3-4.7 1-6.1 3c-1.5 2-2.2 4.8-2.2 8.3s.7 5.8 2.2 7.8 3.5 3 6.2 3zm-88.8-28.8c-6.2 0-11.7 3.3-14.8 8.2a18.6 18.6 0 0 0 4.8 25.2c1.8 1.2 4 1.8 6.2 1.7s.1 0 .1 0h.9c4.2-.7 8-4 9.1-8.1v7.4c0 .4.3.7.8.7h6.4a.7.7 0 0 0 .7-.7V14.2c0-.5-.3-.8-.7-.8h-13.5zm6.3 26.5a9.8 9.8 0 0 1-5.7 2h-.5a10 10 0 0 1-9.2-14c1.4-3.7 5-6.3 9-6.3h6.4v18.3zm152.3-26.5h13.5c.5 0 .8.3.8.7v33.7c0 .4-.3.7-.8.7h-6.4a.7.7 0 0 1-.8-.7v-7.4c-1.2 4-4.8 7.4-9 8h-.1a4.2 4.2 0 0 1-.5.1h-.9a10.3 10.3 0 0 1-7-2.6c-4-3.3-6.5-8.4-6.5-14.2 0-3.7 1-7.2 3-10 3-5 8.5-8.3 14.7-8.3zm.6 28.4c2.2-.1 4.2-.6 5.7-2V21.7h-6.3a9.8 9.8 0 0 0-9 6.4 10.2 10.2 0 0 0 9.1 13.9h.5zM452.8 13.4c-6.2 0-11.7 3.3-14.8 8.2a18.5 18.5 0 0 0 3.6 24.3 10.4 10.4 0 0 0 13 .6c2.2-1.5 3.8-3.7 4.5-6.1v7.8c0 2.8-.8 5-2.2 6.3-1.5 1.5-4 2.2-7.5 2.2l-6-.3c-.3 0-.7.2-.8.5l-1.6 5.5c-.1.4.1.8.5 1h.1c2.8.4 5.5.6 7 .6 6.3 0 11-1.4 14-4.1 2.7-2.5 4.2-6.3 4.5-11.4V14.2c0-.5-.4-.8-.8-.8h-13.5zm6.3 8.2v18.3a9.6 9.6 0 0 1-5.6 2h-1a10.3 10.3 0 0 1-8.8-14c1.4-3.7 5-6.3 9-6.3h6.4zM291 31.5A32 32 0 0 1 322.8 0h30.8c.6 0 1.2.5 1.2 1.2v61.5c0 1.1-1.3 1.7-2.2 1l-19.2-17a18 18 0 0 1-11 3.4 18.1 18.1 0 1 1 18.2-14.8c-.1.4-.5.7-.9.6-.1 0-.3 0-.4-.2l-3.8-3.4c-.4-.3-.6-.8-.7-1.4a12 12 0 1 0-2.4 8.3c.4-.4 1-.5 1.6-.2l14.7 13.1v-46H323a26 26 0 1 0 10 49.7c.8-.4 1.6-.2 2.3.3l3 2.7c.3.2.3.7 0 1l-.2.2a32 32 0 0 1-47.2-28.6z"/>
+          </svg>
+          </a>
+            </p>
+          </div>
+        </div>
+      </dialog>
+    </header>
+    <main class="h-entry" data-bs-spy="scroll" data-bs-target="#sidetoc" id="chulapa-content" tabindex="-1">
+      <a class="u-url" href="https://dieghernan.github.io/202312_bertin_dots/" hidden>https://dieghernan.github.io/202312_bertin_dots/</a>
+      <data class="u-photo u-featured" value="https://dieghernan.github.io/assets/img/blog/202312_finalmap-1.webp" hidden></data>
+      <data class="dt-published" value="2023-12-16T00:00:00+01:00" hidden></data>
+      <header class="chulapa-header text-start">
+        <img class="chulapa-header-banner" src="https://dieghernan.github.io/assets/img/blog/202312_finalmap-1.webp" fetchpriority="high"
+             alt="">
+        <div class="lg:container pt-7">
+          <div class="row justify-content-center">
+            <div class="col-12 lg:col-8">
+              <h1 class="p-name fs-4xl">Beautiful maps with <strong>R</strong> (V): Point densities</h1>
+              <p class="chulapa-subtitle p-summary fs-lg">Bertin’s dot density maps with <strong>R</strong> and GHSL</p>
+              <hr class="mb-0">
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="lg:container">
+        <div class="row my-1 small">
+          <div class="col lg:col-5 lg:offset-2">
+            <nav class="chulapa-breadcrumb" aria-label="Breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="https://dieghernan.github.io/blog/">Blog</a></li>
+                <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
+                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="https://dieghernan.github.io/202312_bertin_dots/"><span>Beautiful maps with <strong>R</strong> (V): Point densities</span></a></li>
+              </ol>
+            </nav>
+            <p class="chulapa-page-date mb-0">
+              <time datetime="2023-12-16T00:00:00+01:00">16 Dec 2023</time>
+            </p>
+          </div>
+          <div class="col-auto lg:col-3 d-flex flex-wrap justify-content-end align-self-start gap-3 fs-lg chulapa-share-links">
+            <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdieghernan.github.io%2F202312_bertin_dots%2F&amp;text=Beautiful+maps+with+R+%28V%29%3A+Point+densities&amp;via=dhernangomez&amp;hashtags=beautiful_maps%2Cmaps%2Cggplot2%2Csf%2Cterra%2Ctidyterra%2CgiscoR%2Crspatial%2Crstats%2Cr_bloggers" title="Share on X" aria-label="Share on X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+            <a href="https://bsky.app/intent/compose?text=Beautiful+maps+with+R+%28V%29%3A+Point+densities+https%3A%2F%2Fdieghernan.github.io%2F202312_bertin_dots%2F+%23beautiful_maps+%23maps+%23ggplot2+%23sf+%23terra+%23tidyterra+%23giscoR+%23rspatial+%23rstats+%23r_bloggers" title="Share on Bluesky" aria-label="Share on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
+            <a class="d-none sm:d-inline" href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fdieghernan.github.io%2F202312_bertin_dots%2F" title="Share on Facebook" aria-label="Share on Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+            <a class="d-none sm:d-inline" href="https://api.whatsapp.com/send?text=Beautiful+maps+with+R+%28V%29%3A+Point+densities+https%3A%2F%2Fdieghernan.github.io%2F202312_bertin_dots%2F" title="Share on WhatsApp" aria-label="Share on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+            <a class="d-none sm:d-inline" href="https://www.linkedin.com/shareArticle?url=https%3A%2F%2Fdieghernan.github.io%2F202312_bertin_dots%2F&amp;title=Beautiful+maps+with+R+%28V%29%3A+Point+densities" title="Share on LinkedIn" aria-label="Share on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="row">
+          <aside class="lg:col-2 pt-5" aria-label="Author">
+            <div class="chulapa-author p-author h-card d-flex flex-column gap-2 lg:text-center small">
+              <div class="d-flex lg:flex-column align-items-center gap-2">
+                <span class="avatar avatar-xl"><img class="avatar-img bg-body u-photo" src="https://dieghernan.github.io/assets/img/site/avatar.png" alt=""></span>
+                <a class="fw-bold p-name u-url" href="https://dieghernan.github.io/">dieghernan</a>
+              </div>
+              <div class="d-flex lg:flex-column flex-wrap align-items-center gap-2">
+                <a class="p-region" href="https://www.google.com/maps/search/?api=1&amp;query=Madrid%2C+Spain"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>Madrid, Spain</a>
+                <ul class="list-unstyled d-flex flex-wrap lg:justify-content-center gap-2 mb-0">
+                  <li><a class="u-url" href="https://x.com/dhernangomez" title="My Twitter/X" aria-label="My Twitter/X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a></li>
+                  <li><a class="u-url" href="https://fosstodon.org/@dhernangomez" title="My Mastodon" aria-label="My Mastodon"><i class="bi bi-mastodon" aria-hidden="true"></i></a></li>
+                  <li><a class="u-url" href="https://bsky.app/profile/dieghernan.bsky.social" title="My Bluesky" aria-label="My Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a></li>
+                  <li><a class="u-url" href="https://github.com/dieghernan" title="My GitHub" aria-label="My GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+                  <li><a class="u-url" href="https://orcid.org/0000-0001-8457-4658" title="My Orcid" aria-label="My Orcid"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a></li>
+                </ul>
+              </div>
+            </div>
+          </aside>
+          <article class="lg:col-8 py-5">
+            <div class="e-content">
+              <p>Recently, the <a href="https://r-graph-gallery.com/"><strong>R</strong> Graph Gallery</a> published a
 new post by <a href="https://twitter.com/BjnNowak">Benjamin Nowak</a> showing how to create
 a dot density map based on the work of the French cartographer <a href="https://en.wikipedia.org/wiki/Jacques_Bertin">Jacques
 Bertin</a> (1918–2010):</p>
+
 <p><img src="https://dieghernan.github.io/assets/img/misc/bertin.png" alt="Dot map of France from Jacques Bertin's Semiologie graphique. Dots of
 different sizes depict population
 concentrations." /></p>
+
 <p>In this post, I create a similar map for Iberia using graduated symbols to
 represent population density. Unlike conventional dot density maps, where dots
 represent a fixed number of individuals, symbol sizes here indicate density
 classes. I also explore a variation using a hexagonal grid instead of a
 rectangular one. This is the fifth issue of the series <a href="https://dieghernan.github.io/tags#beautiful_maps">Beautiful Maps with
-<strong>R</strong></a>.</p><h2 id="libraries" aria-label="Libraries">Libraries<a href="#libraries" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Libraries</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+<strong>R</strong></a>.</p>
+
+<h2 id="libraries" aria-label="Libraries">Libraries<a href="#libraries" class="chulapa-heading-anchor" title="Permalink to Libraries"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Libraries</span></a></h2>
+
 <p>I will use the following libraries for loading, manipulating and plotting
 spatial data (both raster and vector):</p>
+
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Base spatial packages</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">terra</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">sf</span><span class="p">)</span><span class="w">
@@ -630,13 +443,18 @@ spatial data (both raster and vector):</p>
       </span><span class="n">plot.margin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">margin</span><span class="p">(</span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span><span class="w">
     </span><span class="p">)</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span></code></pre></div></div><h2 id="get-the-data" aria-label="Get the data">Get the data<a href="#get-the-data" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Get the data</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+</span></code></pre></div></div>
+
+<h2 id="get-the-data" aria-label="Get the data">Get the data<a href="#get-the-data" class="chulapa-heading-anchor" title="Permalink to Get the data"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Get the data</span></a></h2>
+
 <p>The first step is always to get the data we need. My final map uses a circular
 layout with Iberia in the middle (that is our observation window), so we can get
 the corresponding shapes and create a buffer around it.</p>
+
 <p>After that, we extract the population spatial distribution from <a href="https://ghsl.jrc.ec.europa.eu/download.php">GHSL - Global
 Human Settlement Layer</a>. We use the
 global file with a resolution of 1 km in the Mollweide projection (ESRI:54009).</p>
+
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Create an observation window around the Iberian Peninsula</span><span class="w">
 </span><span class="c1"># We create a buffered circle</span><span class="w">
 </span><span class="n">owin</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">gisco_get_countries</span><span class="p">(</span><span class="w">
@@ -669,11 +487,14 @@ global file with a resolution of 1 km in the Mollweide projection (ESRI:54009).<
 
 </span><span class="n">base_gg</span><span class="w">
 </span></code></pre></div></div>
+
 <p><img src="https://dieghernan.github.io/assets/img/blog/202312_basemap-1.webp" alt="Base map of the Iberian Peninsula with country and regional boundaries inside a circular plotting window." width="100%" /></p>
+
 <p>That is our base map. Now we download the 2030 population projection from
 GHS-POP R2023A (Schiavina et al., 2023). At this point, we can use the <code class="language-plaintext highlighter-rouge">win</code>
 argument when reading the raster with <code class="language-plaintext highlighter-rouge">terra::rast()</code>, as this allows us to load
 only the desired area with the subsequent improvement in terms of performance.</p>
+
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Download data</span><span class="w">
 </span><span class="c1"># We need the following file (about 305 MB)</span><span class="w">
 </span><span class="n">url</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">paste0</span><span class="p">(</span><span class="w">
@@ -716,14 +537,20 @@ only the desired area with the subsequent improvement in terms of performance.</
   </span><span class="n">geom_spatraster</span><span class="p">(</span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pop_init</span><span class="p">,</span><span class="w"> </span><span class="n">maxcell</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">50000</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
   </span><span class="n">scale_fill_viridis_c</span><span class="p">(</span><span class="n">na.value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"transparent"</span><span class="p">,</span><span class="w"> </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.3</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/202312_base_raster-1.webp" alt="Population raster over the Iberian Peninsula with country and regional boundaries. Color represents population per raster cell." width="100%" /></p><h2 id="data-wrangling" aria-label="Data wrangling">Data wrangling<a href="#data-wrangling" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Data wrangling</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+
+<p><img src="https://dieghernan.github.io/assets/img/blog/202312_base_raster-1.webp" alt="Population raster over the Iberian Peninsula with country and regional boundaries. Color represents population per raster cell." width="100%" /></p>
+
+<h2 id="data-wrangling" aria-label="Data wrangling">Data wrangling<a href="#data-wrangling" class="chulapa-heading-anchor" title="Permalink to Data wrangling"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Data wrangling</span></a></h2>
+
 <p>The GHSL information contains the estimated population in each cell. However,
 the file has a high resolution (more than 2 million cells), so for plotting
 purposes we are going to reduce (i.e. aggregate) the number of cells so we can
 have a better dot visualization. Once we aggregate, we compute the area of each
 new aggregated cell and compute the corresponding population density.</p>
+
 <p>Instead of using the numeric range of densities, we use categories for the final
 map, so we classify the density into different groups:</p>
+
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Reduce resolution for visualization</span><span class="w">
 </span><span class="c1"># Compute factor to reduce raster to (aprox) 100 rows:</span><span class="w">
 </span><span class="n">nrow</span><span class="p">(</span><span class="n">pop_init</span><span class="p">)</span><span class="w">
@@ -759,8 +586,12 @@ map, so we classify the density into different groups:</p>
     </span><span class="n">dens</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">1500</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="s2">"F"</span><span class="p">,</span><span class="w">
     </span><span class="kc">TRUE</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="s2">"G"</span><span class="w">
   </span><span class="p">))</span><span class="w">
-</span></code></pre></div></div><h2 id="final-plot" aria-label="Final plot">Final plot<a href="#final-plot" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Final plot</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+</span></code></pre></div></div>
+
+<h2 id="final-plot" aria-label="Final plot">Final plot<a href="#final-plot" class="chulapa-heading-anchor" title="Permalink to Final plot"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Final plot</span></a></h2>
+
 <p>And finally, the map. I save it as a high-resolution WebP.</p>
+
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Final plot</span><span class="w">
 
 </span><span class="n">theme_bertin</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">theme</span><span class="p">(</span><span class="w">
@@ -813,27 +644,37 @@ map, so we classify the density into different groups:</p>
 
 </span><span class="n">final_plot</span><span class="w">
 </span></code></pre></div></div>
-<p><img src="https://dieghernan.github.io/assets/img/blog/202312_finalmap-1.webp" alt="Dot density map of the Iberian Peninsula. Larger dots represent higher population density, revealing dense urban clusters and sparsely populated interiors." width="100%" /></p><h2 id="alternative-hexagonal-grid" aria-label="Alternative hexagonal grid">Alternative hexagonal grid<a href="#alternative-hexagonal-grid" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Alternative hexagonal grid</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+
+<p><img src="https://dieghernan.github.io/assets/img/blog/202312_finalmap-1.webp" alt="Dot density map of the Iberian Peninsula. Larger dots represent higher population density, revealing dense urban clusters and sparsely populated interiors." width="100%" /></p>
+
+<h2 id="alternative-hexagonal-grid" aria-label="Alternative hexagonal grid">Alternative hexagonal grid<a href="#alternative-hexagonal-grid" class="chulapa-heading-anchor" title="Permalink to Alternative hexagonal grid"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Alternative hexagonal grid</span></a></h2>
+
 <p>The previous plot is based on the centroids of each cell of the raster, which
 is, by definition, a rectangular grid. I would also like to experiment with
 hexagonal grids (i.e. a grid of hexagons) since I have the feeling that they
 look more “natural” than the rectangular ones, which present a regularity hardly
 seen in the wild.</p>
+
 <p>The issue here is that <strong>terra</strong> does not produce this type of grid. However, it
 is possible to create them with <code class="language-plaintext highlighter-rouge">sf::st_make_grid()</code>, so the workflow for this
 alternative is:</p>
+
 <ol>
- <li>Create a hexagonal grid, where each hexagon represents a similar area to
+  <li>Create a hexagonal grid, where each hexagon represents a similar area to
 each cell in the aggregated raster.</li>
- <li>Extract the values of the raster to the new grid.</li>
- <li>Finally, follow the same data wrangling and plotting steps.</li>
+  <li>Extract the values of the raster to the new grid.</li>
+  <li>Finally, follow the same data wrangling and plotting steps.</li>
 </ol>
+
 <p>When working with <code class="language-plaintext highlighter-rouge">sf::st_make_grid(square = FALSE)</code>, the parameter <code class="language-plaintext highlighter-rouge">cellsize</code>
 should be the “diameter” of the hexagon instead of the area. Luckily, we can
 infer this value since the area of a hexagon is</p>
+
 \[A = \frac{\sqrt{3}}{2}d^{2}\]
+
 <p>So we can extract \(d\) from the previous expression knowing the area \(A\) of
 the aggregated cells:</p>
+
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Hex grid with sf ----</span><span class="w">
 
 </span><span class="c1"># Avg size of the cells on the aggregated grid</span><span class="w">
@@ -861,7 +702,9 @@ the aggregated cells:</p>
 
 </span><span class="n">pop_agg_sf</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">st_sf</span><span class="p">(</span><span class="n">area_km2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">area_km2</span><span class="p">,</span><span class="w"> </span><span class="n">geom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pop_agg_sf</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
+
 <p>Now, we use <code class="language-plaintext highlighter-rouge">exact_extract()</code> to extract the population in each hexagonal cell.</p>
+
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Extract aggregated population by hex cell</span><span class="w">
 </span><span class="n">pop_agg_sf</span><span class="o">$</span><span class="n">population</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">exact_extract</span><span class="p">(</span><span class="n">pop_init</span><span class="p">,</span><span class="w">
   </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pop_agg_sf</span><span class="p">,</span><span class="w">
@@ -877,8 +720,11 @@ the aggregated cells:</p>
   </span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
   </span><span class="n">scale_fill_viridis_c</span><span class="p">(</span><span class="n">na.value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"transparent"</span><span class="p">,</span><span class="w"> </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.3</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
+
 <p><img src="https://dieghernan.github.io/assets/img/blog/202312_hexgrid_base-1.webp" alt="Map of the Iberian Peninsula with population totals aggregated into hexagonal cells. Color represents the population in each cell." width="100%" /></p>
+
 <p>Finally, we compute densities, create categories and produce the map:</p>
+
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Mask and categorize</span><span class="w">
 </span><span class="n">pop_sf_points</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">pop_agg_sf</span><span class="w"> </span><span class="o">|&gt;</span><span class="w">
   </span><span class="c1"># Compute density by cell</span><span class="w">
@@ -946,40 +792,43 @@ the aggregated cells:</p>
 
 </span><span class="n">final_plot_hex</span><span class="w">
 </span></code></pre></div></div>
+
 <p><img src="https://dieghernan.github.io/assets/img/blog/202312_finalmap_hex-1.webp" alt="Dot density map of the Iberian Peninsula based on a hexagonal grid. Larger dots represent higher population density, highlighting urban clusters." width="100%" /></p>
-<p>And that’s it! Which one do you like the most? Let me know in the comments.</p><h2 id="references" aria-label="References">References<a href="#references" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to References</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+
+<p>And that’s it! Which one do you like the most? Let me know in the comments.</p>
+
+<h2 id="references" aria-label="References">References<a href="#references" class="chulapa-heading-anchor" title="Permalink to References"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to References</span></a></h2>
+
 <ul>
- <li>Bertin, J. (1967). <em>Sémiologie graphique : Les diagrammes, les réseaux, les
+  <li>Bertin, J. (1967). <em>Sémiologie graphique : Les diagrammes, les réseaux, les
 cartes</em>. Mouton; Gauthier-Villars.
 <a href="https://catalogue.bnf.fr/ark:/12148/cb41605817s">https://catalogue.bnf.fr/ark:/12148/cb41605817s</a></li>
- <li>European Commission. (2023). <em>GHSL data package 2023</em> (JRC133256).
+  <li>European Commission. (2023). <em>GHSL data package 2023</em> (JRC133256).
 Publications Office of the European Union. <a href="https://doi.org/10.2760/098587">https://doi.org/10.2760/098587</a></li>
- <li>Hernangómez, D. (2023). Using the tidyverse with terra objects: The tidyterra
+  <li>Hernangómez, D. (2023). Using the tidyverse with terra objects: The tidyterra
 package. <em>Journal of Open Source Software, 8</em>(91), Article 5751.
 <a href="https://doi.org/10.21105/joss.05751">https://doi.org/10.21105/joss.05751</a></li>
- <li>Nowak, B. (2023, November 21). <em>Jacques Bertin’s valued points map with R</em>.
+  <li>Nowak, B. (2023, November 21). <em>Jacques Bertin’s valued points map with R</em>.
 The R Graph Gallery.
 <a href="https://r-graph-gallery.com/web-valued-dots-map-bertin.html">https://r-graph-gallery.com/web-valued-dots-map-bertin.html</a></li>
- <li>Schiavina, M., Freire, S., Carioli, A., &amp; MacManus, K. (2023). <em>GHS-POP
+  <li>Schiavina, M., Freire, S., Carioli, A., &amp; MacManus, K. (2023). <em>GHS-POP
 R2023A – GHS population grid multitemporal (1975–2030)</em> [Data set]. European
 Commission, Joint Research Centre.
 <a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">DOI</a></li>
 </ul>
-</div><section class="post-citation mt-5 border-left border-secondary pl-3 small" lang="en" aria-labelledby="chulapa-citation-label">
-   <p id="chulapa-citation-label" class="font-weight-bold mb-2">How to cite this post</p>
-   <p class="text-muted mb-2">For attribution, please cite this work as:</p>
-   <p class="citation-text pl-3 mb-0">
-        Hernangómez, D.
-      (2023, December 16).
-      Beautiful maps with R (V): Point densities.
-        <cite>One World</cite>.
-      <a class="text-break" href="https://dieghernan.github.io/202312_bertin_dots/">https://dieghernan.github.io/202312_bertin_dots/</a>
-   </p>
-    <details class="mt-3">
-      <summary>BibTeX</summary>
-     <div class="language-bibtex highlighter-rouge">
- <div class="highlight">
-   <pre class="highlight" tabindex="0" aria-label="BibTeX code"><code><span class="nc">@misc</span>{<span class="nl">post20231216-bertin-dots</span>,
+
+            </div>
+            <section class="chulapa-citation mt-7 border-start border-3 ps-5 small" lang="en" aria-labelledby="chulapa-citation-label">
+              <h2 class="fs-md fw-bold mb-2" id="chulapa-citation-label">How to cite this post</h2>
+              <p class="fg-2 mb-2">For attribution, please cite this work as:</p>
+              <p class="chulapa-citation-text ps-5 mb-0">
+                Hernangómez, D. (2023, December 16). Beautiful maps with R (V): Point densities. <cite>One World</cite>. <a class="text-break" href="https://dieghernan.github.io/202312_bertin_dots/">https://dieghernan.github.io/202312_bertin_dots/</a>
+              </p>
+              <details class="mt-3">
+                <summary>BibTeX</summary>
+                <div class="language-bibtex highlighter-rouge mt-3">
+                  <div class="highlight">
+                    <pre class="highlight"><code><span class="nc">@misc</span>{<span class="nl">post20231216-bertin-dots</span>,
   <span class="na">author</span> = <span class="s">{Hernangómez, Diego}</span>,
   <span class="na">title</span> = <span class="s">{Beautiful maps with R (V): Point densities}</span>,
   <span class="na">year</span> = <span class="s">{2023}</span>,
@@ -987,252 +836,283 @@ Commission, Joint Research Centre.
   <span class="na">howpublished</span> = <span class="s">{One World}</span>,
   <span class="na">url</span> = <span class="s">{https://dieghernan.github.io/202312_bertin_dots/}</span>,
 }</code></pre>
- </div>
-</div>
-    </details>
- </section>
-         <aside class="kofi-support mt-5 mb-3 py-4 px-3 text-center" aria-label="Support my work">
- <p class="mb-3">Find my maps and R projects useful? You can support my open-source work.</p>
-  <a class="btn btn-primary kofi-support-link" href="https://ko-fi.com/K3K43H86Z" target="_blank" rel="noopener noreferrer">
-    <i class="fa-brands fa-ko-fi mr-2" aria-hidden="true"></i>Support my work on Ko-fi<span class="sr-only"> (opens in a new tab)</span>
+                  </div>
+                </div>
+              </details>
+            </section>
+            <aside class="mt-12 mb-5 py-7 px-5 text-center border-top" aria-label="Support my work">
+  <p class="mb-5">Find my maps and R projects useful? You can support my open-source work.</p>
+  <a class="btn btn-lg btn-solid theme-primary text-wrap" href="https://ko-fi.com/K3K43H86Z" target="_blank" rel="noopener noreferrer">
+    <i class="fa-brands fa-ko-fi me-3" aria-hidden="true"></i>Support my work on Ko-fi<span class="visually-hidden"> (opens in a new tab)</span>
   </a>
 </aside>
-     </article>
-   </div>
-<div class="row">
- <footer class="col-lg-8 offset-lg-2 mt-3 small" aria-label="Syndicated copies">
-   <p class="mb-1">Also published on</p>
-   <ul class="list-inline mb-0 d-inline-flex flex-column flex-sm-row">
-     <li class="list-inline-item">
-        <a class="u-syndication text-break" rel="syndication" href="https://dev.to/dieghernan/beautiful-maps-with-r-v-point-densities-3g7o">dev.to</a>
-     </li>
-     <li class="list-inline-item">
-        <a class="u-syndication text-break" rel="syndication" href="https://oneworldwithr.substack.com/p/202312_bertin_dots">oneworldwithr.substack.com</a>
-     </li>
-     <li class="list-inline-item">
-        <a class="u-syndication text-break" rel="syndication" href="https://www.r-bloggers.com/2023/12/beautiful-maps-with-r-v-point-densities/">r-bloggers.com</a>
-     </li>
-   </ul>
- </footer>
-</div>
-     <div class="row">
-       <div class="col-lg-8 offset-lg-2">
+
+
+<footer class="mt-5 small" aria-label="Syndicated copies">
+  <p class="mb-1">Also published on</p>
+  <ul class="list-inline mb-0 d-inline-flex flex-column sm:flex-row">
+    
+    <li class="list-inline-item">
+      <a class="u-syndication text-break" rel="syndication" href="https://dev.to/dieghernan/beautiful-maps-with-r-v-point-densities-3g7o">dev.to</a>
+    </li>
+
+    <li class="list-inline-item">
+      <a class="u-syndication text-break" rel="syndication" href="https://oneworldwithr.substack.com/p/202312_bertin_dots">oneworldwithr.substack.com</a>
+    </li>
+
+    <li class="list-inline-item">
+      <a class="u-syndication text-break" rel="syndication" href="https://www.r-bloggers.com/2023/12/beautiful-maps-with-r-v-point-densities/">r-bloggers.com</a>
+    </li>
+
+  </ul>
+</footer>
+
+
+
 <link rel="stylesheet" href="/assets/css/webmentions.css">
-<section class="webmentions mt-5 pt-4 border-top" aria-labelledby="webmentions-heading"
+<section class="webmentions mt-12 pt-7 border-top" aria-labelledby="webmentions-heading"
   data-webmentions data-target="https://dieghernan.github.io/202312_bertin_dots/">
-<header class="webmentions-header">
-   <h2 id="webmentions-heading" class="h4"><i class="fa-regular fa-comments mr-2" aria-hidden="true"></i>Mentions and replies</h2>
-   <p class="text-muted small">Conversations from across the web.</p>
- </header>
-  <button class="btn btn-outline-primary mb-3" type="button" data-webmentions-load hidden>Load mentions</button>
- <p class="webmentions-status small text-muted" role="status" data-webmentions-status></p>
- <ol class="webmentions-replies" data-webmentions-results hidden></ol>
- <div class="webmentions-reactions" data-webmentions-reactions hidden></div>
+  <header>
+    <h2 id="webmentions-heading" class="h4 mb-2"><i class="bi bi-chat-dots me-3" aria-hidden="true"></i>Mentions and replies</h2>
+    <p class="fg-secondary small">Conversations from across the web.</p>
+  </header>
+  <button class="btn btn-outline theme-primary mb-5" type="button" data-webmentions-load hidden>Load mentions</button>
+  <p class="small fg-secondary my-6" role="status" data-webmentions-status></p>
+  <ol class="ps-7 mb-9" data-webmentions-results hidden></ol>
+  <div class="d-flex flex-column gap-7 mb-7" data-webmentions-reactions hidden></div>
   <noscript><p>JavaScript is needed to display mentions. You can still send one using the form below.</p></noscript>
-  <details class="webmentions-send mt-4">
-    <summary>Shared your thoughts on this post? <span class="text-muted">Drop your link here!</span></summary>
-    <form class="mt-3" method="post" action="https://webmention.io/dieghernan.github.io/webmention">
-     <p class="small" id="webmention-help">Publish a page that links to this post, then submit its URL. Webmention.io will check the link before the mention appears.</p>
+  <details class="mt-7 small fw-bold">
+    <summary class="py-4"><span>Shared your thoughts on this post? <span class="fg-secondary">Drop your link here!</span></span></summary>
+    <form class="mt-5 p-5 border-start border-3" method="post" action="https://webmention.io/dieghernan.github.io/webmention">
+      <p class="small" id="webmention-help">Publish a page that links to this post, then submit its URL. Webmention.io will check the link before the mention appears.</p>
       <input type="hidden" name="target" value="https://dieghernan.github.io/202312_bertin_dots/">
-      <label for="webmention-source">URL of your page</label>
-      <input class="form-control mb-3" id="webmention-source" name="source" type="url"
+      <label class="form-label" for="webmention-source">URL of your page</label>
+      <input class="form-control mb-5" id="webmention-source" name="source" type="url"
         placeholder="https://example.com/your-post/" aria-describedby="webmention-help" required>
-      <button class="btn btn-primary" type="submit">Send webmention</button>
+      <button class="btn btn-solid theme-primary" type="submit">Send webmention</button>
     </form>
   </details>
 </section>
 <script src="/assets/js/webmentions.js" defer></script>
-       </div>
-     </div>
- </div>
- </main><nav aria-label="Adjacent pages" class="container-lg chulapa-pagination chulapa-post-nav">
- <ul class="col-lg-8 offset-lg-2 pagination chulapa-pagination-round px-0"><li class="page-item text-left">
-        <a class="page-link border-0" href="https://dieghernan.github.io/202301_star-map-R/" rel="prev">
-          <span class="chulapa-post-nav-arrow" aria-hidden="true"></span>
-          <span class="chulapa-post-nav-title"><span class="sr-only">Previous: </span>Star map with R</span>
-        </a>
-     </li><li class="page-item chulapa-post-nav-next text-right">
-        <a class="page-link border-0" href="https://dieghernan.github.io/202402_optimize-images-r/" rel="next">
-          <span class="chulapa-post-nav-title"><span class="sr-only">Next: </span>Optimize your images with R and reSmush.it</span>
-          <span class="chulapa-post-nav-arrow" aria-hidden="true"></span>
-        </a>
-     </li></ul>
-</nav>
-<div class="container-lg my-1">
- <div class="row">
-   <div class="col-lg-8 offset-lg-2 col d-flex align-items-start">
-     <div>
-        <i class="fas fa-tag mt-2 mr-1 fa-xs" aria-hidden="true"></i>
-     </div>
-     <div><a href="https://dieghernan.github.io/tags#beautiful_maps" class="badge chulapa-pill-bg-primary mt-1 p-category" rel="tag" >beautiful_maps</a>
-      <a href="https://dieghernan.github.io/tags#maps" class="badge chulapa-pill-bg-primary mt-1 p-category" rel="tag" >maps</a>
-      <a href="https://dieghernan.github.io/tags#ggplot2" class="badge chulapa-pill-bg-primary mt-1 p-category" rel="tag" >ggplot2</a>
-      <a href="https://dieghernan.github.io/tags#sf" class="badge chulapa-pill-bg-primary mt-1 p-category" rel="tag" >sf</a>
-      <a href="https://dieghernan.github.io/tags#terra" class="badge chulapa-pill-bg-primary mt-1 p-category" rel="tag" >terra</a>
-      <a href="https://dieghernan.github.io/tags#tidyterra" class="badge chulapa-pill-bg-primary mt-1 p-category" rel="tag" >tidyterra</a>
-      <a href="https://dieghernan.github.io/tags#giscoR" class="badge chulapa-pill-bg-primary mt-1 p-category" rel="tag" >giscoR</a>
-      <a href="https://dieghernan.github.io/tags#rspatial" class="badge chulapa-pill-bg-primary mt-1 p-category" rel="tag" >rspatial</a>
-      <a href="https://dieghernan.github.io/tags#rstats" class="badge chulapa-pill-bg-primary mt-1 p-category" rel="tag" >rstats</a>
-      <a href="https://dieghernan.github.io/tags#r_bloggers" class="badge chulapa-pill-bg-primary mt-1 p-category" rel="tag" >r_bloggers</a>
-     </div>
-   </div>
- </div>
-</div>
-<!-- Compatible with Jekyll v3 and v4, pure Jekyll group by -->
-       <div class="container-lg mt-1 mb-2">
-         <div class="row">
-           <div class="col-lg-8 offset-lg-2">
-             <hr>
-               <h2 class="h5">Related posts</h2>
-             <nav class="card-group" aria-label="Related articles"><div class="card  border chulapa-related">
-       <div class="card-body">
-         <p class="card-title chulapa-headingfont">
-            <a href="https://dieghernan.github.io/202610_orange-peel/" class="chulapa-text-body-color">
-              Let’s peel the world
-            </a>
-         </p>
-           <p class="card-text">
-              <small>Do you know the interrupted Goode homolosine projection?</small>
-           </p></div>
-       <div class="card-footer bg-transparent">
-            <small>
-              <i class="far fa-calendar" aria-hidden="true"></i>
-              <time datetime="2026-10-24T00:00:00+02:00">
-                October 24, 2026
-              </time>
-            </small>
-       </div>
-     </div>
-     <div class="card ml-sm-1 border chulapa-related">
-       <div class="card-body">
-         <p class="card-title chulapa-headingfont">
-            <a href="https://dieghernan.github.io/202510_mapping-antarctica/" class="chulapa-text-body-color">
-              Mapping Antarctica
-            </a>
-         </p>
-           <p class="card-text">
-              <small>Cool maps from the South Pole</small>
-           </p></div>
-       <div class="card-footer bg-transparent">
-            <small>
-              <i class="far fa-calendar" aria-hidden="true"></i>
-              <time datetime="2025-10-25T00:00:00+02:00">
-                October 25, 2025
-              </time>
-            </small>
-       </div>
-     </div>
-     <div class="card ml-sm-1 border chulapa-related">
-       <div class="card-body">
-         <p class="card-title chulapa-headingfont">
-            <a href="https://dieghernan.github.io/202502_st_valentine/" class="chulapa-text-body-color">
-              Happy Valentine’s Day
-            </a>
-         </p>
-           <p class="card-text">
-              <small>Do you know the Bonne projection?</small>
-           </p></div>
-       <div class="card-footer bg-transparent">
-            <small>
-              <i class="far fa-calendar" aria-hidden="true"></i>
-              <time datetime="2025-02-17T00:00:00+01:00">
-                February 17, 2025
-              </time>
-            </small>
-       </div>
-     </div></nav>
-           </div>
-         </div>
-       </div></div>
-  <!-- Footer -->
-  <footer class="footer-chulapa text-center mt-0 pt-3">
-        <div class="container">
-          <div class="row">
-            <div class="col-lg-8 offset-lg-2">
-              <script src="https://giscus.app/client.js"
+
+<a class="u-bridgy-fed d-none" href="https://fed.brid.gy/" hidden="from-humans">Invisible link for fed.brid.gy</a>
+          </article>
+          <div class="chulapa-sidetoc lg:col-2 print:d-none">
+            <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
+              <button class="btn-solid theme-inverse rounded-pill" type="button"
+                      data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+                <i class="bi bi-list" aria-hidden="true"></i>On this page
+              </button>
+            </div>
+            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+              <div class="drawer-header">
+                <h2 class="drawer-title" id="chulapa-sidetoc-title">On this page</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
+              </div>
+              <div class="drawer-body">
+                <nav id="sidetoc" aria-label="Side table of contents">
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#libraries" class="nav-link">Libraries</a></li><li class="nav-item d-block"><a href="#get-the-data" class="nav-link">Get the data</a></li><li class="nav-item d-block"><a href="#data-wrangling" class="nav-link">Data wrangling</a></li><li class="nav-item d-block"><a href="#final-plot" class="nav-link">Final plot</a></li><li class="nav-item d-block"><a href="#alternative-hexagonal-grid" class="nav-link">Alternative hexagonal grid</a></li><li class="nav-item d-block"><a href="#references" class="nav-link">References</a></li></ul>
+                </nav>
+              </div>
+            </dialog>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <div class="lg:col-8 d-flex flex-column gap-5 pb-5">
+            <nav class="chulapa-post-nav" aria-label="Adjacent pages">
+          <ul class="row g-3 list-unstyled mb-0">
+            <li class="col-6">
+              <a class="btn-link text-decoration-none w-100 justify-content-start rounded-start rounded-end-0" href="https://dieghernan.github.io/202301_star-map-R/" rel="prev">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                <span class="text-truncate"><span class="visually-hidden">Previous: </span>Star map with <strong>R</strong></span>
+              </a>
+            </li>
+            <li class="col-6 ms-auto">
+              <a class="btn-link text-decoration-none w-100 justify-content-end rounded-start-0 rounded-end" href="https://dieghernan.github.io/202402_optimize-images-r/" rel="next">
+                <span class="text-truncate"><span class="visually-hidden">Next: </span>Optimize your images with <strong>R</strong> and <strong>reSmush.it</strong></span>
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </a>
+            </li>
+          </ul>
+        </nav>
+            <div class="d-flex flex-column gap-2">
+              <div class="d-flex align-items-baseline gap-2">
+            <i class="bi bi-tag small" aria-hidden="true"></i>
+            <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" data-chulapa-terms="tags" aria-label="Tags">
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/tags#beautiful_maps" rel="tag">beautiful_maps</a></li>
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/tags#maps" rel="tag">maps</a></li>
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/tags#ggplot2" rel="tag">ggplot2</a></li>
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/tags#sf" rel="tag">sf</a></li>
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/tags#terra" rel="tag">terra</a></li>
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/tags#tidyterra" rel="tag">tidyterra</a></li>
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/tags#giscoR" rel="tag">giscoR</a></li>
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/tags#rspatial" rel="tag">rspatial</a></li>
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/tags#rstats" rel="tag">rstats</a></li>
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/tags#r_bloggers" rel="tag">r_bloggers</a></li>
+            </ul>
+          </div>
+            </div>
+            <nav class="pt-5 border-top" aria-label="Related articles">
+          <div class="carousel contains-inline chulapa-recommendations" id="chulapa-related" data-bs-ends="stop">
+            <div class="d-flex align-items-center gap-3">
+              <h2 class="h5">Related posts</h2>
+              <div class="chulapa-recommendations-controls gap-2 ms-auto">
+                <button class="btn-icon btn-sm" type="button" data-bs-target="#chulapa-related" data-bs-slide="prev" aria-label="Previous related articles"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+                <button class="btn-icon btn-sm" type="button" data-bs-target="#chulapa-related" data-bs-slide="next" aria-label="Next related articles"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <ul class="carousel-inner list-unstyled mb-0 gap-5">
+              <li class="carousel-item">
+                <div class="card chulapa-related h-100">
+                  <div class="card-body p-5 pb-2">
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202610_orange-peel/">Let’s peel the world</a></p>
+                    <p class="card-text small mb-0">Do you know the interrupted Goode homolosine projection?</p>
+                  </div>
+                  <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-10-24T00:00:00+02:00">October 2026</time>
+                  </div>
+                </div>
+              </li>
+              <li class="carousel-item">
+                <div class="card chulapa-related h-100">
+                  <div class="card-body p-5 pb-2">
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202510_mapping-antarctica/">Mapping Antarctica</a></p>
+                    <p class="card-text small mb-0">Cool maps from the South Pole</p>
+                  </div>
+                  <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2025-10-25T00:00:00+02:00">October 2025</time>
+                  </div>
+                </div>
+              </li>
+              <li class="carousel-item">
+                <div class="card chulapa-related h-100">
+                  <div class="card-body p-5 pb-2">
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202502_st_valentine/">Happy Valentine’s Day</a></p>
+                    <p class="card-text small mb-0">Do you know the Bonne projection?</p>
+                  </div>
+                  <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2025-02-17T00:00:00+01:00">February 2025</time>
+                  </div>
+                </div>
+              </li>
+              <li class="carousel-item">
+                <div class="card chulapa-related h-100">
+                  <div class="card-body p-5 pb-2">
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202612_never-trust-a-map/">Never trust a map</a></p>
+                    <p class="card-text small mb-0">All of them are dirty liars.</p>
+                  </div>
+                  <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-12-04T00:00:00+01:00">December 2026</time>
+                  </div>
+                </div>
+              </li>
+              <li class="carousel-item">
+                <div class="card chulapa-related h-100">
+                  <div class="card-body p-5 pb-2">
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202611_postal-codes/">Postal codes and tessellations</a></p>
+                    <p class="card-text small mb-0">From postal points to areas using Voronoi polygons</p>
+                  </div>
+                  <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-11-06T00:00:00+01:00">November 2026</time>
+                  </div>
+                </div>
+              </li>
+              <li class="carousel-item">
+                <div class="card chulapa-related h-100">
+                  <div class="card-body p-5 pb-2">
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202212_tidyterra-hillshade-2/">Hillshade, colors and marginal plots with <strong>tidyterra</strong> (II)</a></p>
+                    <p class="card-text small mb-0">The rain in Spain does not stay mainly in the plain</p>
+                  </div>
+                  <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2022-12-12T00:00:00+01:00">December 2022</time>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </nav>
+          </div>
+        </div>
+      </div>
+    
+      <section id="chulapa-comments" class="lg:container my-4" aria-label="Comments">
+        <div class="row justify-content-center">
+          <div class="lg:col-8">
+            <script src="https://giscus.app/client.js"
   data-repo="dieghernan/dieghernan.github.io"
   data-repo-id="MDEwOlJlcG9zaXRvcnkyODMxNzgwNTA=" data-category="Blog"
   data-category-id="DIC_kwDOEOD0Qs4CcqYn"
+  
   data-mapping="number" data-term="32"
+  
   data-strict="0" data-reactions-enabled="1" data-emit-metadata="1"
-  data-input-position="top" data-theme="dark_high_contrast" data-lang="en"
+  data-input-position="top" data-lang="en"
+  data-theme="https://dieghernan.github.io/assets/css/giscus-theme.css"
   data-loading="lazy" crossorigin="anonymous" async>
 </script>
-            </div>
           </div>
         </div>
-    <div class="container">
-      <div class="row">
-        <div class="col-xl-10 offset-xl-1">
-          <nav aria-label="Footer links" class="d-flex flex-wrap justify-content-center">
-            <a href="https://dieghernan.github.io/atom.xml" title="footerRSS" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fa fa-rss fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">RSS</span>
-            </a>
-            <a href="https://github.com/dieghernan/" title="footerGitHub" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fab fa-github fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">GitHub</span>
-            </a>
-            <a href="https://www.r-bloggers.com/" title="footerR-bloggers" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="icon-r-bloggers fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">R-bloggers</span>
-            </a>
-            <a href="https://oneworldwithr.substack.com/" title="footerSubstack" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fa-brands fa-substack fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">Substack</span>
-            </a>
-            <a href="https://dev.to/dieghernan/" title="footerDev-to" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fa-brands fa-dev fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">Dev-to</span>
-            </a>
-          </nav>
-          <p class="mt-2 mb-3">&copy; 2026 dieghernan</p>
-          <!-- Do not remove this in order to give attributions -->
-          <p class="chulapa-footer-brand">Powered by <a href="https://dieghernan.github.io/chulapa"> <span class="chulapa">Chulapa</span> Jekyll Theme</a></p>
-          <!-- End attributions -->
+      </section>
+      <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_giscus.js"></script>
+    </main>
+
+    <footer class="chulapa-footer mt-auto py-6">
+      <div class="lg:container d-flex flex-column gap-5 text-center">
+        <nav aria-label="Footer links">
+          <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-8 mb-0">
+            <li><a class="d-flex" href="https://dieghernan.github.io/atom.xml" title="RSS" aria-label="RSS"><i class="bi bi-rss fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://github.com/dieghernan" title="GitHub" aria-label="GitHub"><i class="bi bi-github fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://www.r-bloggers.com/" title="R-bloggers" aria-label="R-bloggers"><i class="icon-r-bloggers fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://oneworldwithr.substack.com/" title="Substack" aria-label="Substack"><i class="bi bi-substack fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://dev.to/dieghernan/" title="Dev-to" aria-label="Dev-to"><i class="fa-brands fa-dev fs-xl" aria-hidden="true"></i></a></li>
+          </ul>
+        </nav>
+        <div class="d-flex flex-column gap-3">
+          <p class="mb-0">
+            &copy; 2026 dieghernan
+          </p>
+          <!-- Theme attribution -->
+          <p class="chulapa-footer-brand mb-0">
+            Powered by <a href="https://dieghernan.github.io/chulapa2/" lang="en"><span class="chulapa">chulapa2</span> Jekyll Theme</a>
+          </p>
         </div>
       </div>
-    </div>
-  </footer>
-  <!-- Footer -->
-<!-- JS, Popper.js, and jQuery -->
-	  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+" crossorigin="anonymous"></script>
-  <script src="/assets/js/chulapa_script.min.js"></script>
-	<!-- start custom scripts to be placed at the bottom of the page -->
+    </footer>
+    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/carousel.js"></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/sidetoc.js"></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_search.js"></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
+            data-label="Copy code to clipboard"
+            data-copied="Copied!"
+            data-copied-spoken="Code copied to clipboard"
+            data-failed="Unable to copy"
+            data-failed-spoken="Unable to copy code"></script>
+    <!-- start custom scripts to be placed at the bottom of the page -->
   <script>
   (function () {
     'use strict';
+  
     function updateDiscontinued() {
       document.querySelectorAll('.badge, .btn, h5, h2.h5').forEach(function (el) {
         if (!el.textContent.includes('discontinued')) return;
+  
         if (el.classList.contains('badge')) {
-          el.classList.replace('chulapa-pill-bg-primary', 'chulapa-pill-bg-danger');
+          el.classList.replace('theme-primary', 'theme-danger');
         }
+  
         if (el.classList.contains('btn')) {
-          el.classList.replace('btn-primary', 'btn-danger');
+          el.classList.replace('theme-primary', 'theme-danger');
         }
+  
         if (el.matches('h5, h2.h5')) {
-          el.classList.add('text-danger');
+          el.classList.add('fg-danger');
         }
       });
     }
+  
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', updateDiscontinued, { once: true });
     } else {
@@ -1241,5 +1121,5 @@ Commission, Joint Research Centre.
   })();
   </script>
 <!-- end custom bottom scripts -->
-	</body>
+  </body>
 </html>

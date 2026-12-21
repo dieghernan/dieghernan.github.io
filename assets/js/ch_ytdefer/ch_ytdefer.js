@@ -1,28 +1,26 @@
-// Embed the player on demand; no YouTube API request is needed before playback.
-(function () {
-  function setup() {
-    document.querySelectorAll('.ch_ytdefer').forEach(function (container) {
-      if (container.dataset.playerReady) return;
-      var video = container.getAttribute('data-src');
-      var button = container.querySelector('.ch_ytdefer_btn');
-      if (!video || !button) return;
-      container.dataset.playerReady = 'true';
-      container.addEventListener('click', function play() {
-        if (container.querySelector('iframe')) return;
-        var frame = document.createElement('iframe');
-        frame.className = 'embed-responsive-item';
-        frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(video) + '?autoplay=1';
-        frame.title = (container.getAttribute('data-title') || '').trim() || 'YouTube video';
-        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        frame.allowFullscreen = true;
-        frame.style.border = '0';
-        container.appendChild(frame);
-        button.hidden = true;
-        frame.focus();
-      });
-      button.hidden = false;
-    });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup, {once: true});
-  else setup();
-})();
+for (const preview of document.querySelectorAll("[data-chulapa-youtube]")) {
+  const link = preview.querySelector(".chulapa-youtube-activation");
+  const hadFocus = document.activeElement === link;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = link.className;
+  button.setAttribute("aria-label", preview.dataset.playLabel);
+  button.append(...link.childNodes);
+
+  button.addEventListener("click", () => {
+    const player = document.createElement("iframe");
+    const url = new URL(preview.dataset.chulapaYoutube);
+    url.searchParams.set("autoplay", "1");
+    player.src = url.href;
+    player.title = preview.dataset.videoTitle;
+    player.className = "d-block w-100 h-100 border-0";
+    player.referrerPolicy = "strict-origin-when-cross-origin";
+    player.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share";
+    player.allowFullscreen = true;
+    preview.replaceChildren(player);
+    player.focus();
+  }, { once: true });
+
+  link.replaceWith(button);
+  if (hadFocus) button.focus();
+}

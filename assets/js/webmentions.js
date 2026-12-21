@@ -31,29 +31,27 @@
     if (labels[type]) {
       if (!reactions.has(type)) {
         const group = document.createElement('div');
-        group.className = 'webmentions-reaction';
+        group.className = 'small';
         const summary = document.createElement('h3');
         summary.className = 'h6';
-        const list = document.createElement('ul');
+        const list = document.createElement('div');
+        list.className = 'avatar-stack avatar-stack-lg';
         group.append(summary, list);
         reactionResults.append(group);
         reactionResults.hidden = false;
         reactions.set(type, { summary, list, count: 0 });
       }
       const group = reactions.get(type);
-      const item = document.createElement('li');
       const name = mention.author?.name || new URL(url).hostname;
-      const reactionLink = link('', url);
+      const reactionLink = makeAvatar(link('', url), name, mention.author?.photo);
       reactionLink.title = name;
       reactionLink.setAttribute('aria-label', name);
-      reactionLink.append(makeAvatar(name, mention.author?.photo));
-      item.append(reactionLink);
-      group.list.append(item);
+      group.list.append(reactionLink);
       group.summary.textContent = `${labels[type]} (${++group.count})`;
       return;
     }
     const article = document.createElement('li');
-    article.className = 'webmention-mention';
+    article.className = 'mb-3';
     const authorName = mention.author?.name || new URL(url).hostname;
     article.append(link(url, url));
     if (mention.author?.name) {
@@ -64,20 +62,23 @@
     results.hidden = false;
   }
 
-  function makeAvatar(authorName, photoURL) {
-    const avatar = document.createElement('span');
-    avatar.className = 'webmention-avatar';
-    avatar.setAttribute('aria-hidden', 'true');
-    avatar.textContent = authorName.trim().slice(0, 1).toUpperCase();
+  // A Bootstrap avatar: the author's photo, or their initial when there is none or it fails.
+  function makeAvatar(avatar, authorName, photoURL) {
+    avatar.className = 'avatar text-decoration-none';
+    // Take a whole character, so a name that starts with an emoji keeps it.
+    const initial = () => { avatar.textContent = Array.from(authorName.trim())[0] || '?'; };
     const photo = safeURL(photoURL);
     if (photo && photo.startsWith('https:')) {
       const image = document.createElement('img');
+      image.className = 'avatar-img';
       image.src = photo;
       image.alt = '';
       image.loading = 'lazy';
       image.referrerPolicy = 'no-referrer';
-      image.addEventListener('error', () => image.remove());
+      image.addEventListener('error', initial);
       avatar.append(image);
+    } else {
+      initial();
     }
     return avatar;
   }
@@ -112,7 +113,7 @@
       button.hidden = !more;
       button.textContent = 'Load more mentions';
       status.textContent = seen.size ? `${seen.size} ${seen.size === 1 ? 'mention' : 'mentions'}` : 'No mentions yet. Linked to this post? Share your page below.';
-      status.classList.toggle('webmentions-empty', seen.size === 0);
+      for (const name of ['border-start', 'border-3', 'bg-1', 'px-5', 'py-4']) status.classList.toggle(name, seen.size === 0);
     } catch {
       status.textContent = 'Mentions could not be loaded. Please try again.';
       button.hidden = false;
