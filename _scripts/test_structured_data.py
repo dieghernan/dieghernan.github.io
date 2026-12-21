@@ -16,8 +16,11 @@ def page(url):
     relative = url.lstrip("/")
     path = SITE / (relative + "index.html" if url.endswith("/") else relative + ".html")
     html = path.read_text(encoding="utf-8")
-    blocks = [json.loads(raw) for raw in re.findall(
-        r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S)]
+    blocks = []
+    for raw in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S):
+        block = json.loads(raw)
+        # chulapa2 groups the theme's nodes in one @graph; read them as blocks.
+        blocks.extend(block["@graph"] if "@graph" in block else [block])
     return html, blocks
 
 
@@ -86,7 +89,9 @@ class StructuredDataTests(unittest.TestCase):
 
     def test_featured_packages_follow_the_visible_cards(self):
         html, blocks = page("/projects")
-        listing, = [item for item in blocks if item.get("@type") == "ItemList"]
+        # chulapa2 also lists the page's project cards in its own ItemList.
+        listing, = [item for item in blocks if item.get("@type") == "ItemList"
+                    and item["@id"].endswith("#featured-packages")]
         self.assertEqual(listing["numberOfItems"], 6)
         self.assertEqual(len(listing["itemListElement"]), 6)
         self.assertEqual(len({item["@id"] for item in listing["itemListElement"]}), 6)

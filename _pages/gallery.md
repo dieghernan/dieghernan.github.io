@@ -3,13 +3,13 @@ title: 'Gallery'
 subtitle: Maps and plots
 permalink: /gallery
 header_type: hero
-header_img: /assets/img/site/banner.png
+header_image: /assets/img/site/banner.png
 excerpt: A selection of cartography, Wikimedia contributions and visualizations from the blog.
 description: "A selection of maps, Wikimedia contributions and visualizations from the blog."
-og_image_width: 799
-og_image_height: 429
-og_image_type: "image/png"
-og_image_alt: "Raster map with irregular areas in magenta, orange, yellow and turquoise."
+social_image_width: 799
+social_image_height: 429
+social_image_type: "image/png"
+social_image_alt: "Raster map with irregular areas in magenta, orange, yellow and turquoise."
 ---
 
 

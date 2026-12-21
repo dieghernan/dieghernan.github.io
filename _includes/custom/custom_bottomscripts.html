@@ -1,3 +1,7 @@
+{%- comment -%} The site's full h-card, outside the page's h-entry so parsers read it as the home page's own identity. {%- endcomment -%}
+{%- if page.url == '/' %}
+{% include custom/h-card.html %}
+{%- endif %}
 <!-- start custom scripts to be placed at the bottom of the page -->
   <script>
   (function () {
@@ -8,15 +12,15 @@
         if (!el.textContent.includes('discontinued')) return;
   
         if (el.classList.contains('badge')) {
-          el.classList.replace('chulapa-pill-bg-primary', 'chulapa-pill-bg-danger');
+          el.classList.replace('theme-primary', 'theme-danger');
         }
   
         if (el.classList.contains('btn')) {
-          el.classList.replace('btn-primary', 'btn-danger');
+          el.classList.replace('theme-primary', 'theme-danger');
         }
   
         if (el.matches('h5, h2.h5')) {
-          el.classList.add('text-danger');
+          el.classList.add('fg-danger');
         }
       });
     }

@@ -114,7 +114,7 @@ working project website is available. Keep citations, downloads and other
 resources in the page content. Zenodo datasets use a linked DOI badge near
 the start of the content, using `https://zenodo.org/badge/DOI/<doi>.svg`.
 
-Use the project visualization as `header_img` and a separate `og_image` when
-a sharing card is available. Supply an English `og_image_alt` describing the
+Use the project visualization as `header_image` and a separate `social_image` when
+a sharing card is available. Supply an English `social_image_alt` describing the
 selected sharing image, or the header image when it is the fallback. Add a
 concise excerpt for project cards and identify historical projects clearly.

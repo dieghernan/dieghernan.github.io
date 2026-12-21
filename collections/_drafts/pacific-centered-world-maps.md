@@ -10,12 +10,12 @@ excerpt: >-
 description: >-
   Use sf, giscoR and ggplot2 to cut world polygons at a new meridian and
   draw eight Pacific-centered map projections.
-header_img: "https://dieghernan.github.io/assets/img/drafts/pacific-centered-world-maps-cover-1.webp"
-og_image: "https://dieghernan.github.io/assets/img/drafts/pacific-centered-world-maps-cover-1.webp"
-og_image_width: 1200
-og_image_height: 630
-og_image_type: image/webp
-og_image_alt: >-
+header_image: "https://dieghernan.github.io/assets/img/drafts/pacific-centered-world-maps-cover-1.webp"
+social_image: "https://dieghernan.github.io/assets/img/drafts/pacific-centered-world-maps-cover-1.webp"
+social_image_width: 1200
+social_image_height: 630
+social_image_type: image/webp
+social_image_alt: >-
   An Equal Earth map with the blue Pacific in the middle, ivory land on
   either side, Asia and Oceania on the left and the Americas on the right.
 tags:
@@ -184,7 +184,7 @@ ggplot() +
 
 <img src="https://dieghernan.github.io/assets/img/drafts/pacific-centered-world-maps-quick-pacific-1.webp" alt="A Pacific-centered Robinson world map in the default ggplot2 style. Light gray land with dark outlines sits on a gray panel with white graticule lines. Asia and Oceania are on the left, the Americas on the right and the 180° meridian runs down the middle. No stripes cross the ocean." width="100%" />
 
-<details class="my-4" markdown="1">
+<details class="my-7" markdown="1">
 
 <summary>Show the code for the styled Robinson map</summary>
 

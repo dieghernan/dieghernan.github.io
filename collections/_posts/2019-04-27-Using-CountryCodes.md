@@ -11,14 +11,14 @@ tags:
   - rspatial
   - rstats
   - r_bloggers
-header_img: https://dieghernan.github.io/assets/img/blog/20190427_mapfin-1.webp
+header_image: https://dieghernan.github.io/assets/img/blog/20190427_mapfin-1.webp
 output:
   md_document:
     preserve_yaml: true
-og_image_width: 853
-og_image_height: 433
-og_image_type: "image/webp"
-og_image_alt: "World map distinguishing Commonwealth member countries, their dependencies and other countries. Small island states are marked with circles."
+social_image_width: 853
+social_image_height: 433
+social_image_type: "image/webp"
+social_image_alt: "World map distinguishing Commonwealth member countries, their dependencies and other countries. Small island states are marked with circles."
 description: >-
   Use CountryCodes and sf to match country identifiers and put your data on a
   map in R.

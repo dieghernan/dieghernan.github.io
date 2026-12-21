@@ -9,7 +9,7 @@ include_on_search: true
 profile_page: true
 ---
 
-![dieghernan's avatar](/assets/img/site/avatar.png){: width="120" height="120" .rounded-circle .float-md-right .ml-md-4 .mb-3 }
+![dieghernan's avatar](/assets/img/site/avatar.png){: width="120" height="120" .rounded-circle .md:float-end .md:ms-7 .mb-5 }
 
 {% include custom/h-card.html %}
 

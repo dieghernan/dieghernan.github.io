@@ -19,6 +19,13 @@ def parsed(path):
     return mf2py.parse(doc=path.read_text(encoding="utf-8"), url=url)
 
 
+
+def photo_url(properties):
+    """Read u-photo from an <img> (a dict with alt) or a <data> value (a string)."""
+    photo = properties["photo"][0]
+    return photo["value"] if isinstance(photo, dict) else photo
+
+
 class AuthorshipTests(unittest.TestCase):
     def test_home_exposes_the_canonical_personal_identity(self):
         cards = [item for item in parsed(SITE / "index.html")["items"] if "h-card" in item["type"]]
@@ -83,11 +90,11 @@ class AuthorshipTests(unittest.TestCase):
                         guest_entries.append(url)
                         self.assertEqual(properties["name"], ["Rodrigo Hernangómez"])
                         self.assertEqual(properties["url"], [GUEST_URL])
-                        self.assertEqual(properties["photo"][0]["value"], "https://github.com/rodrihgh.png")
+                        self.assertEqual(photo_url(properties), "https://github.com/rodrihgh.png")
                     else:
                         self.assertEqual(properties["name"], ["dieghernan"])
                         self.assertEqual(properties["url"], [HOME])
-                        self.assertEqual(properties["photo"][0]["value"], HOME + "assets/img/site/avatar.png")
+                        self.assertEqual(photo_url(properties), HOME + "assets/img/site/avatar.png")
         self.assertEqual(guest_entries, [HOME + "202203_Corona-timelapse/"])
 
 

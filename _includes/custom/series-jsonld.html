@@ -7,11 +7,13 @@
   {%- for entry in site.series -%}
     {%- assign series_id = entry[0] -%}
     {%- include snippets/series-data.html id=series_id -%}
-    {%- if series_label_nonblank == empty -%}{%- continue -%}{%- endif -%}
+    {%- if series_label_check == empty -%}{%- continue -%}{%- endif -%}
     {%- include snippets/series-ordered-chapters.html id=series_id -%}
     {%- if series_chapters.size < 2 -%}{%- continue -%}{%- endif -%}
     {%- assign series_anchor = series_id | url_encode | replace: '+', '%20' -%}
     {%- assign series_card_url = series_index_url | append: '#' | append: series_anchor -%}
+    {%- comment -%} The same identifier as the series node in each chapter's head. {%- endcomment -%}
+    {%- assign series_entity_id = '/' | absolute_url | uri_escape | append: '#series-' | append: series_anchor -%}
     {%- assign chapter_ids = '' | split: ',' -%}
     {%- for chapter in series_chapters -%}
       {%- include snippets/canonical-url.html url=chapter.url canonical=chapter.canonical_url -%}

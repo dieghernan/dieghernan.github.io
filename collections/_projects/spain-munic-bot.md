@@ -11,18 +11,18 @@ tags:
   - rspatial
   - rstats
   - project
-header_img: "https://dieghernan.github.io/spain-munic-bot/assets/img/sample.png"
+header_image: "https://dieghernan.github.io/spain-munic-bot/assets/img/sample.png"
 date: 2021-01-29
 permalink: /projects/spain-munic-bot/
 project_links:
   - url: https://dieghernan.github.io/spain-munic-bot/
-    icon: fas fa-external-link-alt
+    icon: bi bi-box-arrow-up-right
     label: Visit the website
   - url: https://github.com/dieghernan/spain-munic-bot
-    icon: fab fa-github
+    icon: bi bi-github
     label: See on GitHub
 last_modified_at: 2026-10-07
-og_image_alt: "Map of buildings in Málaga colored by construction period."
+social_image_alt: "Map of buildings in Málaga colored by construction period."
 syndication:
   - https://dev.to/dieghernan/spain-munic-bot-37m3
   - https://oneworldwithr.substack.com/p/spain-munic-bot

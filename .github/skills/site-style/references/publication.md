@@ -18,7 +18,7 @@ into the blog or modify JSON-LD templates during a style-only task.
 
 ## Chulapa callouts and captions
 
-Wrap the message in a [Chulapa callout](https://dieghernan.github.io/chulapa/docs/components#callouts):
+Wrap the message in a [Chulapa 2 callout](https://dieghernan.github.io/chulapa2/docs/rich-content#callouts):
 
 ```markdown
 <div role="note" aria-label="Warning" class="callout-warning" markdown="1">

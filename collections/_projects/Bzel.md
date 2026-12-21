@@ -1,6 +1,6 @@
 ---
 title: Bzel
-subtitle: A Pebble <i class="fas fa-skull-crossbones"></i> project
+subtitle: A Pebble <i class="bi bi-sign-dead-end" aria-hidden="true"></i> project
 excerpt: Bzel integrates the bezel into your watch face. Display minutes as digits, as a moving dot or as a fill in the bezel.
 tags:
   - discontinued
@@ -9,17 +9,17 @@ tags:
   - C
   - javascript
   - project
-header_img: https://raw.githubusercontent.com/dieghernan/Bzel/master/store/BannerBzel.png
+header_image: https://raw.githubusercontent.com/dieghernan/Bzel/master/store/BannerBzel.png
 date: 2017-05-25
 permalink: /projects/Bzel/
 project_links:
   - url: https://dieghernan.github.io/Bzel/
-    icon: fas fa-external-link-alt
+    icon: bi bi-box-arrow-up-right
     label: Visit the website
   - url: https://github.com/dieghernan/Bzel
-    icon: fab fa-github
+    icon: bi bi-github
     label: See on GitHub
-og_image_alt: "Bzel watch face showing minutes around the bezel of Pebble watches."
+social_image_alt: "Bzel watch face showing minutes around the bezel of Pebble watches."
 description: >-
   Bzel integrates the bezel into your watch face. Display minutes as digits, as
   a moving dot or as a fill in the bezel.
@@ -36,7 +36,7 @@ as a moving dot or as a fill in the bezel.
 <p class="caption">Bzel uses the bezel as an extra space for displaying the minutes.</p>
 
 <div class="text-center">
-<a class="btn btn-primary my-3 text-white" href="https://apps.rebble.io/en_US/application/59280895b67f9f43f80004c9">Download
+<a class="btn btn-solid theme-primary my-5" href="https://apps.rebble.io/en_US/application/59280895b67f9f43f80004c9">Download
 from Rebble Appstore</a>
 </div>
 
@@ -84,15 +84,15 @@ Automatic weekday translation is supported for:
 ## Screenshots
 
 <div class="row">
-<div class="col-sm mb-1">
+<div class="sm:col mb-1">
     <img src="https://raw.githubusercontent.com/dieghernan/Bzel/master/store/BezelPTR.gif" alt="Animated Bzel watch face on Pebble Time Round.">
     <p class="caption">Minute progress displayed around the Pebble Time Round bezel.</p>
 </div>
-<div class="col-sm mb-1">
+<div class="sm:col mb-1">
     <img src="https://raw.githubusercontent.com/dieghernan/Bzel/master/store/BezelPT.gif" alt="Animated Bzel watch face on Pebble Time.">
     <p class="caption">The bezel minute indicator adapted to the Pebble Time screen.</p>
 </div>
-<div class="col-sm mb-1">         
+<div class="sm:col mb-1">         
     <img src="https://raw.githubusercontent.com/dieghernan/Bzel/master/store/BezelBW.gif" alt="Animated Bzel watch face on a monochrome Pebble watch.">
     <p class="caption">Monochrome version of the bezel-based minute display.</p>
 </div>

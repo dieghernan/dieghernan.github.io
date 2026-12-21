@@ -2,43 +2,43 @@
 title: "One World"
 subtitle: "R packages, spatial data, maps and open-source projects"
 header_type: hero
-header_img: /assets/img/site/banner.png
+header_image: /assets/img/site/banner.png
 excerpt: A personal portfolio and blog by dieghernan.
 description: "R packages, spatial data, maps and open-source projects by dieghernan."
-og_image: /assets/img/site/social-preview.jpg
-og_image_alt: One World. R packages, maps and open-source projects by dieghernan,
+social_image: /assets/img/site/social-preview.jpg
+social_image_alt: One World. R packages, maps and open-source projects by dieghernan,
   with a raster map in magenta, orange, yellow and turquoise.
-og_image_width: 1200
-og_image_height: 630
-og_image_type: image/jpeg
+social_image_width: 1200
+social_image_height: 630
+social_image_type: image/jpeg
 seo_title: "One World: R packages, maps and open-source projects"
-og_title: "One World: R packages, maps and open-source projects"
+social_title: "One World: R packages, maps and open-source projects"
 ---
 
-## <a href="./blog" class="text-body">Recent posts</a>
-{: .mb-5 }
+## <a href="./blog" class="fg-body text-decoration-none">Recent posts</a>
+{: .mb-12 }
 
 <div class="blog-listing-cards">
   {% include_cached components/indexcards.html cacheddocs=site.posts cachedlimit=3 %}
 </div>
 
-<div class="text-right mx-3">
-  <a href="./blog/" class="btn btn-primary border-0">Blog <i class="fa fa-chevron-right fa-lg" aria-hidden="true"></i><span class="sr-only">Go</span></a>
+<div class="text-end mx-5">
+  <a href="./blog/" class="btn btn-solid theme-primary border-0">Blog <i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Go</span></a>
 </div>
 
 * * *
-{: .my-5 .bg-primary }
+{: .my-12 .opacity-100 }
 
-## <a href="./projects" class="text-body">Projects</a>
-{: .mb-5 }
+## <a href="./projects" class="fg-body text-decoration-none">Projects</a>
+{: .mb-12 }
 
-{%- assign alldocs = site.documents |
-                          where_exp: "item", "item.collection == 'projects'" | sort: date | reverse -%}
+{% assign alldocs = site.documents |
+                          where_exp: "item", "item.collection == 'projects'" | sort: date | reverse %}
 
 {% include_cached components/indexcards.html cacheddocs=alldocs cachedlimit=3 %}
 
-<div class="text-right mx-3">
-  <a href="./projects" class="btn btn-primary border-0">More projects <i class="fa fa-chevron-right fa-lg" aria-hidden="true"></i><span class="sr-only">Go</span></a>
+<div class="text-end mx-5">
+  <a href="./projects" class="btn btn-solid theme-primary border-0">More projects <i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Go</span></a>
 </div>
 
 {% include custom/kofi.html %}

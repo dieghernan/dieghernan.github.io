@@ -43,8 +43,8 @@ convert_to_devto <- function(input) {
       collapse = ","
     ),
     "description" = metadata$subtitle,
-    "cover_image" = metadata$header_img,
-    "cover_image_bk" = metadata$og_image,
+    "cover_image" = metadata$header_image,
+    "cover_image_bk" = metadata$social_image,
     "series" = "review",
     "ai_disclosure_level" = "no_ai"
   )

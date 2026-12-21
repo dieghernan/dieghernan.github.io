@@ -1,30 +1,24 @@
-# Chulapa configuration for One World
-# Sections follow https://dieghernan.github.io/chulapa/docs/02-config
-# Only configured site options are listed here.
+# One World configuration, on chulapa2.
+# Sections follow the chulapa2 template. Every option is described in the
+# configuration reference: https://dieghernan.github.io/chulapa2/docs/configuration
 
 # Installation
-github:
-- metadata
-remote_theme: dieghernan/chulapa
+# Remote theme: append @TAG or @COMMIT to pin a version.
+remote_theme: dieghernan/chulapa2
 
-# A. Site settings/SEO
-locale: en-US
+# A. Site settings
+# A.1. Identity
 title: One World
 subtitle: R packages, maps and open-source projects
+# chulapa2 defaults to "·"; keep chulapa's separator so page titles do not change.
+title_separator: "|"
 description: R packages, spatial data, maps and open-source projects by dieghernan
 url: https://dieghernan.github.io
 baseurl: ''
-repository: dieghernan/dieghernan.github.io
+lang: en-US
 timezone: Europe/Madrid
 
-# A.1. SEO and author
-og_image: /assets/img/site/social-preview.jpg
-og_image_alt: One World. R packages, maps and open-source projects by dieghernan,
-  with a raster map in magenta, orange, yellow and turquoise.
-og_image_width: 1200
-og_image_height: 630
-og_image_type: image/jpeg
-twitter_site: dhernangomez
+# A.2. Author, sharing and structured data
 author:
   name: dieghernan
   url: https://dieghernan.github.io/
@@ -32,22 +26,55 @@ author:
   location: Madrid, Spain
   links:
   - url: https://x.com/dhernangomez
-    icon: fab fa-square-x-twitter
+    icon: bi bi-twitter-x
     label: My Twitter/X
   - url: https://fosstodon.org/@dhernangomez
-    icon: fa-brands fa-mastodon
+    icon: bi bi-mastodon
     label: My Mastodon
   - url: https://bsky.app/profile/dieghernan.bsky.social
-    icon: fa-brands fa-square-bluesky
+    icon: bi bi-bluesky
     label: My Bluesky
-  - url: https://github.com/dieghernan/
-    icon: fab fa-github
+  - url: https://github.com/dieghernan
+    icon: bi bi-github
     label: My GitHub
   - url: https://orcid.org/0000-0001-8457-4658
     icon: fa-brands fa-orcid
     label: My Orcid
-
-# Representative profile for Bridgy Fed and other microformats consumers
+x_handle: dhernangomez
+social_image: /assets/img/site/social-preview.jpg
+social_image_alt: One World. R packages, maps and open-source projects by
+  dieghernan, with a raster map in magenta, orange, yellow and turquoise.
+social_image_width: 1200
+social_image_height: 630
+social_image_type: image/jpeg
+# JSON-LD publisher.
+publisher:
+  type: Person
+  name: dieghernan
+  url: https://dieghernan.github.io/
+  image: "/assets/img/site/avatar.png"
+  avatar: "./assets/img/site/avatar.png"
+  location: Madrid, Spain
+  links:
+  - url: https://x.com/dhernangomez
+    icon: bi bi-twitter-x
+    label: My Twitter/X
+  - url: https://fosstodon.org/@dhernangomez
+    icon: bi bi-mastodon
+    label: My Mastodon
+  - url: https://bsky.app/profile/dieghernan.bsky.social
+    icon: bi bi-bluesky
+    label: My Bluesky
+  - url: https://github.com/dieghernan
+    icon: bi bi-github
+    label: My GitHub
+  - url: https://stackoverflow.com/users/7877917/dieghernan
+    icon: bi bi-stack-overflow
+    label: On StackOverflow
+  - url: https://orcid.org/0000-0001-8457-4658
+    icon: fa-brands fa-orcid
+    label: My Orcid
+# Representative profile for Bridgy Fed and other microformats consumers.
 indieweb_profile:
   name: dieghernan
   given_name: Diego
@@ -57,8 +84,8 @@ indieweb_profile:
   gender_identity: cisgender man
   role: Open-source developer and maintainer
   note: >-
-    I build R packages and open-source tools for spatial data and cartography.
-    I share maps, projects and things I learn at One World.
+    I build R packages and open-source tools for spatial data and cartography. I
+    share maps, projects and things I learn at One World.
   locality: Madrid
   country: Spain
   geo:
@@ -84,52 +111,25 @@ indieweb_profile:
   - https://stackoverflow.com/users/7877917/dieghernan
   - https://x.com/dhernangomez
 
-# A.1.1. Publisher
-publisher:
-  type: Person
-  name: dieghernan
-  url: https://dieghernan.github.io/
-  image: "/assets/img/site/avatar.png"
-  avatar: "./assets/img/site/avatar.png"
-  location: Madrid, Spain
-  links:
-  - url: https://x.com/dhernangomez
-    icon: fab fa-square-x-twitter
-    label: My Twitter/X
-  - url: https://fosstodon.org/@dhernangomez
-    icon: fa-brands fa-mastodon
-    label: My Mastodon
-  - url: https://bsky.app/profile/dieghernan.bsky.social
-    icon: fa-brands fa-square-bluesky
-    label: My Bluesky
-  - url: https://github.com/dieghernan/
-    icon: fab fa-github
-    label: My GitHub
-  - url: https://stackoverflow.com/users/7877917/dieghernan
-    icon: fab fa-stack-overflow
-    label: On StackOverflow
-  - url: https://orcid.org/0000-0001-8457-4658
-    icon: fa-brands fa-orcid
-    label: My Orcid
-
-# A.2. Font Awesome
+# A.3. Icons
+# Bootstrap Icons work without configuration. The Kit adds the Font Awesome
+# brands that Bootstrap Icons lacks: ORCID, DEV and Ko-fi.
 fa_kit_code: afe0d1dec9
 
-# A.3. Google Analytics
+# A.4. Analytics
 gtag_id: G-FWXW2HLTVZ
 goatcounter: https://dieghernan.goatcounter.com/count
 
-# A.4. Search engines
+# A.5. Search
 search:
   provider: algolia
+  landing_page: /search.html
   algolia_logo: true
-  maxwords: 500
+# Algolia reads an index built by the site's workflow.
 algolia:
   application_id: KOIKA5PDQO
   index_name: blog
   nodes_to_index: 'p,h2,h3,h4,li'
-  attributeForDistinct: url
-  distinct: true
   search_only_api_key: 7f1fe42bef3f03458cb3a911ebc7e0ac
   files_to_exclude:
   - _layouts/*.html
@@ -146,20 +146,22 @@ algolia:
   - html
   - md
   settings:
+    attributeForDistinct: url
+    distinct: true
     removeWordsIfNoResults: allOptional
     searchableAttributes:
-      - title
-      - headings
-      - unordered(content)
-      - unordered(subtitle)
-      - unordered(categories)
-      - unordered(collection)
-      - unordered(tags)
+    - title
+    - headings
+    - unordered(content)
+    - unordered(subtitle)
+    - unordered(categories)
+    - unordered(collection)
+    - unordered(tags)
     customRanking:
-      - desc(include_on_search)
-      - desc(title)
-      - desc(content)
-      - desc(subtitle)
+    - desc(include_on_search)
+    - desc(title)
+    - desc(content)
+    - desc(subtitle)
     ignorePlurals:
     - en
     removeStopWords:
@@ -174,12 +176,13 @@ algolia:
     indexLanguages:
     - en
 
-
-
-# A.5. Comments
+# A.6. Comments
+# Set show_comments: true on the pages that display them. The giscus script
+# is in _includes/custom/giscus.html.
 comments:
   provider: giscus
 
+# B. Navigation
 # B.1. Navbar
 navbar:
   expand: lg
@@ -195,11 +198,11 @@ navbar:
     url: "/series/"
   - title: Resources
     child:
-    - title: <i class="fas fa-images mr-1"></i>Gallery
+    - title: <i class="bi bi-images me-1" aria-hidden="true"></i>Gallery
       url: "/gallery"
-    - title: <i class="fas fa-headphones mr-1"></i>Music
+    - title: <i class="bi bi-headphones me-1" aria-hidden="true"></i>Music
       url: "/music"
-    - title: <i class="fab fa-github mr-1"></i>GitHub
+    - title: <i class="bi bi-github me-1" aria-hidden="true"></i>GitHub
       url: "https://github.com/dieghernan/dieghernan.github.io"
   - title: Archives
     child:
@@ -214,57 +217,49 @@ navbar:
 footer:
   links:
   - label: RSS
-    icon: fa fa-rss
+    icon: bi bi-rss
     url: "./atom.xml"
   - label: GitHub
-    icon: fab fa-github
-    url: https://github.com/dieghernan/
+    icon: bi bi-github
+    url: https://github.com/dieghernan
   - label: R-bloggers
     icon: icon-r-bloggers
     url: https://www.r-bloggers.com/
   - label: Substack
-    icon: fa-brands fa-substack
+    icon: bi bi-substack
     url: https://oneworldwithr.substack.com/
   - label: Dev-to
     icon: fa-brands fa-dev
     url: https://dev.to/dieghernan/
 
+# C. Appearance
+# Skins, the Auto Themer and the tokens in vars: https://dieghernan.github.io/chulapa2/docs/theming
 # C.1. Google Fonts
-googlefonts:
+google_fonts:
 - url: https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap
 - url: https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap
 
-# C.2. Skin, syntax highlighting and colors
+# C.2. Main appearance
 chulapa-skin:
   highlight: github
   skin: gitdev
   vars:
     font-family-monospace: Fira Code
-    carousel-control-color: "#24292f"
-    carousel-indicator-active-bg: "#24292f"
 
+# C.3. Alternate appearance, dark. It also shows the color mode control.
 chulapa-skin-dark:
   highlight: one.dark
   skin: gitdev-dark
   vars:
     font-family-monospace: Fira Code
 
-# D.1. Pagination
+# D. Content
+# D.1. Blog pagination, for /blog/index.html
 paginate: 5
 paginate_path: "/blog/page:num/"
 paginator_maxnum: 3
 
-# D.2. Collections and permalinks
-collections:
-  projects:
-    output: true
-    permalink: "/projects/:title"
-  posts:
-    output: true
-    permalink: "/:year:month_:title/"
-collections_dir: collections
-permalink: "/:title"
-
+# D.2. Reading series. Pages join with series: [{id: ..., order: n}].
 series:
   beautiful-maps:
     label: Beautiful maps with R
@@ -299,7 +294,18 @@ series:
     part_label: Issue
     index_label: Issues
 
-# D.3. Front matter defaults
+# D.3. Collections and URLs
+collections:
+  projects:
+    output: true
+    permalink: "/projects/:title"
+  posts:
+    output: true
+    permalink: "/:year:month_:title/"
+collections_dir: collections
+permalink: "/:title"
+
+# D.4. Front matter defaults. Page options: https://dieghernan.github.io/chulapa2/docs/front-matter
 defaults:
 - scope:
     path: ''
@@ -308,7 +314,6 @@ defaults:
     header_type: base
     include_on_search: false
     cloudtag_url: "/tags"
-    cloudcategory_url: "/categories"
 - scope:
     path: ''
     type: posts
@@ -325,7 +330,6 @@ defaults:
     show_webmentions: true
     show_tags: true
     show_sidetoc: true
-    show_categories: true
     show_author: true
     show_breadcrumb: true
     show_kofi: true
@@ -360,12 +364,7 @@ defaults:
   values:
     image_col: featured
 
-# XX.1. HTML compression
-compress_html:
-  clippings: all
-  blanklines: true
-
-# XX.2. Plugins
+# E. Jekyll
 plugins:
 - jekyll-github-metadata
 - jekyll-paginate
@@ -374,7 +373,15 @@ plugins:
 - jekyll-redirect-from
 - jekyll-remote-theme
 
-# XX.3. Files to exclude or include
+# jekyll-github-metadata reads the repository.
+repository: dieghernan/dieghernan.github.io
+github:
+- metadata
+
+include:
+- _pages
+- .well-known
+
 exclude:
 - netlify.toml
 - AGENTS.md
@@ -386,18 +393,19 @@ exclude:
 - _experiments
 - .Rproj.user
 - assets/img/oldblog
-include:
-- _pages
-- .well-known
+# Unused parts of the vendored Leaflet widget dependencies: Bootstrap 3 and Ionicons.
+- assets/js/fontawesome-4.7.0/bootstrap.min.css
+- assets/js/fontawesome-4.7.0/bootstrap.min.js
+- assets/js/fontawesome-4.7.0/bootstrap-theme.min.css
+- assets/js/fontawesome-4.7.0/ionicons.min.css
 
-# XX.4. Conversion
 markdown: kramdown
 highlighter: rouge
 lsi: false
 excerpt_separator: "\n\n"
 incremental: true
 
-# XX.5. Markdown processing
+# Markdown.
 kramdown:
   input: GFM
   hard_wrap: false
@@ -407,16 +415,8 @@ kramdown:
   entity_output: as_char
   toc_levels: 2..6
   smart_quotes: lsquo,rsquo,ldquo,rdquo
-  enable_coderay: false
 
-# XX.6. Sass/SCSS
+# Dart Sass compiles the theme stylesheets and assets/css/*.scss.
 sass:
-  sass_dir: _sass
   style: compressed
-  quiet_deps: true
-  silence_deprecations:
-  - import
-  - global-builtin
-  - color-functions
-  - abs-percent
-  - function-units
+  sourcemap: never

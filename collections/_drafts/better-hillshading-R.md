@@ -11,12 +11,12 @@ excerpt: >-
 description: >-
   Compare alpha overlays, metR relief, multiply blending and stretched 
   multidirectional hillshades with terra, tidyterra and ggblend.
-header_img: "https://dieghernan.github.io//assets/img/drafts/better-hillshading-R-og-image-1.webp"
-og_image: "https://dieghernan.github.io//assets/img/drafts/better-hillshading-R-og-image-1.webp"
-og_image_width: 1200
-og_image_height: 630
-og_image_type: image/webp
-og_image_alt: >-
+header_image: "https://dieghernan.github.io//assets/img/drafts/better-hillshading-R-og-image-1.webp"
+social_image: "https://dieghernan.github.io//assets/img/drafts/better-hillshading-R-og-image-1.webp"
+social_image_width: 1200
+social_image_height: 630
+social_image_type: image/webp
+social_image_alt: >-
   Ochre shaded relief of Sierra Nevada in southern Spain, with pale ridges
   and deep, narrow valleys.
 tags:
@@ -495,7 +495,7 @@ But the devil is in the details. For a closer look at [Sierra Nevada
 separate DEM and used it for all four maps. Look at the same ridges in the two
 bottom panels to see what the stretch and lighter gray ramp change.
 
-<details class="my-4" markdown="1">
+<details class="my-7" markdown="1">
 
 <summary>Show the Sierra Nevada code</summary>
 
@@ -643,7 +643,7 @@ different ways of combining the layers. The fourth and fifth rows use the same
 multidirectional hillshade, so you can compare the multiply blend with the alpha
 hack.
 
-<details class="my-4" markdown="1">
+<details class="my-7" markdown="1">
 
 <summary>Show the poster code</summary>
 
@@ -930,7 +930,7 @@ different direction. In the left panel, that can make the lowlands look rougher
 than I want. I prefer the quieter result on the right, where I use the stretched
 hillshade with multiply blending.
 
-<details class="my-4" markdown="1">
+<details class="my-7" markdown="1">
 
 <summary>Show the Doñana code</summary>
 

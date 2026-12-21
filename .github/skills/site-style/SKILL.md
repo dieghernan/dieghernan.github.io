@@ -60,7 +60,7 @@ requested.
 
 All authored web links and image URLs in posts/projects must be fully qualified,
 including those in Rmd sources and front matter. Internal site URLs start with
-`https://dieghernan.github.io/`. Include `header_img`, `og_image`,
+`https://dieghernan.github.io/`. Include `header_image`, `social_image`,
 `schema_image`, image `src`/`srcset`, HTML links and reference definitions.
 
 Resolve links against the actual page permalink, preserving case, fragments,
@@ -79,7 +79,7 @@ local-preview URL override must not leak into committed content.
 
 Every image requires meaningful alt text, including Markdown/HTML images, linked
 images, screenshots and header/featured images. Keep `fig-alt`, generated
-`<img alt>` and social-preview `og_image_alt` consistent with the actual image.
+`<img alt>` and social-preview `social_image_alt` consistent with the actual image.
 Alt text conveys the important visual relationships or result.
 
 In posts, leave figures produced by the author without visible captions. Use

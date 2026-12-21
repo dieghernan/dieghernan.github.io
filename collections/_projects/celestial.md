@@ -14,18 +14,18 @@ tags:
   - geojson
   - gpkg
   - project
-header_img: https://dieghernan.github.io/celestial_data/assets/img/ogimage.webp
+header_image: https://dieghernan.github.io/celestial_data/assets/img/ogimage.webp
 date: 2023-01-23
 permalink: /projects/celestial-data/
 mathjax: true
 project_links:
   - url: https://dieghernan.github.io/celestial_data/
-    icon: fas fa-external-link-alt
+    icon: bi bi-box-arrow-up-right
     label: Visit the website
   - url: https://github.com/dieghernan/celestial_data
-    icon: fab fa-github
+    icon: bi bi-github
     label: See on GitHub
-og_image_alt: "Map of stars and constellations from the Celestial Data collection."
+social_image_alt: "Map of stars and constellations from the Celestial Data collection."
 syndication:
   - https://dev.to/dieghernan/celestial-data-5h79
   - https://oneworldwithr.substack.com/p/celestial-data
@@ -81,7 +81,7 @@ also provided.
 The data source can be found in the corresponding
 [GitHub repo](https://github.com/dieghernan/celestial_data/tree/main/data).
 
-<details markdown=1 class="my-2">
+<details markdown=1 class="my-3">
 <summary>
 List of files provided:
 </summary>

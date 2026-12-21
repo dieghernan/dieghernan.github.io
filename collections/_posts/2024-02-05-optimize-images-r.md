@@ -18,11 +18,11 @@ output:
     variant: gfm
     preserve_yaml: yes
   html_document:
-header_img: https://dieghernan.github.io/assets/img/misc/compress-img.png
-og_image_width: 1200
-og_image_height: 630
-og_image_type: "image/png"
-og_image_alt: "White image-compression icon over a multicolored polygon background."
+header_image: https://dieghernan.github.io/assets/img/misc/compress-img.png
+social_image_width: 1200
+social_image_height: 630
+social_image_type: "image/png"
+social_image_alt: "White image-compression icon over a multicolored polygon background."
 description: >-
   Compress the size of your images with R, resmush and reSmush.it
 ---
@@ -157,11 +157,11 @@ parameter. Now, the optimized file (`"cyl_resmush.png"`) has a size of 762.2 kB.
 
 Let’s compare the results side-by-side:
 
-<div class="figure row no-gutters">
-<a href="https://dieghernan.github.io/assets/img/samples/cyl.png" class="col-sm-6 p-1">
+<div class="figure row g-0">
+<a href="https://dieghernan.github.io/assets/img/samples/cyl.png" class="sm:col-6 p-1">
 <img src="https://dieghernan.github.io/assets/img/samples/cyl.png" alt="Satellite map of Castile and Leon with a translucent regional boundary overlay, before image optimization.">
 </a>
-<a href="https://dieghernan.github.io/assets/img/samples/cyl_resmush.png" class="col-sm-6 p-1">
+<a href="https://dieghernan.github.io/assets/img/samples/cyl_resmush.png" class="sm:col-6 p-1">
 <img src="https://dieghernan.github.io/assets/img/samples/cyl_resmush.png" alt="Satellite map of Castile and Leon with a translucent regional boundary overlay, after image optimization.">
 </a>
 <p class="caption">
@@ -218,13 +218,13 @@ knitr::kable(dm)
 | :----------------------------------------------------------------- | :------------------- | :------- | :-------- | :------------- | :---- | --------: | ---------: |
 | <https://dieghernan.github.io/assets/img/samples/sample_1.3mb.jpg> | sample_optimized.jpg | 1.3 Mb   | 985 Kb    | 26.63%         | OK    |   1374693 |    1008593 |
 
-<div class="figure row no-gutters">
-<a href="https://dieghernan.github.io/assets/img/samples/sample_1.3mb.jpg" class="col-sm-6 p-1">
+<div class="figure row g-0">
+<a href="https://dieghernan.github.io/assets/img/samples/sample_1.3mb.jpg" class="sm:col-6 p-1">
 <img
 src="https://dieghernan.github.io/assets/img/samples/sample_1.3mb.jpg" alt="Colorful illustration of sunset over ocean waves and a beach, before image optimization.">
 </a>
 
-<a href="https://dieghernan.github.io/assets/img/samples/sample_optimized.jpg" class="col-sm-6 p-1">
+<a href="https://dieghernan.github.io/assets/img/samples/sample_optimized.jpg" class="sm:col-6 p-1">
 <img src="https://dieghernan.github.io/assets/img/samples/sample_optimized.jpg" alt="Colorful illustration of sunset over ocean waves and a beach, after image optimization." >
 </a>
 <p class="caption">
@@ -258,10 +258,10 @@ There are other alternatives for optimizing images with **R**, but first…
   GitHub.
 </p>
 
-<div class="text-center my-3">
+<div class="text-center my-5">
 
-      <a class="btn btn-light border border-dark" aria-label="Sponsor @yihui" target="_top" href="https://github.com/sponsors/yihui?o=esb">
-      <i class="fa-regular fa-heart fa-lg mr-2" aria-hidden="true" style="color: #bf3989;"></i><span class="font-weight-bold">Sponsor Yihui Xie</span>
+      <a class="btn btn-outline theme-secondary" aria-label="Sponsor @yihui" target="_top" href="https://github.com/sponsors/yihui?o=esb">
+      <i class="bi bi-heart fs-lg me-3" aria-hidden="true" style="color: #bf3989;"></i><span class="fw-bold">Sponsor Yihui Xie</span>
       </a>
 </div>
 

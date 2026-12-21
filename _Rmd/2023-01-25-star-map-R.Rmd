@@ -30,11 +30,11 @@ output:
   md_document:
     variant: gfm
     preserve_yaml: yes
-header_img: https://dieghernan.github.io/celestial_data/assets/img/ogimage.webp
-og_image_width: 1300
-og_image_height: 857
-og_image_type: "image/webp"
-og_image_alt: >-
+header_image: https://dieghernan.github.io/celestial_data/assets/img/ogimage.webp
+social_image_width: 1300
+social_image_height: 857
+social_image_type: "image/webp"
+social_image_alt: >-
   Circular star map with white constellation lines, stars and a coordinate
   grid on a dark background.
 ---
@@ -161,7 +161,7 @@ Now we prepare some helper functions:
   coordinate in the format degrees/minutes/seconds (e.g., a **latitude of
   34.72782** would be converted into **34° 43' 40.15" N**).
 
-<details class="my-4" markdown="1">
+<details class="my-7" markdown="1">
 
 <summary>Show <code>load_celestial</code> and
 <code>pretty_lonlat()</code></summary>
@@ -240,7 +240,7 @@ post](https://squarewidget.com/astronomical-calculations-sidereal-time/) by
 The inputs are a `POSIXct` date-time and the observer's longitude in degrees.
 The example uses the returned angle to rotate the star map's projection.
 
-<details class="my-4" markdown="1">
+<details class="my-7" markdown="1">
 
 <summary>Show <code>get_mst()</code></summary>
 
@@ -302,7 +302,7 @@ This also includes some refinements to avoid empty/non-valid geometries as well
 as `GEOMETRYCOLLECTION` handling. The function `sf_spherical_cut()` would do
 that for us.
 
-<details class="my-4" markdown="1">
+<details class="my-7" markdown="1">
 
 <summary>Show <code>sf_spherical_cut()</code></summary>
 
