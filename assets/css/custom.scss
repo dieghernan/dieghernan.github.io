@@ -7,17 +7,18 @@
   color: #A6CE39 !important;
 }
 
+// The R-bloggers mark, drawn in the current text color and sized like the
+// Font Awesome icons next to it, so it works in any icon link.
 .icon-r-bloggers {
-  background-color: currentColor;
-  mask: url("../img/r-bloggers.svg") center / 1em 1em no-repeat;
-}
-
-.chulapa-navbar .icon-r-bloggers,
-.chulapa-footer .icon-r-bloggers {
   display: inline-block;
-  width: 1.25em;
-  height: 1em;
+  inline-size: 1.25em;
+  block-size: 1em;
   vertical-align: -0.125em;
+  background-color: currentColor;
+  mask: url("../img/r-bloggers.svg") center / contain no-repeat;
+  // Forced colors would paint the background with Canvas and hide the mark.
+  // Keep the background, but take the link color the system forces.
+  forced-color-adjust: preserve-parent-color;
 }
 
 .leaflet {
