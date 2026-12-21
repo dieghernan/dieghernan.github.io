@@ -28,7 +28,7 @@ series_page: true
       <div class="sm:col-6 lg:col-4 mb-7">
         <article class="card series-card h-100">
           {% if cover_image %}
-            <img class="card-img-top series-card-cover" src="{{ cover_image | relative_url | escape }}"
+            <img class="card-img-top ratio-16x9 object-fit-cover" src="{{ cover_image | relative_url | escape }}"
               alt="{{ cover.social_image_alt | escape }}" decoding="async"{% if forloop.index > 3 %} loading="lazy"{% endif %}>
           {% endif %}
           <div class="card-body">

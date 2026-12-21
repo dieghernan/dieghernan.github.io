@@ -49,7 +49,7 @@ Tools for working with spatial data, creating maps, citing software and optimizi
 <div class="row">
 {% for package in page.featured_packages %}
   <div class="col-12 md:col-6 mb-5">
-    <article class="card h-100 package-card" aria-labelledby="package-{{ package.name | slugify }}">
+    <article class="card h-100" aria-labelledby="package-{{ package.name | slugify }}">
       <div class="card-body d-flex flex-column">
         <h3 class="h5 card-title" id="package-{{ package.name | slugify }}">{{ package.name | escape }}</h3>
         <p>{{ package.description | escape }}</p>
