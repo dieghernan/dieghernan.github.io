@@ -25,6 +25,11 @@
   max-width: 100%;
 }
 
+// Revisit the details selector once chulapa2 adds spacing for content disclosures.
+:where(.e-content > details:not(.accordion-item), .e-content > .leaflet.html-widget) {
+  margin-block: var(--bs-spacer, 1rem);
+}
+
 // Discontinued projects stand out in red: their tag badges, the tag button in
 // the cloud and the tag heading on /tags. The values are Bootstrap's
 // .theme-danger.

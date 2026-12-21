@@ -495,7 +495,7 @@ But the devil is in the details. For a closer look at [Sierra Nevada
 separate DEM and used it for all four maps. Look at the same ridges in the two
 bottom panels to see what the stretch and lighter gray ramp change.
 
-<details class="my-7" markdown="1">
+<details markdown="1">
 
 <summary>Show the Sierra Nevada code</summary>
 
@@ -643,7 +643,7 @@ different ways of combining the layers. The fourth and fifth rows use the same
 multidirectional hillshade, so you can compare the multiply blend with the alpha
 hack.
 
-<details class="my-7" markdown="1">
+<details markdown="1">
 
 <summary>Show the poster code</summary>
 
@@ -930,7 +930,7 @@ different direction. In the left panel, that can make the lowlands look rougher
 than I want. I prefer the quieter result on the right, where I use the stretched
 hillshade with multiply blending.
 
-<details class="my-7" markdown="1">
+<details markdown="1">
 
 <summary>Show the Doñana code</summary>
 

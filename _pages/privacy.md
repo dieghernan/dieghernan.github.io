@@ -7,6 +7,7 @@ excerpt: How One World handles analytics, comments, mentions and the newsletter.
 description: "Privacy policy for One World, the site of dieghernan."
 include_on_search: false
 last_modified_at: 2026-12-20
+show_sidetoc: true
 ---
 
 One World is a personal site by dieghernan, based in Madrid, Spain. I am the

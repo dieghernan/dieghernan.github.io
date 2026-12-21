@@ -56,6 +56,7 @@ output:
 description: >-
   Follow how COVID-19 travel restrictions changed over time for travelers from
   Germany.
+show_sidetoc: false
 ---
 
 <div role="note" aria-label="Important" class="callout-important" markdown="1">

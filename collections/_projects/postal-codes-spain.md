@@ -35,6 +35,7 @@ syndication:
 description: >-
   Explore estimated postal code areas for Spain and download GeoPackage files
   for R, Python and QGIS.
+show_sidetoc: true
 ---
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23698418.svg)](https://doi.org/10.5281/zenodo.23698418)

@@ -217,7 +217,7 @@ For more projection examples with **sf** and **ggplot2**, see Nabil-Fareed
 Alikhan's [*Variations on map projections in
 R*](https://happykhan.com/posts/map-projections-in-r).
 
-<details class="my-7" markdown="1">
+<details markdown="1">
 
 <summary>Show the R code</summary>
 
@@ -540,7 +540,7 @@ the GIS User Community.
 
 </details>
 
-<details class="my-7" markdown="1">
+<details markdown="1">
 
 <summary>Show the gallery code</summary>
 

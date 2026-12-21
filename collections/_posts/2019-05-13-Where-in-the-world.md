@@ -21,6 +21,7 @@ social_image_type: "image/webp"
 social_image_alt: "Dark world map with green routes connecting Spain to destinations marked by blue circles."
 description: >-
   Explore the places I've flown to on an interactive Leaflet map.
+show_sidetoc: false
 ---
 
 This is a very personal post, where I just show the map of all the places I have

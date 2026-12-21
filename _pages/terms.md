@@ -7,6 +7,7 @@ excerpt: Terms for reading, reusing, commenting on and subscribing to One World.
 description: "Terms of use for One World, the site of dieghernan."
 include_on_search: false
 last_modified_at: 2026-12-20
+show_sidetoc: true
 ---
 
 These terms apply to One World, the personal site of dieghernan. By using the

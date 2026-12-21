@@ -24,6 +24,7 @@ social_image_alt: "Illustration of the Country codes and international organizat
 description: >-
   Country and territory codes under different standards, with membership in
   international organizations.
+show_sidetoc: true
 ---
 
 Complete database of countries and territories, their different country codes

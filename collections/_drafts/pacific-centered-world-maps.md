@@ -184,7 +184,7 @@ ggplot() +
 
 <img src="https://dieghernan.github.io/assets/img/drafts/pacific-centered-world-maps-quick-pacific-1.webp" alt="A Pacific-centered Robinson world map in the default ggplot2 style. Light gray land with dark outlines sits on a gray panel with white graticule lines. Asia and Oceania are on the left, the Americas on the right and the 180° meridian runs down the middle. No stripes cross the ocean." width="100%" />
 
-<details class="my-7" markdown="1">
+<details markdown="1">
 
 <summary>Show the code for the styled Robinson map</summary>
 

@@ -22,8 +22,8 @@ social_title: "One World: R packages, maps and open-source projects"
   {% include_cached components/indexcards.html cacheddocs=site.posts cachedlimit=3 %}
 </div>
 
-<div class="text-end mx-5">
-  <a href="./blog/" class="btn btn-solid theme-primary border-0">Blog <i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Go</span></a>
+<div class="text-end">
+  <a href="./blog/" class="btn btn-outline theme-primary border-0">Blog <i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Go</span></a>
 </div>
 
 * * *
@@ -37,8 +37,8 @@ social_title: "One World: R packages, maps and open-source projects"
 
 {% include_cached components/indexcards.html cacheddocs=alldocs cachedlimit=3 %}
 
-<div class="text-end mx-5">
-  <a href="./projects" class="btn btn-solid theme-primary border-0">More projects <i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Go</span></a>
+<div class="text-end">
+  <a href="./projects" class="btn btn-outline theme-primary border-0">More projects <i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Go</span></a>
 </div>
 
 {% include custom/kofi.html %}

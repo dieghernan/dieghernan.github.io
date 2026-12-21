@@ -81,7 +81,7 @@ also provided.
 The data source can be found in the corresponding
 [GitHub repo](https://github.com/dieghernan/celestial_data/tree/main/data).
 
-<details markdown=1 class="my-3">
+<details markdown=1>
 <summary>
 List of files provided:
 </summary>

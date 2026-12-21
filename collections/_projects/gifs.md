@@ -32,6 +32,7 @@ syndication:
 description: >-
   Explore EGIF reports and reconciled records of large forest fires in Spain,
   with CSV, JSON and GeoJSON downloads and documented methodology.
+show_sidetoc: true
 ---
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23932940.svg)](https://doi.org/10.5281/zenodo.23932940)
