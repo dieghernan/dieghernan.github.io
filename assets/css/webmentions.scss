@@ -1,14 +1,23 @@
 ---
 ---
-// Mentions use Bootstrap's avatar stack and utilities. Long URLs wrap. The
-// stack lays out in reverse, so wrap-reverse keeps many avatars in reading
-// order: left to right, then top to bottom, from the left edge.
+// Mentions use Bootstrap's avatar stack and utilities. Long URLs wrap.
+// Many avatars wrap in reading order, with the short row last. Each avatar
+// overlaps the one before it, so the padding keeps the first of every row
+// from being cut at the edge.
 .webmentions {
   overflow-wrap: anywhere;
 
   .avatar-stack {
-    flex-wrap: wrap-reverse;
-    justify-content: flex-end;
+    flex-direction: row;
+    flex-wrap: wrap;
     row-gap: .25rem;
+    // The overlap of avatar-stack-lg: 3rem avatars at -0.3 spacing.
+    padding-inline-start: .9rem;
+
+    // Bootstrap removes the overlap from the last avatar, which comes first
+    // in its reversed stack. Here it comes last, so it overlaps too.
+    .avatar:last-child {
+      margin-left: calc(var(--bs-avatar-size) * var(--bs-avatar-stack-spacing));
+    }
   }
 }

@@ -34,7 +34,6 @@
         group.className = 'small';
         const summary = document.createElement('h3');
         summary.className = 'h6';
-        // Bootstrap's avatar stack lays out in reverse, so prepend to keep the oldest first.
         const list = document.createElement('div');
         list.className = 'avatar-stack avatar-stack-lg';
         group.append(summary, list);
@@ -47,7 +46,7 @@
       const reactionLink = makeAvatar(link('', url), name, mention.author?.photo);
       reactionLink.title = name;
       reactionLink.setAttribute('aria-label', name);
-      group.list.prepend(reactionLink);
+      group.list.append(reactionLink);
       group.summary.textContent = `${labels[type]} (${++group.count})`;
       return;
     }
