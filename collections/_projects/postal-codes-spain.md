@@ -82,7 +82,7 @@ not display areas pending assignment. Its controls are in Spanish.
   <a class="btn btn-outline theme-primary mb-3" href="https://dieghernan.github.io/codigospostales/visor/">Viewer guide</a>
 </p>
 
-<iframe class="d-block w-100 ratio-4x3 my-3 rounded-4 border border-primary" title="Interactive map of estimated postal code areas in Spain" src="https://dieghernan.github.io/codigospostales/visor/mapa/#prefix=28" allowfullscreen loading="lazy"></iframe>
+<iframe class="postal-map-frame d-block w-100 mb-9 rounded-4 border" title="Interactive map of estimated postal code areas in Spain" src="https://dieghernan.github.io/codigospostales/visor/mapa/#prefix=28" allowfullscreen loading="lazy"></iframe>
 
 ## Methodology
 
