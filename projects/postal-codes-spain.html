@@ -284,7 +284,7 @@
         </div>
       </dialog>
     </header>
-    <main class="h-entry" id="chulapa-content" tabindex="-1">
+    <main class="h-entry" data-bs-spy="scroll" data-bs-target="#sidetoc" id="chulapa-content" tabindex="-1">
       <a class="u-url" href="https://dieghernan.github.io/projects/postal-codes-spain" hidden>https://dieghernan.github.io/projects/postal-codes-spain</a>
       <data class="u-photo u-featured" value="https://dieghernan.github.io/assets/img/misc/postal-codes-spain.jpg" hidden></data>
       <data class="dt-published" value="2026-11-03T00:00:00+01:00" hidden></data>
@@ -337,7 +337,7 @@
           </div>
         </div>
         <div class="row justify-content-center">
-          <article class="lg:col-8 py-5">
+          <article class="lg:col-8 lg:offset-2 py-5">
             <div class="e-content">
               <p><a href="https://doi.org/10.5281/zenodo.23698418"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.23698418.svg" alt="DOI" /></a></p>
 
@@ -479,6 +479,25 @@ postales de España con SIG y datos abiertos. <em>Nosolosig</em>.
 
 <a class="u-bridgy-fed d-none" href="https://fed.brid.gy/" hidden="from-humans">Invisible link for fed.brid.gy</a>
           </article>
+          <div class="chulapa-sidetoc lg:col-2 print:d-none">
+            <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
+              <button class="btn-solid theme-inverse rounded-pill" type="button"
+                      data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+                <i class="bi bi-list" aria-hidden="true"></i>On this page
+              </button>
+            </div>
+            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+              <div class="drawer-header">
+                <h2 class="drawer-title" id="chulapa-sidetoc-title">On this page</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
+              </div>
+              <div class="drawer-body">
+                <nav id="sidetoc" aria-label="Side table of contents">
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#background" class="nav-link">Background</a></li><li class="nav-item d-block"><a href="#maps-and-data" class="nav-link">Maps and data</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#interactive-map" class="nav-link">Interactive map</a></li></ul></li><li class="nav-item d-block"><a href="#methodology" class="nav-link">Methodology</a></li><li class="nav-item d-block"><a href="#references" class="nav-link">References</a></li></ul>
+                </nav>
+              </div>
+            </dialog>
+          </div>
         </div>
         <div class="row justify-content-center">
           <div class="lg:col-8 d-flex flex-column gap-5 pb-5">
@@ -520,44 +539,55 @@ postales de España con SIG y datos abiertos. <em>Nosolosig</em>.
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/corona-atlas/">Corona Atlas</a></p>
-                    <p class="card-text small mb-0">Historical international COVID-19 risk areas designated by German authorities</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/gifs/">Large forest fires in Spain</a></p>
+                    <p class="card-text small mb-0">EGIF reports, reconciled fire records and cartography with R</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2021-04-30T00:00:00+02:00">April 2021</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-11-03T00:00:00+01:00">November 2026</time>
                   </div>
                 </div>
               </li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202611_postal-codes/">Postal codes and tessellations</a></p>
-                    <p class="card-text small mb-0">From postal points to areas using Voronoi polygons</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/201910_WikiMap1/">Wikipedia maps (I): Organ donor rates</a></p>
+                    <p class="card-text small mb-0">A choropleth map with <strong>R</strong></p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-11-06T00:00:00+01:00">November 2026</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-10-16T00:00:00+02:00">October 2019</time>
                   </div>
                 </div>
               </li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202510_mapping-antarctica/">Mapping Antarctica</a></p>
-                    <p class="card-text small mb-0">Cool maps from the South Pole</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/Country-Codes-and-International-Organizations/">Country codes &amp; organizations</a></p>
+                    <p class="card-text small mb-0">A database with geocodes</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2025-10-25T00:00:00+02:00">October 2025</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-04-11T00:00:00+02:00">April 2019</time>
                   </div>
                 </div>
               </li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202212_tidyterra-hillshade-2/">Hillshade, colors and marginal plots with <strong>tidyterra</strong> (II)</a></p>
-                    <p class="card-text small mb-0">The rain in Spain does not stay mainly in the plain</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/spain-munic-bot/">spain-munic-bot</a></p>
+                    <p class="card-text small mb-0">An archive of maps generated with R</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2022-12-12T00:00:00+01:00">December 2022</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2021-01-29T00:00:00+01:00">January 2021</time>
+                  </div>
+                </div>
+              </li>
+              <li class="carousel-item">
+                <div class="card chulapa-related h-100">
+                  <div class="card-body p-5 pb-2">
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/201906_Beautiful1/">Beautiful maps with <strong>R</strong> (I): Fishnets, honeycombs and pixels</a></p>
+                    <p class="card-text small mb-0">Simplified maps with <strong>R</strong></p>
+                  </div>
+                  <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-06-02T00:00:00+02:00">June 2019</time>
                   </div>
                 </div>
               </li>
@@ -569,17 +599,6 @@ postales de España con SIG y datos abiertos. <em>Nosolosig</em>.
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
                     <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-05-20T00:00:00+02:00">May 2019</time>
-                  </div>
-                </div>
-              </li>
-              <li class="carousel-item">
-                <div class="card chulapa-related h-100">
-                  <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/COVID19">COVID19 microsite</a></p>
-                    <p class="card-text small mb-0">Historical maps of COVID-19 in Spain by region</p>
-                  </div>
-                  <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2020-04-04T00:00:00+02:00">April 2020</time>
                   </div>
                 </div>
               </li>
@@ -617,6 +636,7 @@ postales de España con SIG y datos abiertos. <em>Nosolosig</em>.
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/carousel.js"></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/sidetoc.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_search.js"></script>
   </body>
 </html>

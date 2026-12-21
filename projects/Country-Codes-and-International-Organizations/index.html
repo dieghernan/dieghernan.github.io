@@ -244,7 +244,7 @@
         </div>
       </dialog>
     </header>
-    <main class="h-entry" id="chulapa-content" tabindex="-1">
+    <main class="h-entry" data-bs-spy="scroll" data-bs-target="#sidetoc" id="chulapa-content" tabindex="-1">
       <a class="u-url" href="https://dieghernan.github.io/projects/Country-Codes-and-International-Organizations/" hidden>https://dieghernan.github.io/projects/Country-Codes-and-International-Organizations/</a>
       <data class="u-photo u-featured" value="https://dieghernan.github.io/assets/img/misc/countrycodes.png" hidden></data>
       <data class="dt-published" value="2019-04-11T00:00:00+02:00" hidden></data>
@@ -293,7 +293,7 @@
           </div>
         </div>
         <div class="row justify-content-center">
-          <article class="lg:col-8 py-5" data-bs-spy="scroll" data-bs-target="#chulapa-toc">
+          <article class="lg:col-8 lg:offset-2 py-5" data-bs-spy="scroll" data-bs-target="#chulapa-toc">
             <nav class="chulapa-toc bg-1 rounded-5 py-3 px-5 mb-5" id="chulapa-toc" aria-label="Table of contents">
               <ul class="nav flex-column"><li class="nav-item d-block"><a href="#a-country-codes-csv" class="nav-link justify-content-start px-0 py-1">A. Country codes <code class="language-plaintext highlighter-rouge">.csv</code></a><ul class="nav flex-column ms-5"><li class="nav-item d-block"><a href="#codes-included" class="nav-link justify-content-start px-0 py-1">Codes included</a></li><li class="nav-item d-block"><a href="#other-information-included" class="nav-link justify-content-start px-0 py-1">Other information included</a></li></ul></li><li class="nav-item d-block"><a href="#b-international-organizations-csv" class="nav-link justify-content-start px-0 py-1">B. International organizations <code class="language-plaintext highlighter-rouge">.csv</code></a></li><li class="nav-item d-block"><a href="#c-full-json-file-json" class="nav-link justify-content-start px-0 py-1">C. Full JSON file <code class="language-plaintext highlighter-rouge">.json</code></a></li><li class="nav-item d-block"><a href="#references" class="nav-link justify-content-start px-0 py-1">References</a></li></ul>
             </nav>
@@ -580,6 +580,25 @@ for statistical use (M49)</em>.
 
 <a class="u-bridgy-fed d-none" href="https://fed.brid.gy/" hidden="from-humans">Invisible link for fed.brid.gy</a>
           </article>
+          <div class="chulapa-sidetoc lg:col-2 print:d-none">
+            <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
+              <button class="btn-solid theme-inverse rounded-pill" type="button"
+                      data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+                <i class="bi bi-list" aria-hidden="true"></i>On this page
+              </button>
+            </div>
+            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+              <div class="drawer-header">
+                <h2 class="drawer-title" id="chulapa-sidetoc-title">On this page</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
+              </div>
+              <div class="drawer-body">
+                <nav id="sidetoc" aria-label="Side table of contents">
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#a-country-codes-csv" class="nav-link">A. Country codes <code class="language-plaintext highlighter-rouge">.csv</code></a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#codes-included" class="nav-link">Codes included</a></li><li class="nav-item d-block"><a href="#other-information-included" class="nav-link">Other information included</a></li></ul></li><li class="nav-item d-block"><a href="#b-international-organizations-csv" class="nav-link">B. International organizations <code class="language-plaintext highlighter-rouge">.csv</code></a></li><li class="nav-item d-block"><a href="#c-full-json-file-json" class="nav-link">C. Full JSON file <code class="language-plaintext highlighter-rouge">.json</code></a></li><li class="nav-item d-block"><a href="#references" class="nav-link">References</a></li></ul>
+                </nav>
+              </div>
+            </dialog>
+          </div>
         </div>
         <div class="row justify-content-center">
           <div class="lg:col-8 d-flex flex-column gap-5 pb-5">
@@ -623,11 +642,11 @@ for statistical use (M49)</em>.
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/spain-munic-bot/">spain-munic-bot</a></p>
-                    <p class="card-text small mb-0">An archive of maps generated with R</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/corona-atlas/">Corona Atlas</a></p>
+                    <p class="card-text small mb-0">Historical international COVID-19 risk areas designated by German authorities</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2021-01-29T00:00:00+01:00">January 2021</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2021-04-30T00:00:00+02:00">April 2021</time>
                   </div>
                 </div>
               </li>
@@ -656,6 +675,17 @@ for statistical use (M49)</em>.
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/gifs/">Large forest fires in Spain</a></p>
+                    <p class="card-text small mb-0">EGIF reports, reconciled fire records and cartography with R</p>
+                  </div>
+                  <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-11-03T00:00:00+01:00">November 2026</time>
+                  </div>
+                </div>
+              </li>
+              <li class="carousel-item">
+                <div class="card chulapa-related h-100">
+                  <div class="card-body p-5 pb-2">
                     <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/COVID19">COVID19 microsite</a></p>
                     <p class="card-text small mb-0">Historical maps of COVID-19 in Spain by region</p>
                   </div>
@@ -667,22 +697,11 @@ for statistical use (M49)</em>.
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/corona-atlas/">Corona Atlas</a></p>
-                    <p class="card-text small mb-0">Historical international COVID-19 risk areas designated by German authorities</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/spain-munic-bot/">spain-munic-bot</a></p>
+                    <p class="card-text small mb-0">An archive of maps generated with R</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2021-04-30T00:00:00+02:00">April 2021</time>
-                  </div>
-                </div>
-              </li>
-              <li class="carousel-item">
-                <div class="card chulapa-related h-100">
-                  <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/gifs/">Large forest fires in Spain</a></p>
-                    <p class="card-text small mb-0">EGIF reports, reconciled fire records and cartography with R</p>
-                  </div>
-                  <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-11-03T00:00:00+01:00">November 2026</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2021-01-29T00:00:00+01:00">January 2021</time>
                   </div>
                 </div>
               </li>
@@ -720,6 +739,7 @@ for statistical use (M49)</em>.
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/carousel.js"></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/sidetoc.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_search.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
             data-label="Copy code to clipboard"
