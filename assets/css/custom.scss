@@ -25,6 +25,25 @@
   max-width: 100%;
 }
 
+// Discontinued projects stand out in red: their tag badges, the tag button in
+// the cloud and the tag heading on /tags. The values are Bootstrap's
+// .theme-danger.
+[href$="#discontinued"] {
+  --bs-theme-base: var(--bs-danger-base);
+  --bs-theme-fg: var(--bs-danger-fg);
+  --bs-theme-fg-emphasis: var(--bs-danger-fg-emphasis);
+  --bs-theme-bg: var(--bs-danger-bg);
+  --bs-theme-bg-subtle: var(--bs-danger-bg-subtle);
+  --bs-theme-bg-muted: var(--bs-danger-bg-muted);
+  --bs-theme-border: var(--bs-danger-border);
+  --bs-theme-focus-ring: var(--bs-danger-focus-ring);
+  --bs-theme-contrast: var(--bs-danger-contrast);
+}
+
+#discontinued h2 {
+  color: var(--bs-danger-fg);
+}
+
 @view-transition {
   navigation: auto;
 }
@@ -59,9 +78,12 @@
     min-width: 0;
   }
 
-  .chulapa-breadcrumb .breadcrumb-item[aria-current="page"] .breadcrumb-link,
+  // The link stays a flex box, so its text centers like the other crumbs.
+  .chulapa-breadcrumb .breadcrumb-item[aria-current="page"] .breadcrumb-link {
+    min-width: 0;
+  }
+
   .chulapa-breadcrumb .breadcrumb-item[aria-current="page"] .breadcrumb-link span {
-    display: block;
     min-width: 0;
     white-space: nowrap;
     text-overflow: ellipsis;
