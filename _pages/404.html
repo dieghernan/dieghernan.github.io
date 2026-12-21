@@ -10,8 +10,7 @@ sitemap: false
 ---
 {%- comment -%}
   chulapa2's 404 template: better404.js links the closest address in the
-  sitemap, and the search box lists the first results. The suggestion uses a
-  tip callout. (c) Ben Balter
+  sitemap, and the search box lists the first results. (c) Ben Balter
   https://ben.balter.com/2022/06/30/helpful-404s-for-jekyll-and-github-pages/
 {%- endcomment -%}
 <main class="lg:container flex-fill d-flex flex-column justify-content-center py-7 text-center">
@@ -19,8 +18,9 @@ sitemap: false
       <h2 class="fs-2xl">{{ page.subtitle }}</h2>
       <div class="row justify-content-center mt-5">
         <div class="md:col-8">
-          <div class="callout-tip">
-            <p class="fw-bold mb-0" role="status">Perhaps you're looking for <span id="four-oh-four-suggestion"></span>?</p>
+          {%- comment -%} Body text: Bootstrap 6's warning text is below 4.5:1 on its surface (#24). {%- endcomment %}
+          <div class="alert theme-warning fg-body" role="status">
+            <p class="fw-bold mb-0">Perhaps you're looking for <span id="four-oh-four-suggestion"></span>?</p>
           </div>
         </div>
       </div>
