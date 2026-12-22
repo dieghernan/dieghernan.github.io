@@ -9,7 +9,7 @@ tags:
   - C
   - javascript
   - project
-header_image: https://raw.githubusercontent.com/dieghernan/Bzel/master/store/BannerBzel.png
+header_image: https://dieghernan.github.io/assets/img/cards/BannerBzel.webp
 date: 2017-05-25
 permalink: /projects/Bzel/
 project_links:
@@ -19,6 +19,9 @@ project_links:
   - url: https://github.com/dieghernan/Bzel
     icon: bi bi-github
     label: See on GitHub
+social_image_width: 720
+social_image_height: 320
+social_image_type: image/webp
 social_image_alt: "Bzel watch face showing minutes around the bezel of Pebble watches."
 description: >-
   Bzel integrates the bezel into your watch face. Display minutes as digits, as
@@ -32,7 +35,7 @@ description: >-
 **Bzel** integrates the bezel into your watch face. Display minutes as digits,
 as a moving dot or as a fill in the bezel.
 
-![Bzel watch face with minutes displayed around the bezel.](https://raw.githubusercontent.com/dieghernan/Bzel/master/store/BannerBzel.png)
+![Bzel watch face with minutes displayed around the bezel.](https://dieghernan.github.io/assets/img/cards/BannerBzel.webp)
 <p class="caption">Bzel uses the bezel as an extra space for displaying the minutes.</p>
 
 <div class="text-center">
