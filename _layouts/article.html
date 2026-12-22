@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{%- comment -%}
+  Posts and projects: chulapa2's default layout with the series panel before
+  the content. The panel stays out of page.content, so feeds do not carry it.
+  No whitespace goes around it: _scripts/webmentions.py leaves out the panel
+  and the rest of the article must keep its digest.
+{%- endcomment -%}
+{%- if page.series -%}
+  {%- capture series_panel -%}{% include snippets/series-chapters.html %}{%- endcapture -%}
+  {{- series_panel | strip -}}
+{%- endif -%}
+{{ content }}

@@ -61,6 +61,15 @@ class WebmentionsTests(unittest.TestCase):
         wm.process(self.posts, state, request=self.request)
         self.assertEqual(len(self.calls), 6)
 
+    def test_series_panel_does_not_change_the_digest_or_targets(self):
+        body = f'<p>Hello <a href="{TARGET}">world</a></p>'
+        panel = ('<!-- chulapa-search-skip --><div class="chulapa-series-indices">'
+                 '<a href="https://panel.example/">Next</a></div>'
+                 '<!-- /chulapa-search-skip -->')
+        plain, series = wm.Page(article(body)), wm.Page(article(panel + body))
+        self.assertEqual(series.digest, plain.digest)
+        self.assertEqual(series.targets, plain.targets)
+
     def test_failed_submission_remains_pending(self):
         def fail(url, data=None):
             if data:
