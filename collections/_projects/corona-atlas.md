@@ -13,7 +13,7 @@ tags:
   - rspatial
   - rstats
   - project
-header_image: "https://dieghernan.github.io/corona-atlas.de/assets/img/og_corona_atlas.png"
+header_image: https://dieghernan.github.io/assets/img/cards/og_corona_atlas.webp
 date: 2021-04-30
 last_modified_at: 2026-10-07
 permalink: /projects/corona-atlas/

@@ -14,10 +14,22 @@ tags:
   - geojson
   - gpkg
   - project
-header_image: https://dieghernan.github.io/celestial_data/assets/img/ogimage.webp
+header_image: https://dieghernan.github.io/assets/img/cards/2023-01-25-star-map-r.webp
 date: 2023-01-23
 permalink: /projects/celestial-data/
 mathjax: true
+citation: # Matches CITATION.cff in celestial_data.
+  id: frohnhernangomez:2023
+  type: dataset
+  title: Celestial Data
+  container-title: Zenodo
+  issued: 2023
+  doi: 10.5281/zenodo.7561601
+  author:
+    - given: Olaf
+      family: Frohn
+    - given: Diego
+      family: Hernangómez
 project_links:
   - url: https://dieghernan.github.io/celestial_data/
     icon: bi bi-box-arrow-up-right
@@ -155,27 +167,6 @@ List of files provided:
 
 See additional details in the
 [data description](https://dieghernan.github.io/celestial_data/data).
-
-## Citation
-
-Please cite these datasets as:
-
-Frohn, O., & Hernangómez, D. (2023). Celestial Data [Data set].
-<https://doi.org/10.5281/zenodo.7561601>
-
-A BibTeX entry:
-
-```bibtex
-
-@misc{frohnhernangomez:2023,
-    title        = {Celestial Data},
-    author       = {Olaf Frohn and Diego Hernangómez},
-    year         = 2023,
-    doi          = {10.5281/zenodo.7561601},
-    url          = {https://dieghernan.github.io/celestial_data/},
-}
-
-```
 
 ## References
 

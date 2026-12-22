@@ -39,8 +39,8 @@ author:
     icon: bi bi-github
     label: My GitHub
   - url: https://orcid.org/0000-0001-8457-4658
-    icon: fa-brands fa-orcid
-    label: My Orcid
+    icon: icon-orcid
+    label: My ORCID (unauthenticated)
 x_handle: dhernangomez
 social_image: /assets/img/site/social-preview.jpg
 social_image_alt: One World. R packages, maps and open-source projects by
@@ -73,8 +73,8 @@ publisher:
     icon: bi bi-stack-overflow
     label: On StackOverflow
   - url: https://orcid.org/0000-0001-8457-4658
-    icon: fa-brands fa-orcid
-    label: My Orcid
+    icon: icon-orcid
+    label: My ORCID (unauthenticated)
 # Representative profile for Bridgy Fed and other microformats consumers.
 indieweb_profile:
   name: dieghernan
@@ -119,9 +119,8 @@ indieweb_profile:
     label: X
 
 # A.3. Icons
-# Bootstrap Icons work without configuration. The Kit adds the Font Awesome
-# brands that Bootstrap Icons lacks: ORCID, DEV and Ko-fi.
-fa_kit_code: afe0d1dec9
+# Bootstrap Icons work without configuration. assets/css/custom.scss draws the
+# brands they lack: ORCID, R-bloggers, DEV and Ko-fi.
 
 # A.4. Analytics
 gtag_id: G-FWXW2HLTVZ
@@ -234,7 +233,7 @@ footer:
     icon: bi bi-substack
     url: https://oneworldwithr.substack.com/
   - label: Dev-to
-    icon: fa-brands fa-dev
+    icon: icon-dev
     url: https://dev.to/dieghernan/
 
 # C. Appearance
@@ -245,14 +244,12 @@ google_fonts:
 
 # C.2. Main appearance
 chulapa-skin:
-  highlight: github
   skin: gitdev
   vars:
     font-mono: '"Fira Code", monospace'
 
 # C.3. Alternate appearance, dark. It also shows the color mode control.
 chulapa-skin-dark:
-  highlight: one.dark
   skin: gitdev-dark
   vars:
     font-mono: '"Fira Code", monospace'
@@ -396,6 +393,20 @@ exclude:
 - _experiments
 - .Rproj.user
 - assets/img/oldblog
+# Images that no page shows. They stay in the repository.
+- assets/img/blog/20220501_joyplots.webp
+- assets/img/blog/202312_dots_hex_og.webp
+- assets/img/blog/202510_final_sol-1.webp
+- assets/img/blog/202510_final_sol-2.webp
+- assets/img/blog/202510_init_ant-1.webp
+- assets/img/blog/202510_test_points-1.webp
+- assets/img/misc/gifs.jpg
+- assets/img/misc/gifs.webp
+- assets/img/site/DiegoPocoyo.jpg
+- assets/img/site/avatar-lossy.png
+- assets/img/site/banner-og.jpg
+- assets/img/site/github-preview.jpg
+- assets/img/site/one-world-logo-transparent.png
 # Unused parts of the vendored Leaflet widget dependencies: Bootstrap 3 and Ionicons.
 - assets/js/fontawesome-4.7.0/bootstrap.min.css
 - assets/js/fontawesome-4.7.0/bootstrap.min.js

@@ -9,7 +9,7 @@ tags:
   - C
   - javascript
   - project
-header_image: https://raw.githubusercontent.com/dieghernan/Sfera/master/assets/SferaBanner.png
+header_image: https://dieghernan.github.io/assets/img/cards/SferaBanner.webp
 date: 2017-03-14
 permalink: /projects/Sfera/
 project_links:
@@ -102,7 +102,7 @@ Automatic weekday translation is supported for:
 <a href="https://www.yahoo.com/?ilc=401"><img src="https://poweredby.yahoo.com/purple.png" alt="Powered by Yahoo"></a>
 </div>
 <div class="col">
-<a href="https://www.wunderground.com/?apiref=fb6856330e74c168"><img src="https://icons.wxug.com/logos/PNG/wundergroundLogo_4c.png" width="120" alt="Weather Underground"></a>
+<a href="https://www.wunderground.com/?apiref=fb6856330e74c168">Weather Underground</a>
 </div>
 <div class="col">
 <a href="https://openweathermap.org/"><img src="https://openweathermap.org/themes/openweathermap/assets/vendor/owm/img/icons/logo_60x60.png" width="60" alt="OpenWeatherMap"></a>

@@ -79,7 +79,6 @@ Pages load resources from third parties, which can see your IP address when
 your browser requests them:
 
 - [Google Fonts](https://policies.google.com/privacy) for typography.
-- [Font Awesome](https://fontawesome.com/privacy) for icons.
 - [Algolia](https://www.algolia.com/policies/privacy/) for site search. Your
   search terms are sent to Algolia.
 - [Ko-fi](https://more.ko-fi.com/privacy), only if you follow the support link.

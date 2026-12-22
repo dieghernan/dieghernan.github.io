@@ -12,11 +12,11 @@ tags:
   - rspatial
   - rstats
   - project
-header_image: https://dieghernan.github.io/assets/img/misc/gifs-social.jpg
-social_image: https://dieghernan.github.io/assets/img/misc/gifs-social.jpg
+header_image: https://dieghernan.github.io/assets/img/cards/gifs-social.webp
+social_image: https://dieghernan.github.io/assets/img/cards/gifs-social.webp
 social_image_width: 1200
 social_image_height: 630
-social_image_type: image/jpeg
+social_image_type: image/webp
 social_image_alt: "Large forest fires in Spain, 2010–2026. Dark map with orange circles sized by forest area burned."
 project_links:
   - url: https://dieghernan.github.io/gifs/
@@ -48,7 +48,7 @@ The project combines exports from MITECO's General Forest Fire Statistics
 information and reconciliation notes so that users can trace how records
 were selected, grouped and located.
 
-[![Large forest fires in Spain, 2010–2026. Dark map with orange circles sized by forest area burned.](https://dieghernan.github.io/gifs/gif_spain.png)](https://dieghernan.github.io/gifs/gif_spain.png){: data-photoswipe="image"}
+[![Large forest fires in Spain, 2010–2026. Dark map with orange circles sized by forest area burned.](https://dieghernan.github.io/assets/img/cards/gifs-map.webp)](https://dieghernan.github.io/gifs/gif_spain.png){: data-photoswipe="image"}
 
 ## Two related data products
 

@@ -9,7 +9,7 @@ tags:
   - C
   - javascript
   - project
-header_image: https://raw.githubusercontent.com/dieghernan/7egment/master/store/Banner.png
+header_image: https://dieghernan.github.io/assets/img/cards/7egment.webp
 date: 2017-05-17
 permalink: /projects/7egment/
 project_links:
@@ -93,7 +93,7 @@ your watch and smartphone.
 
 <div class="row">
 <div class="col">
-<a href="https://www.wunderground.com/?apiref=fb6856330e74c168"><img src="https://icons.wxug.com/logos/PNG/wundergroundLogo_4c.png" width="120" alt="Weather Underground"></a>
+<a href="https://www.wunderground.com/?apiref=fb6856330e74c168">Weather Underground</a>
 </div>
 <div class="col">
 <a href="https://openweathermap.org/"><img src="https://openweathermap.org/themes/openweathermap/assets/vendor/owm/img/icons/logo_60x60.png" width="60" alt="OpenWeatherMap"></a>

@@ -176,7 +176,7 @@ class StructuredDataTests(unittest.TestCase):
         _, blocks = page("/projects/corona-atlas/")
         software, = [item for item in blocks if item.get("@type") == "SoftwareSourceCode"]
         self.assertEqual([author["name"] for author in software["author"]],
-                         ["Diego Hernangómez", "Rodrigo Hernangómez"])
+                         ["dieghernan", "Rodrigo Hernangómez"])
         self.assertEqual([author["@id"] for author in software["author"]], [
             "https://orcid.org/0000-0001-8457-4658", "https://orcid.org/0000-0002-1284-4951"])
 

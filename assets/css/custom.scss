@@ -3,22 +3,45 @@
 @charset "utf-8";
 // Site styles. chulapa2 already scrolls code blocks sideways.
 
-.fa-orcid {
-  color: #A6CE39 !important;
+// ORCID's official icon for iDs that were typed in rather than authenticated,
+// unaltered and at least 16px, as its display guidelines ask.
+// https://info.orcid.org/documentation/integration-guide/orcid-id-display-guidelines/
+.icon-orcid {
+  display: inline-block;
+  inline-size: max(1em, 16px);
+  block-size: max(1em, 16px);
+  // Centered on the 1em icons next to it.
+  vertical-align: calc((1em - max(1em, 16px)) / 2 - 0.125em);
+  background: url("../img/orcid.svg") center / contain no-repeat;
+  forced-color-adjust: none;
 }
 
-// The R-bloggers mark, drawn in the current text color and sized like the
-// Font Awesome icons next to it, so it works in any icon link.
-.icon-r-bloggers {
+// Brand marks that Bootstrap Icons lacks, drawn in the current text color so
+// they work in any icon link.
+.icon-r-bloggers,
+.icon-dev,
+.icon-ko-fi {
   display: inline-block;
   inline-size: 1.25em;
   block-size: 1em;
   vertical-align: -0.125em;
   background-color: currentColor;
-  mask: url("../img/r-bloggers.svg") center / contain no-repeat;
+  mask: var(--brand-mark) center / contain no-repeat;
   // Forced colors would paint the background with Canvas and hide the mark.
   // Keep the background, but take the link color the system forces.
   forced-color-adjust: preserve-parent-color;
+}
+
+.icon-r-bloggers {
+  --brand-mark: url("../img/r-bloggers.svg");
+}
+
+.icon-dev {
+  --brand-mark: url("../img/dev.svg");
+}
+
+.icon-ko-fi {
+  --brand-mark: url("../img/ko-fi.svg");
 }
 
 .leaflet {

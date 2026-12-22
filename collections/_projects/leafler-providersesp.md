@@ -7,7 +7,7 @@ tags:
   - maps
   - project
 date: 2020-10-26
-header_image: https://dieghernan.github.io/assets/img/misc/leaflet-providersesp.png
+header_image: https://dieghernan.github.io/assets/img/cards/leaflet-providersesp.webp
 permalink: /projects/leaflet-providersESP/
 project_links:
   - url: https://dieghernan.github.io/leaflet-providersESP/
@@ -18,7 +18,7 @@ project_links:
     label: See on GitHub
 social_image_width: 1082
 social_image_height: 577
-social_image_type: "image/png"
+social_image_type: image/webp
 social_image_alt: "Map of Spain illustrating Leaflet-providersESP cartographic layers."
 syndication:
   - https://dev.to/dieghernan/leaflet-providersesp-36g5
@@ -91,8 +91,8 @@ Leaflet-providersESP.
 {: .mt-12 .mb-3}
 
 <p class="d-flex flex-wrap">
-  <a class="btn btn-solid theme-primary me-3 mb-3" href="https://dieghernan.github.io/leaflet-providersESP/allproviders/">Open the map in a full window</a>
+  <a class="btn btn-solid theme-primary me-3 mb-3" href="https://dieghernan.github.io/leaflet-providersESP/visor/">Open the map in a full window</a>
   <a class="btn btn-outline theme-primary mb-3" href="https://dieghernan.github.io/leaflet-providersESP/">Documentation</a>
 </p>
 
-<iframe class="d-block w-100 ratio-4x3 my-3 rounded-4 border border-primary" title="Leaflet-providersESP map with all providers" src="https://dieghernan.github.io/leaflet-providersESP/allproviders/" allowfullscreen loading="lazy"></iframe>
+<iframe class="d-block w-100 ratio-4x3 my-3 rounded-4 border border-primary" title="Leaflet-providersESP map with all providers" src="https://dieghernan.github.io/leaflet-providersESP/visor/" allowfullscreen loading="lazy"></iframe>

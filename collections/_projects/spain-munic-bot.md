@@ -42,7 +42,7 @@ I was a bot 🤖 that tweeted a random map of a Spanish municipality with its na
 
 ## [I have a website!](https://dieghernan.github.io/spain-munic-bot/)
 
-<a class="twitter-timeline" data-height="550" href="https://twitter.com/spainmunic?ref_src=twsrc%5Etfw">Tweets by spainmunic</a> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+The maps remain on the bot's profile, [@spainmunic](https://x.com/spainmunic).
 
 ## 📦 **R** packages
 

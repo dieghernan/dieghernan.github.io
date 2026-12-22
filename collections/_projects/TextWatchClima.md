@@ -10,7 +10,7 @@ tags:
   - javascript
   - project
 date: 2017-02-16
-header_image: https://raw.githubusercontent.com/dieghernan/TextWatchClima/master/store/BannerRound.png
+header_image: https://dieghernan.github.io/assets/img/cards/BannerRound.webp
 project_links:
   - url: https://dieghernan.github.io/TextWatchClima/
     icon: bi bi-box-arrow-up-right
@@ -103,7 +103,7 @@ new capabilities.
 <a href="https://www.yahoo.com/?ilc=401"><img src="https://poweredby.yahoo.com/purple.png" alt="Powered by Yahoo"></a>
 </div>
 <div class="col">
-<a href="https://www.wunderground.com/?apiref=fb6856330e74c168"><img src="https://icons.wxug.com/logos/PNG/wundergroundLogo_4c.png" width="120" alt="Weather Underground"></a>
+<a href="https://www.wunderground.com/?apiref=fb6856330e74c168">Weather Underground</a>
 </div>
 <div class="col">
 <a href="https://openweathermap.org/"><img src="https://openweathermap.org/themes/openweathermap/assets/vendor/owm/img/icons/logo_60x60.png" width="60" alt="OpenWeatherMap"></a>
