@@ -153,8 +153,18 @@ class Page(HTMLParser):
         self.stack = []
         self.content = []
         self.depth = None
+        self.skipping = False
         self.schema = None
         self.feed(html)
+
+    def handle_comment(self, data):
+        # The theme marks navigation inside the article, such as the series
+        # panel. It is not the post's content: a new chapter must not resend
+        # the webmentions of the others.
+        if data.strip() == 'chulapa-search-skip':
+            self.skipping = True
+        elif data.strip() == '/chulapa-search-skip':
+            self.skipping = False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -169,7 +179,7 @@ class Page(HTMLParser):
             self.schema = []
         if self.depth is None and 'e-content' in classes:
             self.depth = len(self.stack)
-        if self.depth is not None:
+        if self.depth is not None and not self.skipping:
             self.content.append(self.get_starttag_text())
             if tag == 'a' and a.get('href'):
                 self.targets.add(a['href'])
@@ -182,7 +192,7 @@ class Page(HTMLParser):
             self.handle_endtag(tag)
 
     def handle_endtag(self, tag):
-        if self.depth is not None:
+        if self.depth is not None and not self.skipping:
             self.content.append('</' + tag + '>')
         if tag in self.stack:
             pos = len(self.stack) - 1 - self.stack[::-1].index(tag)
@@ -199,7 +209,7 @@ class Page(HTMLParser):
             self.schema = None
 
     def handle_data(self, data):
-        if self.depth is not None:
+        if self.depth is not None and not self.skipping:
             self.content.append(data)
         if self.schema is not None:
             self.schema.append(data)

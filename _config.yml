@@ -16,6 +16,7 @@ description: R packages, spatial data, maps and open-source projects by dieghern
 url: https://dieghernan.github.io
 baseurl: ''
 lang: en-US
+date_format: "%d %b %Y"
 timezone: Europe/Madrid
 
 # A.2. Author, sharing and structured data
@@ -104,12 +105,18 @@ indieweb_profile:
   - Cartography
   - Geospatial software
   links:
-  - https://github.com/dieghernan
-  - https://fosstodon.org/@dhernangomez
-  - https://bsky.app/profile/dieghernan.bsky.social
-  - https://orcid.org/0000-0001-8457-4658
-  - https://stackoverflow.com/users/7877917/dieghernan
-  - https://x.com/dhernangomez
+  - url: https://github.com/dieghernan
+    label: GitHub
+  - url: https://fosstodon.org/@dhernangomez
+    label: Mastodon
+  - url: https://bsky.app/profile/dieghernan.bsky.social
+    label: Bluesky
+  - url: https://orcid.org/0000-0001-8457-4658
+    label: ORCID
+  - url: https://stackoverflow.com/users/7877917/dieghernan
+    label: Stack Overflow
+  - url: https://x.com/dhernangomez
+    label: X
 
 # A.3. Icons
 # Bootstrap Icons work without configuration. The Kit adds the Font Awesome
@@ -135,8 +142,6 @@ algolia:
   - _layouts/*.html
   - _includes/*.html
   - _experiments/**/*
-  - oldcontent/*.html
-  - oldcontent/*.md
   - blog/*.html
   - index.html
   - index.md
@@ -216,9 +221,9 @@ navbar:
 # B.2. Footer
 footer:
   links:
-  - label: RSS
+  - label: Subscribe
     icon: bi bi-rss
-    url: "./atom.xml"
+    url: "/subscribe/"
   - label: GitHub
     icon: bi bi-github
     url: https://github.com/dieghernan
@@ -236,7 +241,6 @@ footer:
 # Skins, the Auto Themer and the tokens in vars: https://dieghernan.github.io/chulapa2/docs/theming
 # C.1. Google Fonts
 google_fonts:
-- url: https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap
 - url: https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap
 
 # C.2. Main appearance
@@ -244,14 +248,14 @@ chulapa-skin:
   highlight: github
   skin: gitdev
   vars:
-    font-family-monospace: Fira Code
+    font-mono: '"Fira Code", monospace'
 
 # C.3. Alternate appearance, dark. It also shows the color mode control.
 chulapa-skin-dark:
   highlight: one.dark
   skin: gitdev-dark
   vars:
-    font-family-monospace: Fira Code
+    font-mono: '"Fira Code", monospace'
 
 # D. Content
 # D.1. Blog pagination, for /blog/index.html
@@ -318,6 +322,7 @@ defaults:
     path: ''
     type: posts
   values:
+    layout: article
     header_type: post
     include_on_search: true
     include_on_feed: true
@@ -346,6 +351,7 @@ defaults:
     path: ''
     type: projects
   values:
+    layout: article
     header_type: hero
     show_random: true
     random_label: '<h2 class="h5">You may also enjoy...</h2>'
@@ -368,7 +374,6 @@ defaults:
 plugins:
 - jekyll-github-metadata
 - jekyll-paginate
-- jekyll-include-cache
 - jekyll-sitemap
 - jekyll-redirect-from
 - jekyll-remote-theme
@@ -388,8 +393,6 @@ exclude:
 - LICENSE
 - README.md
 - Gemfile
-- vendor
-- oldcontent
 - _experiments
 - .Rproj.user
 - assets/img/oldblog

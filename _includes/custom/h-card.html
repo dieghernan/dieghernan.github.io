@@ -1,11 +1,12 @@
 {% assign profile = site.indieweb_profile %}
+{%- comment -%} Lazy images in a hidden block are never downloaded. Parsers still read them. {%- endcomment %}
 <div class="h-card d-none">
   <a class="p-name u-url u-uid" rel="me" href="{{ '/' | absolute_url }}">{{ profile.name | escape }}</a>
   <span class="p-given-name">{{ profile.given_name | escape }}</span>
   <span class="p-family-name">{{ profile.family_name | escape }}</span>
   <span class="p-nickname">{{ profile.nickname | escape }}</span>
-  <img class="u-photo" src="{{ site.author.avatar | absolute_url }}" alt="{{ profile.name | escape }}'s avatar">
-  <img class="u-featured" src="{{ site.social_image | absolute_url }}" alt="{{ site.social_image_alt | escape }}">
+  <img class="u-photo" loading="lazy" src="{{ site.author.avatar | absolute_url }}" alt="{{ profile.name | escape }}'s avatar">
+  <img class="u-featured" loading="lazy" src="{{ site.social_image | absolute_url }}" alt="{{ site.social_image_alt | escape }}">
   <span class="p-sex">{{ profile.sex | escape }}</span>
   <span class="p-gender-identity">{{ profile.gender_identity | escape }}</span>
   <span class="p-role">{{ profile.role | escape }}</span>
@@ -17,7 +18,7 @@
   {% for category in profile.categories %}
     <span class="p-category">{{ category | escape }}</span>
   {% endfor %}
-  {% for url in profile.links %}
-    <a class="u-url" rel="me" href="{{ url | escape }}">{{ url | escape }}</a>
+  {% for link in profile.links %}
+    <a class="u-url" rel="me" href="{{ link.url | escape }}">{{ profile.name | escape }} on {{ link.label | escape }}</a>
   {% endfor %}
 </div>

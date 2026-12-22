@@ -49,9 +49,9 @@ new post by [Benjamin Nowak](https://twitter.com/BjnNowak) showing how to create
 a dot density map based on the work of the French cartographer [Jacques
 Bertin](https://en.wikipedia.org/wiki/Jacques_Bertin) (1918–2010):
 
-![Dot map of France from Jacques Bertin's Semiologie graphique. Dots of
-different sizes depict population
-concentrations.](https://dieghernan.github.io/assets/img/misc/bertin.png)
+<a href="https://dieghernan.github.io/assets/img/misc/bertin.png" data-photoswipe="image">
+<img src="https://dieghernan.github.io/assets/img/misc/bertin.png" alt="Dot map of France from Jacques Bertin's Semiologie graphique. Dots of different sizes depict population concentrations.">
+</a>
 
 In this post, I create a similar map for Iberia using graduated symbols to
 represent population density. Unlike conventional dot density maps, where dots

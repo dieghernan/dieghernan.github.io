@@ -124,8 +124,9 @@ Jekyll's HTML redirects do not satisfy that requirement. The blog retains
 its Bridgy Fed address in the fediverse.
 
 Publish through Webmentions sent by the `Send outgoing Webmentions` workflow
-after deployment. The default layout adds a hidden `u-bridgy-fed` link inside
-each article's `h-entry`, which the sender collects as a publishing target.
+after deployment. The [article footer include](_includes/custom/custom_article_footer.html)
+adds a hidden `u-bridgy-fed` link inside each article's `h-entry`, which the
+sender collects as a publishing target.
 Sending a Webmention to Bridgy Fed switches the blog from feed polling to
 Webmention-based publishing. RSS and Atom remain available to readers.
 Incoming Webmentions remain independent.
@@ -145,8 +146,8 @@ These are illustrative URLs, not existing copies of this site's posts. Replace
 them with the real permalinks before publishing. If the post has an equivalent
 `.Rmd` source, keep its frontmatter synchronized.
 
-The default layout displays an “Also published on” list outside the article's
-`e-content` and inside its `h-entry`. Each link has `u-syndication` and
+The article footer include displays an “Also published on” list outside the
+article's `e-content` and inside its `h-entry`. Each link has `u-syndication` and
 `rel="syndication"`, allowing IndieWeb readers to identify the copies. Only
 absolute HTTP(S) links with a hostname are rendered; no section appears when
 there are no usable links. No JavaScript, notifications or new service is
