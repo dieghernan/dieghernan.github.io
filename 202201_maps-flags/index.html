@@ -487,7 +487,7 @@ We download the 1000-pixel-wide PNGs from version 1.2.10 of
   </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20220128_africa-1.webp" alt="Map of Africa with national borders and neighboring countries shown for context." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20220128_africa-1.webp" alt="Map of Africa with national borders and neighboring countries shown for context." width="100%" /></p>
 
 <p>Now, let’s add the flags with a loop:</p>
 
@@ -519,7 +519,7 @@ We download the 1000-pixel-wide PNGs from version 1.2.10 of
   </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20220128_flag-1.webp" alt="Map of Africa with national flags clipped to each country boundary." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20220128_flag-1.webp" alt="Map of Africa with national flags clipped to each country boundary." width="100%" /></p>
 
             </div>
             <section class="chulapa-citation mt-7 border-start border-3 ps-5 small" aria-labelledby="chulapa-citation-label">
@@ -764,6 +764,7 @@ We download the 1000-pixel-wide PNGs from version 1.2.10 of
     </footer>
     <script type="module" src="https://dieghernan.github.io/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/carousel.js"></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/content-images.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_search.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
             data-label="Copy code to clipboard"
@@ -773,15 +774,5 @@ We download the 1000-pixel-wide PNGs from version 1.2.10 of
             data-failed-spoken="Unable to copy code"></script>
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-    <script>
-  // The article layout holds its images back so the stylesheets load first.
-  // Load images without a reserved aspect ratio before they can move anchors.
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
-      const ratio = getComputedStyle(image).aspectRatio;
-      if (!ratio || ratio === 'auto') image.loading = 'eager';
-    });
-  });
-</script>
   </body>
 </html>

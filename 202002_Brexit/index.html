@@ -458,7 +458,7 @@ revalidated against current package versions.</p>
      </span><span class="n">add</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20200602_imgpost-1.webp" alt="Map of Europe overlaid with the European Union flag. The United Kingdom is left white to illustrate Brexit." /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20200602_imgpost-1.webp" alt="Map of Europe overlaid with the European Union flag. The United Kingdom is left white to illustrate Brexit." /></p>
 
 <iframe class="chulapa-spotify d-block w-100 rounded-5 border-0 my-5" src="https://open.spotify.com/embed/track/0IpYUW4JjANgjoJaFUvZJ2" title="Should I Stay or Should I Go by The Clash on Spotify" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
 <p class="visually-hidden-focusable"><a href="https://open.spotify.com/track/0IpYUW4JjANgjoJaFUvZJ2">Open Should I Stay or Should I Go by The Clash on Spotify</a></p>
@@ -699,6 +699,7 @@ revalidated against current package versions.</p>
     </footer>
     <script type="module" src="https://dieghernan.github.io/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/carousel.js"></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/content-images.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_search.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
             data-label="Copy code to clipboard"
@@ -708,15 +709,5 @@ revalidated against current package versions.</p>
             data-failed-spoken="Unable to copy code"></script>
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-    <script>
-  // The article layout holds its images back so the stylesheets load first.
-  // Load images without a reserved aspect ratio before they can move anchors.
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
-      const ratio = getComputedStyle(image).aspectRatio;
-      if (!ratio || ratio === 'auto') image.loading = 'eager';
-    });
-  });
-</script>
   </body>
 </html>

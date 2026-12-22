@@ -513,12 +513,12 @@ function that transforms geometries into other types of geometries (i.e.
   </span><span class="n">labs</span><span class="p">(</span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Italy by geometry type"</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20190505_italycast-1.webp" alt="Four maps of Italy show a single fill for the multipolygon, separate colors for its polygon parts, boundary lines and individual vertices." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20190505_italycast-1.webp" alt="Four maps of Italy show a single fill for the multipolygon, separate colors for its polygon parts, boundary lines and individual vertices." width="100%" /></p>
 
 <p>What I missed when using <code class="language-plaintext highlighter-rouge">st_cast()</code> was the possibility of breaking
 <code class="language-plaintext highlighter-rouge">LINESTRING</code> objects into subsegments:</p>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20190505_italycastsub-1.webp" alt="Outline of Italy split into short line segments, with alternating colors distinguishing adjacent segments." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20190505_italycastsub-1.webp" alt="Outline of Italy split into short line segments, with alternating colors distinguishing adjacent segments." width="100%" /></p>
 
 <iframe class="chulapa-spotify d-block w-100 rounded-5 border-0 my-5" src="https://open.spotify.com/embed/track/4aVuWgvD0X63hcOCnZtNFA" title="Hold the
 Line by Toto on Spotify" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
@@ -565,7 +565,7 @@ vertices. Here is the outline of mainland Spain before and after splitting.</p>
   </span><span class="n">labs</span><span class="p">(</span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"One boundary, many segments"</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20190505_testspain-1.webp" alt="Two outlines of mainland Spain. The left panel shows a continuous line and the right panel uses alternating colors to reveal individual segments." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20190505_testspain-1.webp" alt="Two outlines of mainland Spain. The left panel shows a continuous line and the right panel uses alternating colors to reveal individual segments." width="100%" /></p>
 
 <h2 id="the-function-stdh_cast_substring" aria-label="The function stdh_cast_substring()">The function <code class="language-plaintext highlighter-rouge">stdh_cast_substring()</code><a href="#the-function-stdh_cast_substring" class="chulapa-heading-anchor" title="Permalink to The function stdh_cast_substring()"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to The function stdh_cast_substring()</span></a></h2>
 
@@ -691,7 +691,7 @@ the coordinate level, high-resolution objects introduce some delay.</p>
   </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20190505_benchmarkfunction-1.webp" alt="Map of South America with country boundaries split into short segments, illustrated with alternating colors." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20190505_benchmarkfunction-1.webp" alt="Map of South America with country boundaries split into short segments, illustrated with alternating colors." width="100%" /></p>
 
 <p>There is a difference in performance: <code class="language-plaintext highlighter-rouge">test100</code> has
 15 polygons decomposed into
@@ -953,6 +953,7 @@ vertices.</p>
     </footer>
     <script type="module" src="https://dieghernan.github.io/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/carousel.js"></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/content-images.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/sidetoc.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_search.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
@@ -963,15 +964,5 @@ vertices.</p>
             data-failed-spoken="Unable to copy code"></script>
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-    <script>
-  // The article layout holds its images back so the stylesheets load first.
-  // Load images without a reserved aspect ratio before they can move anchors.
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
-      const ratio = getComputedStyle(image).aspectRatio;
-      if (!ratio || ratio === 'auto') image.loading = 'eager';
-    });
-  });
-</script>
   </body>
 </html>

@@ -427,7 +427,7 @@ familiar with the <code class="language-plaintext highlighter-rouge">volcano</co
 </span><span class="n">with_map_style</span><span class="p">(</span><span class="n">image</span><span class="p">(</span><span class="n">volcano</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">terrain.colors</span><span class="p">(</span><span class="m">256</span><span class="p">,</span><span class="w"> </span><span class="n">rev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)))</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20220525_volcano-1.webp" alt="Elevation heatmap of Maungawhau in Auckland from the volcano dataset. Colors indicate altitude and reveal the crater surrounded by higher ground." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20220525_volcano-1.webp" alt="Elevation heatmap of Maungawhau in Auckland from the volcano dataset. Colors indicate altitude and reveal the crater surrounded by higher ground." width="100%" /></p>
 
 <p>This represents the topographic information about one of the volcanoes of
 Auckland (New Zealand), specifically <a href="https://en.wikipedia.org/wiki/Maungawhau_/_Mount_Eden">Maungawhau / Mount
@@ -492,7 +492,7 @@ the location of Maungawhau using map tiles, as in Google Maps. We will use
 </span><span class="n">ggtile</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20220525_tile-1.webp" alt="Street map of Maungawhau in Auckland, showing the crater, surrounding paths and nearby streets." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20220525_tile-1.webp" alt="Street map of Maungawhau in Auckland, showing the crater, surrounding paths and nearby streets." width="100%" /></p>
 
 <p>Here we have a crisp RGB tile of Maungawhau. Now, the next question is how to
 match the <code class="language-plaintext highlighter-rouge">volcano</code> dataset (a matrix) with this tile (a geotagged map tile)?
@@ -508,7 +508,7 @@ SpatRaster:</p>
 </span><span class="n">with_map_style</span><span class="p">(</span><span class="n">terra</span><span class="o">::</span><span class="n">plot</span><span class="p">(</span><span class="n">volcano_rast</span><span class="p">,</span><span class="w"> </span><span class="n">background</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">background</span><span class="p">))</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20220525_volcano_raster-1.webp" alt="Elevation raster of Maungawhau before orientation correction. The crater appears near the top of the map." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20220525_volcano_raster-1.webp" alt="Elevation raster of Maungawhau before orientation correction. The crater appears near the top of the map." width="100%" /></p>
 
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="w">
 </span><span class="c1"># Wait, it is flipped!</span><span class="w">
@@ -521,7 +521,7 @@ SpatRaster:</p>
 </span><span class="n">with_map_style</span><span class="p">(</span><span class="n">terra</span><span class="o">::</span><span class="n">plot</span><span class="p">(</span><span class="n">volcano_rast_ok</span><span class="p">,</span><span class="w"> </span><span class="n">background</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">background</span><span class="p">))</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20220525_volcano_raster-2.webp" alt="Elevation raster of Maungawhau after reversing rows and columns. The crater now appears near the bottom of the map." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20220525_volcano_raster-2.webp" alt="Elevation raster of Maungawhau after reversing rows and columns. The crater now appears near the bottom of the map." width="100%" /></p>
 
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="w">
 </span><span class="n">volcano_rast_ok</span><span class="w">
@@ -598,7 +598,7 @@ template:</p>
 </span><span class="n">with_map_style</span><span class="p">(</span><span class="n">terra</span><span class="o">::</span><span class="n">plot</span><span class="p">(</span><span class="n">volcano2</span><span class="p">,</span><span class="w"> </span><span class="n">background</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">background</span><span class="p">))</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20220525_create_volcano2-1.webp" alt="Georeferenced elevation map of Maungawhau. Projected coordinates locate the terrain and colors represent altitude from 94 to 195 meters." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20220525_create_volcano2-1.webp" alt="Georeferenced elevation map of Maungawhau. Projected coordinates locate the terrain and colors represent altitude from 94 to 195 meters." width="100%" /></p>
 
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="w">
 </span><span class="c1"># And plot it</span><span class="w">
@@ -607,7 +607,7 @@ template:</p>
   </span><span class="n">scale_fill_viridis_c</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.75</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20220525_create_volcano2-2.webp" alt="Street map of Maungawhau overlaid with a translucent elevation raster, aligning the terrain with the crater and surrounding streets." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20220525_create_volcano2-2.webp" alt="Street map of Maungawhau overlaid with a translucent elevation raster, aligning the terrain with the crater and surrounding streets." width="100%" /></p>
 
 <h2 id="an-easter-egg" aria-label="An Easter egg">An Easter egg<a href="#an-easter-egg" class="chulapa-heading-anchor" title="Permalink to An Easter egg"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to An Easter egg</span></a></h2>
 
@@ -637,7 +637,7 @@ how to load it and check the plotting possibilities of <strong>tidyterra</strong
 </span><span class="n">with_map_style</span><span class="p">(</span><span class="n">terra</span><span class="o">::</span><span class="n">plot</span><span class="p">(</span><span class="n">volcano2_easter</span><span class="p">,</span><span class="w"> </span><span class="n">background</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">background</span><span class="p">))</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20220525_easteregg-1.webp" alt="Elevation map of Maungawhau derived from LiDAR data, showing the crater and surrounding terrain at 5-meter resolution." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20220525_easteregg-1.webp" alt="Elevation map of Maungawhau derived from LiDAR data, showing the crater and surrounding terrain at 5-meter resolution." width="100%" /></p>
 
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="w">
 
@@ -653,7 +653,7 @@ how to load it and check the plotting possibilities of <strong>tidyterra</strong
   </span><span class="n">labs</span><span class="p">(</span><span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Elevation (m)"</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20220525_easteregg-2.webp" alt="Street map of Maungawhau with an elevation overlay restricted to terrain above 130 meters. Lower ground remains visible on the base map." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20220525_easteregg-2.webp" alt="Street map of Maungawhau with an elevation overlay restricted to terrain above 130 meters. Lower ground remains visible on the base map." width="100%" /></p>
 
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="w">
 
@@ -663,7 +663,7 @@ how to load it and check the plotting possibilities of <strong>tidyterra</strong
   </span><span class="n">geom_spatraster_contour</span><span class="p">(</span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">volcano2_easter</span><span class="p">,</span><span class="w"> </span><span class="n">binwidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20220525_easteregg-3.webp" alt="Street map of Maungawhau overlaid with elevation contours at 10-meter intervals. Nested contours outline the crater and its rim." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20220525_easteregg-3.webp" alt="Street map of Maungawhau overlaid with elevation contours at 10-meter intervals. Nested contours outline the crater and its rim." width="100%" /></p>
 
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="w">
 
@@ -682,7 +682,7 @@ how to load it and check the plotting possibilities of <strong>tidyterra</strong
   </span><span class="n">coord_sf</span><span class="p">(</span><span class="n">expand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20220525_easteregg-4.webp" alt="Street map of Maungawhau overlaid with colored elevation bands at 20-meter intervals and contour lines at 2.5-meter intervals." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20220525_easteregg-4.webp" alt="Street map of Maungawhau overlaid with colored elevation bands at 20-meter intervals and contour lines at 2.5-meter intervals." width="100%" /></p>
 
 <iframe class="chulapa-spotify d-block w-100 rounded-5 border-0 my-5" src="https://open.spotify.com/embed/track/4USM2iFc7ICK65ODvZAd0w" title="Eruption by Van Halen on Spotify" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
 <p class="visually-hidden-focusable"><a href="https://open.spotify.com/track/4USM2iFc7ICK65ODvZAd0w">Open Eruption by Van Halen on Spotify</a></p>
@@ -950,6 +950,7 @@ how to load it and check the plotting possibilities of <strong>tidyterra</strong
     </footer>
     <script type="module" src="https://dieghernan.github.io/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/carousel.js"></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/content-images.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/sidetoc.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_search.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
@@ -960,15 +961,5 @@ how to load it and check the plotting possibilities of <strong>tidyterra</strong
             data-failed-spoken="Unable to copy code"></script>
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-    <script>
-  // The article layout holds its images back so the stylesheets load first.
-  // Load images without a reserved aspect ratio before they can move anchors.
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
-      const ratio = getComputedStyle(image).aspectRatio;
-      if (!ratio || ratio === 'auto') image.loading = 'eager';
-    });
-  });
-</script>
   </body>
 </html>

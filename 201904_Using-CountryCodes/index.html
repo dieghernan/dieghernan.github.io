@@ -569,7 +569,7 @@ the dedicated database.</p>
 <a href="https://en.wikipedia.org/wiki/Commonwealth_of_Nations">Wikipedia page</a> for the
 Commonwealth.</p>
 
-<p><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Member_states_of_the_Commonwealth_of_Nations.svg" alt="World map highlighting member states of the Commonwealth of Nations." /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Member_states_of_the_Commonwealth_of_Nations.svg" alt="World map highlighting member states of the Commonwealth of Nations." /></p>
 
 <p>The map we will generate is presented in a Robinson projection, and the color
 palette will be based on the <a href="https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Maps/Conventions/Orthographic_maps">Wikipedia convention for Orthographic Maps</a>,
@@ -653,7 +653,7 @@ since it is the one used in the example.</p>
 </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20190427_mapfin-1.webp" alt="World map distinguishing Commonwealth member countries, their dependencies and other countries. Small island states are marked with circles." /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20190427_mapfin-1.webp" alt="World map distinguishing Commonwealth member countries, their dependencies and other countries. Small island states are marked with circles." /></p>
 
             </div>
             <section class="chulapa-citation mt-7 border-start border-3 ps-5 small" aria-labelledby="chulapa-citation-label">
@@ -889,6 +889,7 @@ since it is the one used in the example.</p>
     </footer>
     <script type="module" src="https://dieghernan.github.io/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/carousel.js"></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/content-images.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/sidetoc.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_search.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
@@ -899,15 +900,5 @@ since it is the one used in the example.</p>
             data-failed-spoken="Unable to copy code"></script>
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-    <script>
-  // The article layout holds its images back so the stylesheets load first.
-  // Load images without a reserved aspect ratio before they can move anchors.
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
-      const ratio = getComputedStyle(image).aspectRatio;
-      if (!ratio || ratio === 'auto') image.loading = 'eager';
-    });
-  });
-</script>
   </body>
 </html>

@@ -473,7 +473,7 @@ a large plot with <strong>ggplot2</strong>.</p>
 
 <div class="figure">
 
-<img loading="lazy" src="https://dieghernan.github.io/assets/img/samples/cyl.png" alt="Satellite map of Castile and Leon with a translucent regional boundary overlay, before image optimization." width="100%" />
+<img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/samples/cyl.png" alt="Satellite map of Castile and Leon with a translucent regional boundary overlay, before image optimization." width="100%" />
 <p class="caption">
 Original satellite image before optimization.
 </p>
@@ -502,7 +502,7 @@ reduce it:</p>
 
 <div class="figure">
 
-<img loading="lazy" src="https://dieghernan.github.io/assets/img/samples/cyl_resmush.png" alt="Satellite map of Castile and Leon with a translucent regional boundary overlay, after image optimization." width="100%" />
+<img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/samples/cyl_resmush.png" alt="Satellite map of Castile and Leon with a translucent regional boundary overlay, after image optimization." width="100%" />
 <p class="caption">
 Satellite image after optimization with resmush_file().
 </p>
@@ -517,10 +517,10 @@ parameter. Now, the optimized file (<code class="language-plaintext highlighter-
 
 <div class="figure row g-0">
 <a href="https://dieghernan.github.io/assets/img/samples/cyl.png" class="sm:col-6 p-1" data-photoswipe="image">
-<img loading="lazy" src="https://dieghernan.github.io/assets/img/samples/cyl.png" alt="Satellite map of Castile and Leon with a translucent regional boundary overlay, before image optimization." />
+<img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/samples/cyl.png" alt="Satellite map of Castile and Leon with a translucent regional boundary overlay, before image optimization." />
 </a>
 <a href="https://dieghernan.github.io/assets/img/samples/cyl_resmush.png" class="sm:col-6 p-1" data-photoswipe="image">
-<img loading="lazy" src="https://dieghernan.github.io/assets/img/samples/cyl_resmush.png" alt="Satellite map of Castile and Leon with a translucent regional boundary overlay, after image optimization." />
+<img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/samples/cyl_resmush.png" alt="Satellite map of Castile and Leon with a translucent regional boundary overlay, after image optimization." />
 </a>
 <p class="caption">
 The original image (left/top) is 1.7 MB. The optimized image (right/bottom) is
@@ -615,11 +615,11 @@ disk. In this example, I demonstrate a feature of all the functions in
 
 <div class="figure row g-0">
 <a href="https://dieghernan.github.io/assets/img/samples/sample_1.3mb.jpg" class="sm:col-6 p-1" data-photoswipe="image">
-<img loading="lazy" src="https://dieghernan.github.io/assets/img/samples/sample_1.3mb.jpg" alt="Colorful illustration of sunset over ocean waves and a beach, before image optimization." />
+<img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/samples/sample_1.3mb.jpg" alt="Colorful illustration of sunset over ocean waves and a beach, before image optimization." />
 </a>
 
 <a href="https://dieghernan.github.io/assets/img/samples/sample_optimized.jpg" class="sm:col-6 p-1" data-photoswipe="image">
-<img loading="lazy" src="https://dieghernan.github.io/assets/img/samples/sample_optimized.jpg" alt="Colorful illustration of sunset over ocean waves and a beach, after image optimization." />
+<img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/samples/sample_optimized.jpg" alt="Colorful illustration of sunset over ocean waves and a beach, after image optimization." />
 </a>
 <p class="caption">
 
@@ -1075,6 +1075,7 @@ your work.</p>
             data-viewer-previous="Previous"
             data-viewer-next="Next"
             data-viewer-error="The image cannot be loaded."></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/content-images.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/sidetoc.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_search.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
@@ -1085,15 +1086,5 @@ your work.</p>
             data-failed-spoken="Unable to copy code"></script>
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-    <script>
-  // The article layout holds its images back so the stylesheets load first.
-  // Load images without a reserved aspect ratio before they can move anchors.
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
-      const ratio = getComputedStyle(image).aspectRatio;
-      if (!ratio || ratio === 'auto') image.loading = 'eager';
-    });
-  });
-</script>
   </body>
 </html>

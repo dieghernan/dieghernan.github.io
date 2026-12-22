@@ -412,7 +412,7 @@
 is preserved as a historical account, not current travel information.</p>
 </div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/corona-atlas.de/assets/img/corona_atlas_timelapse.gif" alt="Animated map tracking the spread of COVID-19 over time." /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/corona-atlas.de/assets/img/corona_atlas_timelapse.gif" alt="Animated map tracking the spread of COVID-19 over time." /></p>
 
 <p>In April 2021, my brother Diego and I saw
 the need for a friendly and automated interface to the meticulous and ever-changing restrictions that the German authorities imposed on travel abroad amid the COVID crisis.</p>
@@ -666,6 +666,7 @@ data from Archive.org. <em>sangaline.com</em>.
     </footer>
     <script type="module" src="https://dieghernan.github.io/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/carousel.js"></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/content-images.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_search.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
             data-label="Copy code to clipboard"
@@ -675,15 +676,5 @@ data from Archive.org. <em>sangaline.com</em>.
             data-failed-spoken="Unable to copy code"></script>
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-    <script>
-  // The article layout holds its images back so the stylesheets load first.
-  // Load images without a reserved aspect ratio before they can move anchors.
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
-      const ratio = getComputedStyle(image).aspectRatio;
-      if (!ratio || ratio === 'auto') image.loading = 'eager';
-    });
-  });
-</script>
   </body>
 </html>

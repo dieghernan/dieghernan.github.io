@@ -487,7 +487,7 @@ discussions of extreme events (Taleb, 2008).</p>
   </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20200405_charheavytail-1.webp" alt="Cumulative share of a simulated Pareto sample, ordered from largest to smallest. The top 20% of observations accounts for about 74% of the total, below the theoretical 80% reference line." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20200405_charheavytail-1.webp" alt="Cumulative share of a simulated Pareto sample, ordered from largest to smallest. The top 20% of observations accounts for about 74% of the total, below the theoretical 80% reference line." width="100%" /></p>
 
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="w">
 </span><span class="c1"># Histogram</span><span class="w">
@@ -508,7 +508,7 @@ discussions of extreme events (Taleb, 2008).</p>
   </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20200405_charheavytail-2.webp" alt="Histogram of 1,000 simulated Pareto observations. Most values cluster near the lower end of the scale, while a long right tail extends beyond 500." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20200405_charheavytail-2.webp" alt="Histogram of 1,000 simulated Pareto observations. Most values cluster near the lower end of the scale, while a long right tail extends beyond 500." width="100%" /></p>
 
 <h2 id="breaking-method" aria-label="Breaking method">Breaking method<a href="#breaking-method" class="chulapa-heading-anchor" title="Permalink to Breaking method"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Breaking method</span></a></h2>
 
@@ -690,7 +690,7 @@ equality, so the two stop at different points if the head contains exactly
   </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20200405_stepbystep-1.webp" alt="Four histograms showing successive head/tail breaks iterations. The shaded area marks the head and the dashed line marks the mean. The share above the mean is 14.5%, 21.4%, 19.4% and 50%, respectively." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20200405_stepbystep-1.webp" alt="Four histograms showing successive head/tail breaks iterations. The shaded area marks the head and the dashed line marks the mean. The share above the mean is 14.5%, 21.4%, 19.4% and 50%, respectively." width="100%" /></p>
 
 <p>The head accounts for 50% of the remaining observations in the fourth
 iteration. That exceeds the 40% threshold and stops the loop.</p>
@@ -860,7 +860,7 @@ higher thresholds let the algorithm continue for more iterations.</p>
   </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20200405_examplesimp-1.webp" alt="Four panels compare head/tail breaks thresholds of 0, 0.2, 0.4 and 1 against the empirical cumulative distribution of a Pareto sample. Higher thresholds produce more classes, with boundaries concentrated near the lower values." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20200405_examplesimp-1.webp" alt="Four panels compare head/tail breaks thresholds of 0, 0.2, 0.4 and 1 against the empirical cumulative distribution of a Pareto sample. Higher thresholds produce more classes, with boundaries concentrated near the lower values." width="100%" /></p>
 
 <p>Even at <code class="language-plaintext highlighter-rouge">thr = 0</code>, the algorithm makes the initial split at the mean.
 Together with the minimum and maximum, this gives two classes.</p>
@@ -962,7 +962,7 @@ The table shows the 10 highest values.</p>
   </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20200405_summspdata-1.webp" alt="Histogram of conflict index values for African countries, 1966–1978. Most countries have low index values. A few exceed 3,000, and the highest value is about 5,200." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20200405_summspdata-1.webp" alt="Histogram of conflict index values for African countries, 1966–1978. Most countries have low index values. A few exceed 3,000, and the highest value is about 5,200." width="100%" /></p>
 
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="w">
 </span><span class="n">ggplot</span><span class="p">(</span><span class="n">afcon</span><span class="p">,</span><span class="w"> </span><span class="n">aes</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">totcon</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w">
@@ -978,7 +978,7 @@ The table shows the 10 highest values.</p>
   </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20200405_summspdata-2.webp" alt="Estimated density of the conflict index for African countries, 1966–1978. The curve peaks below 1,000 and extends beyond 5,000." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20200405_summspdata-2.webp" alt="Estimated density of the conflict index for African countries, 1966–1978. The curve peaks below 1,000 and extends beyond 5,000." width="100%" /></p>
 
 <p>Egypt and Sudan have the two highest index values. The histogram shows the
 same imbalance seen in the simulated sample: many lower values and a few
@@ -1084,7 +1084,7 @@ each class. The code below applies all three methods to the same data.</p>
   </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20200405_breaksample-1.webp" alt="Three panels compare head/tail breaks, Fisher–Jenks and quantile classifications of African conflict index values. Colored bands mark five classes over the empirical cumulative distribution, showing how the methods place boundaries at different values." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20200405_breaksample-1.webp" alt="Three panels compare head/tail breaks, Fisher–Jenks and quantile classifications of African conflict index values. Colored bands mark five classes over the empirical cumulative distribution, showing how the methods place boundaries at different values." width="100%" /></p>
 
 <p>The top three classes of <code class="language-plaintext highlighter-rouge">headtails</code> contain five observations, whereas those of
 <code class="language-plaintext highlighter-rouge">fisher</code> contain 13. In this example, <code class="language-plaintext highlighter-rouge">headtails</code> gives more detail at the upper
@@ -1138,7 +1138,7 @@ same five levels as the class indices.</p>
   </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20200405_benchmarkbreaks-1.webp" alt="Smoothed distributions of class indices for original rescaled values, head/tail breaks, Fisher–Jenks and quantiles. Head/tail breaks concentrates observations in the lowest class, while quantiles distributes them approximately evenly across five classes." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20200405_benchmarkbreaks-1.webp" alt="Smoothed distributions of class indices for original rescaled values, head/tail breaks, Fisher–Jenks and quantiles. Head/tail breaks concentrates observations in the lowest class, while quantiles distributes them approximately evenly across five classes." width="100%" /></p>
 
 <p>In this example, the class assignments from <code class="language-plaintext highlighter-rouge">headtails</code> retain more of the
 original imbalance. By contrast, <code class="language-plaintext highlighter-rouge">quantile</code> aims for similar numbers of
@@ -1224,7 +1224,7 @@ in each of the other three panels.</p>
   </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/20200405_finalplot-1.webp" alt="Four maps of Africa compare the rescaled conflict index with head/tail breaks, Fisher–Jenks and quantiles. Circle size and color represent the rescaled index in the first map and the assigned class in the other three." width="100%" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20200405_finalplot-1.webp" alt="Four maps of Africa compare the rescaled conflict index with head/tail breaks, Fisher–Jenks and quantiles. Circle size and color represent the rescaled index in the first map and the assigned class in the other three." width="100%" /></p>
 
 <p>Head/tail breaks separates the highest index values into smaller groups.
 Fisher–Jenks spreads the middle and lower values across more classes, which
@@ -1507,6 +1507,7 @@ Penguin.</li>
     </footer>
     <script type="module" src="https://dieghernan.github.io/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/carousel.js"></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/content-images.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/sidetoc.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_search.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
@@ -1518,15 +1519,5 @@ Penguin.</li>
     <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_mermaid.js"></script>
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-    <script>
-  // The article layout holds its images back so the stylesheets load first.
-  // Load images without a reserved aspect ratio before they can move anchors.
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
-      const ratio = getComputedStyle(image).aspectRatio;
-      if (!ratio || ratio === 'auto') image.loading = 'eager';
-    });
-  });
-</script>
   </body>
 </html>
