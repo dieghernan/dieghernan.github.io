@@ -4,7 +4,7 @@ permalink: ./rweekly.xml
 ---
 {%- assign og_image = site.social_image | default: site.author.avatar | default: site.github.owner_gravatar_url -%}
 {%- include snippets/feed-entries.html -%}
-{%- assign alldocs = alldocs | where_exp: "item", "item.tags contains 'r_bloggers'" -%}
+{%- assign alldocs = alldocs | where_exp: "item", "item.tags contains 'r-bloggers'" -%}
 {%- include snippets/feed-updated.html -%}
 {%- assign feed_title_html = site.title | default: site.github.repository_name | default: "Recent entries" | markdownify -%}
 {%- include snippets/feed-plain-text.html html=feed_title_html -%}

@@ -13,14 +13,14 @@ syndication:
   - https://oneworldwithr.substack.com/p/202602_geobounds
 tags:
   - geobounds
-  - r_package
+  - r-package
   - dataset
   - maps
   - ggplot2
   - sf
   - rspatial
   - rstats
-  - r_bloggers
+  - r-bloggers
 last_modified_at: 2026-11-14
 output:
   html_document:

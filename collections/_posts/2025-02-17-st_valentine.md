@@ -14,7 +14,7 @@ syndication:
   - https://dev.to/dieghernan/happy-valentines-day-2ap0
   - https://oneworldwithr.substack.com/p/202502_st_valentine
 tags:
-  - beautiful_maps
+  - beautiful-maps
   - maps
   - ggplot2
   - sf
@@ -22,7 +22,7 @@ tags:
   - rspatial
   - rstats
   - music
-  - r_bloggers
+  - r-bloggers
 redirect_from:
   - /202402_st_valentine/
 output:

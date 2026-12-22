@@ -7,7 +7,7 @@ subtitle: "A development diary: context, small screens and useful answers"
 excerpt: "How I built an AI assistant for my theme's documentation, and what happened when I started asking it real questions."
 tags:
   - chulapa
-  - cloudflareworkers
+  - cloudflare-workers
   - jekyll
   - html
 header_image: https://dieghernan.github.io/assets/img/cards/202610-chatbot-header.webp

@@ -16,14 +16,14 @@ syndication:
   - https://dev.to/dieghernan/lets-peel-the-world-oe9
 tags:
   - maps
-  - beautiful_maps
+  - beautiful-maps
   - sf
   - ggplot2
   - giscoR
   - rspatial
   - rstats
   - music
-  - r_bloggers
+  - r-bloggers
 header_image: https://dieghernan.github.io/assets/img/cards/202610_goode-map-1.webp
 social_image: https://dieghernan.github.io/assets/img/cards/202610_goode-map-1.webp
 social_image_width: 1200

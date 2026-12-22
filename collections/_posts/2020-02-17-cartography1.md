@@ -2,13 +2,13 @@
 title: "New features in the <strong>cartography</strong> package"
 subtitle: "Vignette of the package expansion"
 tags:
-  - r_package
+  - r-package
   - maps
   - sf
-  - beautiful_maps
+  - beautiful-maps
   - rspatial
   - rstats
-  - r_bloggers
+  - r-bloggers
 header_image: https://dieghernan.github.io/assets/img/blog/20200217_wordcloud2-1.webp
 header_type: "splash"
 show_toc: true

@@ -16,7 +16,7 @@ syndication:
   - https://dev.to/dieghernan/insets-with-ggplot2-and-tmap-and-mapsf-1fo4
   - https://oneworldwithr.substack.com/p/202203_insetmaps
 tags:
-  - inset
+  - inset-maps
   - ggplot2
   - tmap
   - mapsf
@@ -25,7 +25,7 @@ tags:
   - mapSpain
   - rspatial
   - rstats
-  - r_bloggers
+  - r-bloggers
 header_image: https://dieghernan.github.io/assets/img/cards/20220303_inset-1.webp
 output:
   md_document:

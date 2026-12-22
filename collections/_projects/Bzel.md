@@ -6,7 +6,7 @@ tags:
   - discontinued
   - watchface
   - pebble
-  - C
+  - c-language
   - javascript
   - project
 header_image: https://dieghernan.github.io/assets/img/cards/BannerBzel.webp

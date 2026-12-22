@@ -13,7 +13,7 @@ tags:
   - jekyll
   - chulapa
   - html
-  - function
+  - functions
 output:
   html_document:
   md_document:

@@ -13,11 +13,11 @@ tags:
   - ggplot2
   - maps
   - maptiles
-  - r_package
+  - r-package
   - rspatial
   - rstats
   - music
-  - r_bloggers
+  - r-bloggers
 output:
   html_document:
     df_print: paged

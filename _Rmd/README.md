@@ -105,7 +105,7 @@ them.
    - Set `dpi = 300`, also in `showtext_opts()` if it has its own value.
    - Change the image paths from `assets/img/drafts/my-post-` to
      `assets/img/blog/2027-01-15-my-post-`.
-   - Add the `r_bloggers` tag if the post should reach R-bloggers.
+   - Add the `r-bloggers` tag if the post should reach R-bloggers.
 3. Set the `posts` list in `recreate_all.R` to include
    `2027-01-15-my-post.Rmd`, then run:
 

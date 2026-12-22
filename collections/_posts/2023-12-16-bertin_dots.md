@@ -11,7 +11,7 @@ syndication:
   - https://dev.to/dieghernan/beautiful-maps-with-r-v-point-densities-3g7o
   - https://oneworldwithr.substack.com/p/202312_bertin_dots
 tags:
-  - beautiful_maps
+  - beautiful-maps
   - maps
   - ggplot2
   - sf
@@ -20,7 +20,7 @@ tags:
   - giscoR
   - rspatial
   - rstats
-  - r_bloggers
+  - r-bloggers
 output:
   html_document:
   md_document:
@@ -58,7 +58,7 @@ represent population density. Unlike conventional dot density maps, where dots
 represent a fixed number of individuals, symbol sizes here indicate density
 classes. I also explore a variation using a hexagonal grid instead of a
 rectangular one. This is the fifth issue of the series [Beautiful Maps with
-**R**](https://dieghernan.github.io/tags#beautiful_maps).
+**R**](https://dieghernan.github.io/tags#beautiful-maps).
 
 ## Libraries
 

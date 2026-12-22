@@ -14,14 +14,14 @@ syndication:
   - https://oneworldwithr.substack.com/p/202201_maps-flags
 tags:
   - flags
-  - beautiful_maps
+  - beautiful-maps
   - rasterpic
   - maps
   - terra
   - giscoR
   - rspatial
   - rstats
-  - r_bloggers
+  - r-bloggers
 header_image: https://dieghernan.github.io/assets/img/cards/20220128_flag-1.webp
 redirect_from:
   - /202101_maps-flags/

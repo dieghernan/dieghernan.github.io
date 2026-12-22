@@ -2,10 +2,10 @@
 title: "Head/tail breaks in the <strong>classInt</strong> package"
 tags:
   - classInt
-  - r_package
+  - r-package
   - rspatial
   - rstats
-  - r_bloggers
+  - r-bloggers
 header_image: "https://dieghernan.github.io/assets/img/blog/20200405_og_africa-1.webp"
 show_toc: true
 mathjax: true

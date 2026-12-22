@@ -6,7 +6,7 @@ tags:
   - discontinued
   - watchface
   - pebble
-  - C
+  - c-language
   - javascript
   - project
 date: 2017-02-16

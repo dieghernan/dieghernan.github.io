@@ -10,7 +10,7 @@ tags:
   - rnaturalearth
   - rspatial
   - rstats
-  - r_bloggers
+  - r-bloggers
 header_image: https://dieghernan.github.io/assets/img/blog/20190427_mapfin-1.webp
 output:
   md_document:

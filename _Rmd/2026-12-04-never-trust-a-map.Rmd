@@ -32,7 +32,7 @@ tags:
   - rspatial
   - rstats
   - music
-  - r_bloggers
+  - r-bloggers
 output:
   html_document: default
   md_document:

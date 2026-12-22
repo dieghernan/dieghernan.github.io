@@ -8,12 +8,12 @@ subtitle: "User-defined function using the <strong>sf</strong> package"
 last_modified_at: 2026-11-26
 tags:
   - sf
-  - function
+  - functions
   - rnaturalearth
   - rspatial
   - rstats
   - music
-  - r_bloggers
+  - r-bloggers
 header_image: https://dieghernan.github.io/assets/img/cards/20190505_benchmarkfunction-1.webp
 output:
   md_document:

@@ -3,11 +3,11 @@
 ## Tags and metadata
 
 Inspect comparable files before assigning tags. Current vocabulary includes
-`rstats`, `rspatial`, `maps`, `beautiful_maps`, `r_bloggers`, `r_package`,
+`rstats`, `rspatial`, `maps`, `beautiful-maps`, `r-bloggers`, `r-package`,
 `dataset` and exact package names such as `sf`, `giscoR`, `ggplot2` and `terra`.
 Projects use `project`, with technology/content tags and `discontinued` when
 appropriate. Not every R post is a package announcement or a beautiful-map
-post. The `r_bloggers` tag does not prove that an external copy exists.
+post. The `r-bloggers` tag does not prove that an external copy exists.
 
 Add actual external article URLs to `syndication`, in both Rmd and Markdown.
 Use the existing “Also published on” mechanism rather than introducing a

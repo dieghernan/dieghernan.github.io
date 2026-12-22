@@ -15,9 +15,9 @@ syndication:
   - https://dev.to/dieghernan/mapping-antarctica-4chp
   - https://oneworldwithr.substack.com/p/202510_mapping-antarctica
 tags:
-  - polar
+  - polar-maps
   - maps
-  - beautiful_maps
+  - beautiful-maps
   - sf
   - ggplot2
   - giscoR
@@ -25,7 +25,7 @@ tags:
   - rspatial
   - rstats
   - music
-  - r_bloggers
+  - r-bloggers
 output:
   html_document:
   md_document:

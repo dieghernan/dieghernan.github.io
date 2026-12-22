@@ -22,7 +22,7 @@ tags:
   - rspatial
   - rstats
   - music
-  - r_bloggers
+  - r-bloggers
 output:
   html_document:
     df_print: paged

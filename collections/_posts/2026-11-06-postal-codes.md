@@ -24,7 +24,7 @@ tags:
   - rspatial
   - rstats
   - music
-  - r_bloggers
+  - r-bloggers
 output:
   md_document:
     variant: gfm
