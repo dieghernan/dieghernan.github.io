@@ -2,15 +2,3 @@
 {%- if page.url == '/' %}
 {% include custom/h-card.html %}
 {%- endif %}
-{%- if page.layout == 'article' %}
-<script>
-  // The article layout holds its images back so the stylesheets load first.
-  // Load images without a reserved aspect ratio before they can move anchors.
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
-      const ratio = getComputedStyle(image).aspectRatio;
-      if (!ratio || ratio === 'auto') image.loading = 'eager';
-    });
-  });
-</script>
-{%- endif %}
