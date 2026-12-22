@@ -8,7 +8,7 @@
   const reactionResults = section.querySelector('[data-webmentions-reactions]');
   const reactions = new Map();
   const seen = new Set();
-  // Avatars shown in each group until the reader asks for the rest.
+  // Avatars shown in each group. A last circle counts the rest.
   const visibleAvatars = 8;
   let page = 0;
 
@@ -38,28 +38,30 @@
         summary.className = 'h6';
         const list = document.createElement('div');
         list.className = 'avatar-stack avatar-stack-lg';
-        const more = document.createElement('button');
-        more.type = 'button';
-        more.className = 'btn btn-outline theme-primary btn-sm d-block mt-3';
-        more.hidden = true;
-        more.addEventListener('click', () => showAll(type));
-        group.append(summary, list, more);
+        group.append(summary, list);
         reactionResults.append(group);
         reactionResults.hidden = false;
-        reactions.set(type, { summary, list, more, waiting: [], expanded: false, count: 0 });
+        reactions.set(type, { summary, list, more: null, count: 0 });
       }
       const group = reactions.get(type);
       const name = mention.author?.name || new URL(url).hostname;
       group.summary.textContent = `${labels[type]} (${++group.count})`;
-      const reaction = { name, url, photo: mention.author?.photo };
-      if (group.expanded || group.count <= visibleAvatars) {
-        group.list.append(makeReaction(reaction));
-      } else {
-        group.waiting.push(reaction);
-        group.more.textContent = `Show ${group.waiting.length} more`;
-        group.more.setAttribute('aria-label', `Show ${group.waiting.length} more ${labels[type].toLowerCase()}`);
-        group.more.hidden = false;
+      if (group.count <= visibleAvatars) {
+        const reactionLink = makeAvatar(link('', url), name, mention.author?.photo);
+        reactionLink.title = name;
+        reactionLink.setAttribute('aria-label', name);
+        group.list.append(reactionLink);
+        return;
       }
+      if (!group.more) {
+        group.more = document.createElement('span');
+        group.more.className = 'avatar';
+        group.more.setAttribute('role', 'img');
+        group.list.append(group.more);
+      }
+      const rest = group.count - visibleAvatars;
+      group.more.textContent = `+${rest}`;
+      group.more.setAttribute('aria-label', `${rest} more`);
       return;
     }
     const article = document.createElement('li');
@@ -72,23 +74,6 @@
     }
     results.append(article);
     results.hidden = false;
-  }
-
-  function makeReaction({ name, url, photo }) {
-    const reaction = makeAvatar(link('', url), name, photo);
-    reaction.title = name;
-    reaction.setAttribute('aria-label', name);
-    return reaction;
-  }
-
-  // The photos of the waiting avatars download only now.
-  function showAll(type) {
-    const group = reactions.get(type);
-    const added = group.waiting.splice(0).map(makeReaction);
-    group.expanded = true;
-    group.list.append(...added);
-    added[0]?.focus();
-    group.more.hidden = true;
   }
 
   // A Bootstrap avatar: the author's photo, or their initial when there is none or it fails.
