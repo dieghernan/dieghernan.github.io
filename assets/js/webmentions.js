@@ -30,22 +30,29 @@
     seen.add(key);
     const type = mention['wm-property'];
     const labels = { 'like-of': 'Likes', 'repost-of': 'Reposts', 'bookmark-of': 'Bookmarks' };
+    const icons = { 'like-of': 'heart', 'repost-of': 'repeat', 'bookmark-of': 'bookmark' };
     if (labels[type]) {
       if (!reactions.has(type)) {
         const group = document.createElement('div');
         group.className = 'small';
         const summary = document.createElement('h3');
-        summary.className = 'h6';
+        summary.className = 'h6 d-flex align-items-center gap-2 mb-3';
+        const icon = document.createElement('i');
+        icon.className = `bi bi-${icons[type]} fg-info`;
+        icon.setAttribute('aria-hidden', 'true');
+        const total = document.createElement('span');
+        total.className = 'fg-secondary fw-normal';
+        summary.append(icon, `${labels[type]} `, total);
         const list = document.createElement('div');
         list.className = 'avatar-stack avatar-stack-lg';
         group.append(summary, list);
         reactionResults.append(group);
         reactionResults.hidden = false;
-        reactions.set(type, { summary, list, more: null, count: 0 });
+        reactions.set(type, { total, list, more: null, count: 0 });
       }
       const group = reactions.get(type);
       const name = mention.author?.name || new URL(url).hostname;
-      group.summary.textContent = `${labels[type]} (${++group.count})`;
+      group.total.textContent = ++group.count;
       if (group.count <= visibleAvatars) {
         const reactionLink = makeAvatar(link('', url), name, mention.author?.photo);
         reactionLink.title = name;
@@ -55,25 +62,54 @@
       }
       if (!group.more) {
         group.more = document.createElement('span');
-        group.more.className = 'avatar';
+        group.more.className = 'avatar bg-subtle-info fg-emphasis-info fw-bold';
         group.more.setAttribute('role', 'img');
         group.list.append(group.more);
       }
       const rest = group.count - visibleAvatars;
       group.more.textContent = `+${rest}`;
+      // Three digits need a smaller size to fit.
+      group.more.classList.toggle('fs-sm', rest > 99);
       group.more.setAttribute('aria-label', `${rest} more`);
       return;
     }
     const article = document.createElement('li');
-    article.className = 'mb-3';
-    const authorName = mention.author?.name || new URL(url).hostname;
-    article.append(link(url, url));
-    if (mention.author?.name) {
-      article.append(document.createTextNode(' by '));
-      article.append(link(authorName, safeURL(mention.author?.url) || url));
+    article.className = 'd-flex align-items-baseline gap-3 mb-2';
+    const icon = document.createElement('i');
+    icon.className = `bi bi-${type === 'in-reply-to' ? 'reply' : 'link-45deg'} fg-info`;
+    icon.setAttribute('aria-hidden', 'true');
+    const text = document.createElement('span');
+    text.className = 'text-truncate';
+    const { title, detail } = describe(mention, url);
+    const mentionLink = link(title, url);
+    mentionLink.className = 'fw-semibold';
+    text.append(mentionLink);
+    if (detail) {
+      const source = document.createElement('span');
+      source.className = 'fg-secondary small';
+      source.textContent = ` · ${detail}`;
+      text.append(source);
     }
+    article.append(icon, text);
     results.append(article);
     results.hidden = false;
+  }
+
+  // Many sites send no author. Use the page's title then, or its host and path.
+  function describe(mention, url) {
+    const { hostname, pathname, search } = new URL(url);
+    const host = hostname.replace(/^www\./, '');
+    // Mastodon names can carry custom emoji as :shortcodes:.
+    const author = (mention.author?.name || '').replace(/:\w+:/g, '').trim();
+    const name = author || (typeof mention.name === 'string' ? mention.name.trim() : '');
+    if (name) return { title: name, detail: host };
+    let path = pathname.replace(/\/$/, '') + search;
+    try {
+      path = decodeURIComponent(path);
+    } catch {
+      // Keep the encoded path.
+    }
+    return { title: host, detail: path };
   }
 
   // A Bootstrap avatar: the author's photo, or their initial when there is none or it fails.
