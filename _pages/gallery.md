@@ -25,22 +25,22 @@ gallery_alts:
   "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/DO_Cava_Catalu%C3%B1a_locator_map.svg/960px-DO_Cava_Catalu%C3%B1a_locator_map.svg.png": >-
     Locator map of the Cava wine region in Catalonia, concentrated inland from
     the coast between Tarragona and Barcelona.
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Population_density_by_NUTS_3_region_%282017%29.svg/960px-Population_density_by_NUTS_3_region_%282017%29.svg.png": >-
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Population_density_by_NUTS_3_region_%282017%29.svg/3840px-Population_density_by_NUTS_3_region_%282017%29.svg.png": >-
     Choropleth map of population density in European NUTS 3 regions in 2017,
     with insets for overseas territories.
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Population_by_municipality_in_Spain_%282018%29.svg/960px-Population_by_municipality_in_Spain_%282018%29.svg.png": >-
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Population_by_municipality_in_Spain_%282018%29.svg/1280px-Population_by_municipality_in_Spain_%282018%29.svg.png": >-
     Map of population by municipality in Spain in 2018. Darker colors mark the
     most populated municipalities.
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Large_Urban_Areas_in_Spain_%282018%29.png/960px-Large_Urban_Areas_in_Spain_%282018%29.png": >-
+  "https://upload.wikimedia.org/wikipedia/commons/d/d8/Large_Urban_Areas_in_Spain_%282018%29.png": >-
     Map of large urban areas in Spain in 2018, colored by population. The
     largest areas appear in dark purple.
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Meat_consumption_rate_%28kg%29_per_capita_by_country_gradient_map_%282002%29.svg/960px-Meat_consumption_rate_%28kg%29_per_capita_by_country_gradient_map_%282002%29.svg.png": >-
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Meat_consumption_rate_%28kg%29_per_capita_by_country_gradient_map_%282002%29.svg/1280px-Meat_consumption_rate_%28kg%29_per_capita_by_country_gradient_map_%282002%29.svg.png": >-
     World map of meat consumption per capita in 2002, in kilograms. Darker
     reds mark higher consumption, as in North America and Australia.
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Organ_donor_rate_per_million_by_country_gradient_map_%282017%29.svg/960px-Organ_donor_rate_per_million_by_country_gradient_map_%282017%29.svg.png": >-
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Organ_donor_rate_per_million_by_country_gradient_map_%282017%29.svg/1280px-Organ_donor_rate_per_million_by_country_gradient_map_%282017%29.svg.png": >-
     World map of organ donors per million people in 2017. Darker blues mark
     higher rates, as in Spain and the United States.
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Population_per_km2_in_Spain_%282011%29.svg/960px-Population_per_km2_in_Spain_%282011%29.svg.png": >-
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Population_per_km2_in_Spain_%282011%29.svg/3840px-Population_per_km2_in_Spain_%282011%29.svg.png": >-
     Map of population density in Spain in 2011. Most of the interior is
     sparsely populated, with dense areas around cities and coasts.
   "/assets/img/feat/20190602_functionex-1.webp": >-
@@ -108,6 +108,20 @@ gallery_alts:
   "/assets/img/feat/202610_goode-map-1.webp": >-
     World map with orange coastlines and graticules in the interrupted Goode
     homolosine projection, resembling a flattened orange peel.
+# Lighter copies the page shows. The viewer opens the original.
+gallery_previews:
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Population_density_by_NUTS_3_region_%282017%29.svg/3840px-Population_density_by_NUTS_3_region_%282017%29.svg.png":
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Population_density_by_NUTS_3_region_%282017%29.svg/960px-Population_density_by_NUTS_3_region_%282017%29.svg.png"
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Population_by_municipality_in_Spain_%282018%29.svg/1280px-Population_by_municipality_in_Spain_%282018%29.svg.png":
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Population_by_municipality_in_Spain_%282018%29.svg/960px-Population_by_municipality_in_Spain_%282018%29.svg.png"
+  "https://upload.wikimedia.org/wikipedia/commons/d/d8/Large_Urban_Areas_in_Spain_%282018%29.png":
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Large_Urban_Areas_in_Spain_%282018%29.png/960px-Large_Urban_Areas_in_Spain_%282018%29.png"
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Meat_consumption_rate_%28kg%29_per_capita_by_country_gradient_map_%282002%29.svg/1280px-Meat_consumption_rate_%28kg%29_per_capita_by_country_gradient_map_%282002%29.svg.png":
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Meat_consumption_rate_%28kg%29_per_capita_by_country_gradient_map_%282002%29.svg/960px-Meat_consumption_rate_%28kg%29_per_capita_by_country_gradient_map_%282002%29.svg.png"
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Organ_donor_rate_per_million_by_country_gradient_map_%282017%29.svg/1280px-Organ_donor_rate_per_million_by_country_gradient_map_%282017%29.svg.png":
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Organ_donor_rate_per_million_by_country_gradient_map_%282017%29.svg/960px-Organ_donor_rate_per_million_by_country_gradient_map_%282017%29.svg.png"
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Population_per_km2_in_Spain_%282011%29.svg/3840px-Population_per_km2_in_Spain_%282011%29.svg.png":
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Population_per_km2_in_Spain_%282011%29.svg/960px-Population_per_km2_in_Spain_%282011%29.svg.png"
 ---
 
 
@@ -120,14 +134,14 @@ https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/DO_Rueda_locator_map.sv
 https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/DO_Rioja_locator_map.svg/960px-DO_Rioja_locator_map.svg.png,
 https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/DO_Navarra_locator_map.svg/960px-DO_Navarra_locator_map.svg.png,
 https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/DO_Cava_Catalu%C3%B1a_locator_map.svg/960px-DO_Cava_Catalu%C3%B1a_locator_map.svg.png,
-https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Population_density_by_NUTS_3_region_%282017%29.svg/960px-Population_density_by_NUTS_3_region_%282017%29.svg.png,
-https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Population_by_municipality_in_Spain_%282018%29.svg/960px-Population_by_municipality_in_Spain_%282018%29.svg.png,
-https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Large_Urban_Areas_in_Spain_%282018%29.png/960px-Large_Urban_Areas_in_Spain_%282018%29.png,
-https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Meat_consumption_rate_%28kg%29_per_capita_by_country_gradient_map_%282002%29.svg/960px-Meat_consumption_rate_%28kg%29_per_capita_by_country_gradient_map_%282002%29.svg.png,
-https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Organ_donor_rate_per_million_by_country_gradient_map_%282017%29.svg/960px-Organ_donor_rate_per_million_by_country_gradient_map_%282017%29.svg.png,
-https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Population_per_km2_in_Spain_%282011%29.svg/960px-Population_per_km2_in_Spain_%282011%29.svg.png" %}
+https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Population_density_by_NUTS_3_region_%282017%29.svg/3840px-Population_density_by_NUTS_3_region_%282017%29.svg.png,
+https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Population_by_municipality_in_Spain_%282018%29.svg/1280px-Population_by_municipality_in_Spain_%282018%29.svg.png,
+https://upload.wikimedia.org/wikipedia/commons/d/d8/Large_Urban_Areas_in_Spain_%282018%29.png,
+https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Meat_consumption_rate_%28kg%29_per_capita_by_country_gradient_map_%282002%29.svg/1280px-Meat_consumption_rate_%28kg%29_per_capita_by_country_gradient_map_%282002%29.svg.png,
+https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Organ_donor_rate_per_million_by_country_gradient_map_%282017%29.svg/1280px-Organ_donor_rate_per_million_by_country_gradient_map_%282017%29.svg.png,
+https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Population_per_km2_in_Spain_%282011%29.svg/3840px-Population_per_km2_in_Spain_%282011%29.svg.png" %}
 
-{% include snippets/carousel.html external=externalgallery image_alts=page.gallery_alts label="Maps published on Wikimedia Commons" random="true" controls="true" indicators="true" photoswipe=true %}
+{% include snippets/carousel.html external=externalgallery image_alts=page.gallery_alts image_previews=page.gallery_previews label="Maps published on Wikimedia Commons" random="true" controls="true" indicators="true" photoswipe=true %}
 
 
 ## Blog
