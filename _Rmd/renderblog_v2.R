@@ -29,7 +29,44 @@ read_plot_png <- function(path) {
   pixels
 }
 
+# Crop a figure, cap its width and replace the PNG with one WebP.
+convert_plot <- function(path, options, root, covers) {
+  if (isTRUE(options$fig.crop)) {
+    if (!requireNamespace("magick", quietly = TRUE)) {
+      stop("Install magick to crop figure margins.", call. = FALSE)
+    }
+    knitr::plot_crop(path)
+  }
+  if (!is.null(options$web_max_width)) {
+    image <- magick::image_read(path)
+    if (magick::image_info(image)$width > options$web_max_width) {
+      image |>
+        magick::image_resize(paste0(options$web_max_width, "x>")) |>
+        magick::image_write(path, format = "png")
+    }
+  }
+  converted <- sub("\\.png$", ".webp", path, ignore.case = TRUE)
+  webp::write_webp(read_plot_png(path), converted)
+  # Read back the result before removing the intermediate image.
+  webp::read_webp(converted)
+  unlink(path)
+  # Headers and listing cards show a light copy of the cover.
+  if (tools::file_path_sans_ext(basename(converted)) %in% covers) {
+    light_version(sub(paste0(root, "/"), "", converted, fixed = TRUE))
+  }
+  converted
+}
+
 render_blog_v2 <- function(file, draft = FALSE, root = .renderblog_v2_root) {
+  # Other encodings turn characters such as the middle dot into <U+00B7>.
+  if (!isTRUE(l10n_info()[["UTF-8"]])) {
+    stop(
+      "R is not using UTF-8 (LC_CTYPE is ",
+      Sys.getlocale("LC_CTYPE"),
+      "). Unset LC_ALL, LC_CTYPE and LANG, then restart R.",
+      call. = FALSE
+    )
+  }
   root <- normalizePath(root, winslash = "/", mustWork = TRUE)
   name <- sub("\\.[Rr]md$", "", basename(file))
   input <- file.path(root, "_Rmd", paste0(name, ".Rmd"))
@@ -71,7 +108,9 @@ render_blog_v2 <- function(file, draft = FALSE, root = .renderblog_v2_root) {
     fig.path = paste0(image_dir, name, "-"),
     dev = "ragg_png",
     fig.crop = TRUE,
-    dpi = 200
+    dpi = 200,
+    web_max_width = 1200,
+    convert_hidden = TRUE
   )
   knitr::render_markdown()
   knitr::opts_hooks$set(fig.path = function(options) {
@@ -91,30 +130,7 @@ render_blog_v2 <- function(file, draft = FALSE, root = .renderblog_v2_root) {
           file.path(root, path)
         }
         if (grepl("\\.png$", path, ignore.case = TRUE)) {
-          if (isTRUE(options$fig.crop)) {
-            if (!requireNamespace("magick", quietly = TRUE)) {
-              stop("Install magick to crop figure margins.", call. = FALSE)
-            }
-            knitr::plot_crop(local_path)
-          }
-          if (!is.null(options$web_max_width)) {
-            image <- magick::image_read(local_path)
-            if (magick::image_info(image)$width > options$web_max_width) {
-              image |>
-                magick::image_resize(paste0(options$web_max_width, "x>")) |>
-                magick::image_write(local_path, format = "png")
-            }
-          }
-          converted <- sub("\\.png$", ".webp", local_path, ignore.case = TRUE)
-          webp::write_webp(read_plot_png(local_path), converted)
-          # Read back the result before removing the intermediate image.
-          webp::read_webp(converted)
-          unlink(local_path)
-          local_path <- converted
-          # Headers and listing cards show a light copy of the cover.
-          if (tools::file_path_sans_ext(basename(converted)) %in% covers) {
-            light_version(sub(paste0(root, "/"), "", converted, fixed = TRUE))
-          }
+          local_path <- convert_plot(local_path, options, root, covers)
         }
         absolute <- normalizePath(local_path, winslash = "/", mustWork = TRUE)
         prefix <- paste0(root, "/")
@@ -133,6 +149,21 @@ render_blog_v2 <- function(file, draft = FALSE, root = .renderblog_v2_root) {
       character(1)
     )
     plot_hook(urls, options)
+  })
+
+  # knitr skips the plot hook for fig.show = "hide", so convert those here.
+  knitr::knit_hooks$set(convert_hidden = function(before, options, envir) {
+    if (before || !identical(options$fig.show, "hide")) {
+      return(invisible())
+    }
+    count <- if (is.null(options$fig.num)) 0L else options$fig.num
+    for (number in seq_len(count)) {
+      local_path <- file.path(root, knitr::fig_path(".png", options, number))
+      if (file.exists(local_path)) {
+        convert_plot(local_path, options, root, covers)
+      }
+    }
+    invisible()
   })
 
   temporary <- tempfile(fileext = ".md")

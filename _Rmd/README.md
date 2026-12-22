@@ -41,10 +41,15 @@ source("_Rmd/light_images.R")
 update_listing_thumbnails()
 ```
 
-Set `web_max_width = 1200` in the Rmd setup chunk to cap the width of
-generated WebP figures. The renderer applies the limit after cropping and
-keeps each figure's proportions. Existing images linked from Markdown are
-outside this step.
+The renderer caps generated WebP figures at 1200 px wide, after cropping, and
+keeps their proportions. This includes figures hidden with `fig-show: hide`.
+For a map with fine detail, set a wider limit in its chunk with
+`#| web_max_width: 1600`, or `Inf` to keep the full width. Existing images
+linked from Markdown are outside this step.
+
+Rendering stops if R does not use UTF-8, because characters such as `·` would
+appear as `<U+00B7>` in the figures and the text. If that happens, unset
+`LC_ALL`, `LC_CTYPE` and `LANG` and restart R.
 
 ## 1. Write the draft
 
