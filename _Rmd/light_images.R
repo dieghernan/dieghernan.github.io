@@ -15,6 +15,7 @@
 
 light_site <- "https://dieghernan.github.io/"
 light_dir <- "assets/img/cards/"
+series_dir <- "assets/img/cards/series/"
 
 # Write a WebP copy that fits in `width` x `height` and return its path.
 light_image <- function(
@@ -54,6 +55,37 @@ light_source <- function(path) {
   )
   files <- files[tools::file_path_sans_ext(basename(files)) == name]
   if (length(files)) files[1] else NA_character_
+}
+
+# Crop a header image to 16:9 for the Series page and return its path. Drafts
+# are left out: the page shows their header image instead.
+series_cover <- function(path, width = 800, height = 450, quality = 80) {
+  source <- light_source(path)
+  if (is.na(source)) {
+    source <- path
+  }
+  if (startsWith(source, "assets/img/drafts/")) {
+    return(NA_character_)
+  }
+  name <- tools::file_path_sans_ext(basename(path))
+  output <- paste0(series_dir, name, ".webp")
+  if (file.exists(output) && file.mtime(output) >= file.mtime(source)) {
+    return(output)
+  }
+  dir.create(series_dir, recursive = TRUE, showWarnings = FALSE)
+  size <- paste0(width, "x", height)
+  magick::image_read(source) |>
+    # Fill the frame, then keep its center, as object-fit: cover does.
+    magick::image_resize(paste0(size, "^")) |>
+    magick::image_crop(size, gravity = "center", repage = TRUE) |>
+    magick::image_strip() |>
+    magick::image_write(
+      output,
+      format = "webp",
+      quality = quality,
+      defines = c("webp:lossless" = "false", "webp:method" = "6")
+    )
+  output
 }
 
 # Names, without extension, of the header and social images of a page.
@@ -132,6 +164,10 @@ light_front_matter <- function(files) {
       if (paths[[key]] != path) {
         front <- light_set(front, key, paste0(light_site, paths[[key]]))
       }
+    }
+
+    if (!is.null(metadata$series) && !is.null(paths$header_image)) {
+      series_cover(paths$header_image)
     }
 
     # Social cards use social_image, or header_image without it.

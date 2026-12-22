@@ -25,6 +25,11 @@ series_page: true
       {% assign first_chapter = series_chapters | first %}
       {% assign cover = series_chapters | last %}
       {% assign cover_image = cover.header_image | default: cover.social_image %}
+      {%- comment -%} _Rmd/light_images.R crops the covers to the size of the cards. {%- endcomment %}
+      {% assign cover_name = cover_image | split: '/' | last | split: '.' | first %}
+      {% assign cover_crop = '/assets/img/cards/series/' | append: cover_name | append: '.webp' %}
+      {% assign cover_file = site.static_files | where: 'path', cover_crop | first %}
+      {% if cover_file %}{% assign cover_image = cover_crop %}{% endif %}
       <div class="sm:col-6 lg:col-4 mb-7">
         <article class="card series-card h-100">
           {% if cover_image %}
