@@ -46,9 +46,9 @@ the pulse profiles and dispersion measures of twelve pulsars".* The thesis (337
 pages) includes on pages 214 to 216 the following depictions of successive
 pulses of some pulsars:
 
-![Three stacked-line diagrams of successive pulsar signals from Harold D. Craft
-Jr.'s thesis. Peaks in each trace represent recorded
-pulses.](https://dieghernan.github.io/assets/img/misc/pulsar_trio.webp)
+<a href="https://dieghernan.github.io/assets/img/misc/pulsar_trio.webp" data-photoswipe="image">
+<img src="https://dieghernan.github.io/assets/img/misc/pulsar_trio.webp" alt="Three stacked-line diagrams of successive pulsar signals from Harold D. Craft Jr.'s thesis. Peaks in each trace represent recorded pulses.">
+</a>
 
 From "Radio Observations of the Pulse Profiles and Dispersion Measures of Twelve
 Pulsars" by Harold D. Craft, Jr. (September 1970). Original source:
@@ -61,9 +61,9 @@ band, named Joy Division. At some point in the process, Bernard Sumner (lead
 guitarist of Joy Division)[^1] found the following image in *The Cambridge
 Encyclopaedia of Astronomy* (1977 edition):
 
-![Page from The Cambridge Encyclopaedia of Astronomy with stacked signal traces
-from pulsar CP 1919, forming a central cluster of
-peaks.](https://dieghernan.github.io/assets/img/misc/cp1919-joy-division.jpg)
+<a href="https://dieghernan.github.io/assets/img/misc/cp1919-joy-division.jpg" data-photoswipe="image">
+<img src="https://dieghernan.github.io/assets/img/misc/cp1919-joy-division.jpg" alt="Page from The Cambridge Encyclopaedia of Astronomy with stacked signal traces from pulsar CP 1919, forming a central cluster of peaks.">
+</a>
 
 Saville presented a black-and-white version, producing a cover that reached
 iconic status in the '80s. This cover has been reproduced in the form of

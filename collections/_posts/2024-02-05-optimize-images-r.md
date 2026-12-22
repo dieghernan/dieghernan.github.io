@@ -158,10 +158,10 @@ parameter. Now, the optimized file (`"cyl_resmush.png"`) has a size of 762.2 kB.
 Let’s compare the results side-by-side:
 
 <div class="figure row g-0">
-<a href="https://dieghernan.github.io/assets/img/samples/cyl.png" class="sm:col-6 p-1">
+<a href="https://dieghernan.github.io/assets/img/samples/cyl.png" class="sm:col-6 p-1" data-photoswipe="image">
 <img src="https://dieghernan.github.io/assets/img/samples/cyl.png" alt="Satellite map of Castile and Leon with a translucent regional boundary overlay, before image optimization.">
 </a>
-<a href="https://dieghernan.github.io/assets/img/samples/cyl_resmush.png" class="sm:col-6 p-1">
+<a href="https://dieghernan.github.io/assets/img/samples/cyl_resmush.png" class="sm:col-6 p-1" data-photoswipe="image">
 <img src="https://dieghernan.github.io/assets/img/samples/cyl_resmush.png" alt="Satellite map of Castile and Leon with a translucent regional boundary overlay, after image optimization.">
 </a>
 <p class="caption">
@@ -219,12 +219,12 @@ knitr::kable(dm)
 | <https://dieghernan.github.io/assets/img/samples/sample_1.3mb.jpg> | sample_optimized.jpg | 1.3 Mb   | 985 Kb    | 26.63%         | OK    |   1374693 |    1008593 |
 
 <div class="figure row g-0">
-<a href="https://dieghernan.github.io/assets/img/samples/sample_1.3mb.jpg" class="sm:col-6 p-1">
+<a href="https://dieghernan.github.io/assets/img/samples/sample_1.3mb.jpg" class="sm:col-6 p-1" data-photoswipe="image">
 <img
 src="https://dieghernan.github.io/assets/img/samples/sample_1.3mb.jpg" alt="Colorful illustration of sunset over ocean waves and a beach, before image optimization.">
 </a>
 
-<a href="https://dieghernan.github.io/assets/img/samples/sample_optimized.jpg" class="sm:col-6 p-1">
+<a href="https://dieghernan.github.io/assets/img/samples/sample_optimized.jpg" class="sm:col-6 p-1" data-photoswipe="image">
 <img src="https://dieghernan.github.io/assets/img/samples/sample_optimized.jpg" alt="Colorful illustration of sunset over ocean waves and a beach, after image optimization." >
 </a>
 <p class="caption">
