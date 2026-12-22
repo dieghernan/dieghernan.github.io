@@ -1,6 +1,6 @@
 ---
 title: Bzel
-subtitle: A Pebble <i class="bi bi-sign-dead-end" aria-hidden="true"></i> project
+subtitle: A Pebble <i class="bi bi-battery" aria-hidden="true"></i> project
 excerpt: Bzel integrates the bezel into your watch face. Display minutes as digits, as a moving dot or as a fill in the bezel.
 tags:
   - discontinued

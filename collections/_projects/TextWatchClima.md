@@ -1,6 +1,6 @@
 ---
 title: TextWatch Clima
-subtitle: A Pebble <i class="bi bi-sign-dead-end" aria-hidden="true"></i> project
+subtitle: A Pebble <i class="bi bi-battery" aria-hidden="true"></i> project
 excerpt: TextWatch Clima upgrades the classic TextWatch watch face by adding a set of new capabilities.
 tags:
   - discontinued
