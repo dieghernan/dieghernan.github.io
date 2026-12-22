@@ -44,7 +44,7 @@ containing:
 
 - Country and regional codes
 - Currency, dependency status and sovereignty information
-- Names in English and Spanish as provided by [Unicode CLDR](http://cldr.unicode.org/translation/displaynames/country-names)
+- Names in English and Spanish as provided by [Unicode CLDR](https://cldr.unicode.org/translation/displaynames/countryregion-territory-names)
 - Additional information (demographics, capital, area, etc.)
 
 ### Codes included
