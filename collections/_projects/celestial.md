@@ -24,7 +24,9 @@ citation: # Matches CITATION.cff in celestial_data.
   title: Celestial Data
   container-title: Zenodo
   issued: 2023
+  genre: Data set
   doi: 10.5281/zenodo.7561601
+  url: https://dieghernan.github.io/celestial_data/
   author:
     - given: Olaf
       family: Frohn
