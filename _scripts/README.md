@@ -25,6 +25,15 @@ and tests. Run commands from the repository root.
 
 ## Other utilities
 
+- `check_image_delivery.py` checks the figure ratios and thumbnail candidates
+  in a full Jekyll build. It reports coverage and file weights, with each
+  responsive preview counted once. Install Pillow and PyYAML and run:
+
+  ```sh
+  python -m pip install Pillow PyYAML
+  python _scripts/check_image_delivery.py
+  ```
+
 - `indexnow.mjs` submits built `.html` paths to IndexNow:
 
   ```sh

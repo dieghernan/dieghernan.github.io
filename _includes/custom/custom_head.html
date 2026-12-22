@@ -5,6 +5,15 @@
 {%- endif %}
 {% if page.profile_page %}{% include custom/profile-page.html %}{% endif %}
 {% if page.series_page %}{% include custom/series-jsonld.html %}{% endif %}
+{%- assign article_image_key = page.path | split: '/' | slice: -2, 2 | join: '/' -%}
+{%- assign article_image_ratios = site.data.article_image_ratios[article_image_key] -%}
+{% if article_image_ratios %}
+    <style data-article-image-ratios="{{ article_image_key | escape }}">
+    {% for image in article_image_ratios -%}
+      .e-content img[src$={{ image[0] | jsonify }}] { aspect-ratio: auto {{ image[1] }}; }
+    {% endfor -%}
+    </style>
+{% endif %}
     <!-- start custom head snippets -->
     <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
     <link rel="indieauth-metadata" href="https://indiekey.id/.well-known/oauth-authorization-server/s/j35a2ja6eg5casc2">

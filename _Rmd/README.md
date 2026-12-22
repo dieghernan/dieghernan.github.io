@@ -21,6 +21,26 @@ From a terminal, pass the filenames to `Rscript` to select them for that run.
 | `render_devto.R` | Convert posts and projects for DEV |
 | `renderblog_v2.R` | Functions the other scripts share |
 
+Rendering a post or draft refreshes its figure proportions in
+`_data/article_image_ratios.yml`. Jekyll uses them to reserve space for
+local figures while the browser defers downloading them. To refresh the
+proportions from existing Markdown without running the Rmd or rewriting
+images, run from the repository root:
+
+```r
+source("_Rmd/article_image_ratios.R")
+update_article_image_ratios("collections/_posts/2026-12-04-never-trust-a-map.md")
+```
+
+Rendering a published post also refreshes `_data/listing_thumbnails.yml`.
+The listing cards reuse existing 800 px Series crops when they are smaller
+than the 1200 px cover. To refresh the listing independently, run:
+
+```r
+source("_Rmd/light_images.R")
+update_listing_thumbnails()
+```
+
 ## 1. Write the draft
 
 1. Create `_Rmd/my-post.Rmd`, without a date. Copy the front matter and the

@@ -19,7 +19,7 @@ social_title: "One World: R packages, maps and open-source projects"
 {: .mb-12 }
 
 <div class="blog-listing-cards">
-  {% include components/indexcards.html cacheddocs=site.posts cachedlimit=3 %}
+  {% include custom/listing-cards.html documents=site.posts limit=3 %}
 </div>
 
 <div class="text-end">
@@ -36,7 +36,7 @@ social_title: "One World: R packages, maps and open-source projects"
                           where_exp: "item", "item.collection == 'projects'" | sort: date | reverse %}
 
 <div class="blog-listing-cards">
-  {% include components/indexcards.html cacheddocs=alldocs cachedlimit=3 %}
+  {% include custom/listing-cards.html documents=alldocs limit=3 %}
 </div>
 
 <div class="text-end">

@@ -34,7 +34,7 @@ series_page: true
         <article class="card series-card h-100">
           {% if cover_image %}
             <img class="card-img-top ratio-16x9 object-fit-cover" src="{{ cover_image | relative_url | escape }}"
-              alt="{{ cover.social_image_alt | escape }}" decoding="async"{% if forloop.index > 3 %} loading="lazy"{% endif %}>
+              alt="{{ cover.social_image_alt | escape }}" decoding="async"{% if forloop.first %} fetchpriority="high"{% elsif forloop.index > 2 %} loading="lazy"{% endif %}>
           {% endif %}
           <div class="card-body">
             <div class="card-title h6 mb-3" id="{{ series_id | escape }}" role="heading" aria-level="2">{{ series_label_html }}</div>

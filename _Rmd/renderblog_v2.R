@@ -13,6 +13,21 @@
 })
 
 source(file.path(.renderblog_v2_root, "_Rmd", "light_images.R"))
+source(file.path(.renderblog_v2_root, "_Rmd", "article_image_ratios.R"))
+
+# Image cropping can leave a grayscale PNG. The WebP encoder needs RGB(A).
+read_plot_png <- function(path) {
+  pixels <- png::readPNG(path)
+  size <- dim(pixels)
+  if (length(size) == 2L) {
+    return(array(rep(pixels, 3L), c(size, 3L)))
+  }
+  if (size[3] == 2L) {
+    channels <- c(rep(pixels[,, 1], 3L), pixels[,, 2])
+    return(array(channels, c(size[1:2], 4L)))
+  }
+  pixels
+}
 
 render_blog_v2 <- function(file, draft = FALSE, root = .renderblog_v2_root) {
   root <- normalizePath(root, winslash = "/", mustWork = TRUE)
@@ -83,7 +98,7 @@ render_blog_v2 <- function(file, draft = FALSE, root = .renderblog_v2_root) {
             knitr::plot_crop(local_path)
           }
           converted <- sub("\\.png$", ".webp", local_path, ignore.case = TRUE)
-          webp::write_webp(png::readPNG(local_path), converted)
+          webp::write_webp(read_plot_png(local_path), converted)
           # Read back the result before removing the intermediate image.
           webp::read_webp(converted)
           unlink(local_path)
@@ -121,6 +136,10 @@ render_blog_v2 <- function(file, draft = FALSE, root = .renderblog_v2_root) {
   }
   # Point both files to the light cover and update its dimensions.
   light_front_matter(c(input, output))
+  update_article_image_ratios(output, root)
+  if (!draft) {
+    update_listing_thumbnails(root)
+  }
   message("Post rendered: ", output)
   invisible(output)
 }

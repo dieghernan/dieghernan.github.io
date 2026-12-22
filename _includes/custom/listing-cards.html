@@ -1,0 +1,16 @@
+{%- capture cards -%}
+  {% include components/indexcards.html cacheddocs=include.documents cachedlimit=include.limit %}
+{%- endcapture -%}
+{%- comment -%}
+  These existing 800 px center crops are lighter than their 1200 px covers.
+  Keep the original as the fallback and for larger image slots.
+{%- endcomment -%}
+{%- for cover in site.data.listing_thumbnails -%}
+  {%- assign original = cover | absolute_url | escape -%}
+  {%- assign filename = cover | split: '/' | last -%}
+  {%- assign thumbnail = filename | prepend: '/assets/img/cards/series/' | absolute_url | escape -%}
+  {%- capture source -%}src="{{ original }}" alt="" loading="lazy"{%- endcapture -%}
+  {%- capture responsive -%}{{ source }} srcset="{{ thumbnail }} 800w, {{ original }} 1200w" sizes="auto, (min-width: 576px) 9vw, 100vw"{%- endcapture -%}
+  {%- assign cards = cards | replace: source, responsive -%}
+{%- endfor -%}
+{{ cards }}

@@ -88,6 +88,83 @@ series_cover <- function(path, width = 800, height = 450, quality = 80) {
   output
 }
 
+# Index cards prefer the social cover, then fall back to the header cover.
+update_listing_thumbnails <- function(root = ".") {
+  root <- normalizePath(root, winslash = "/", mustWork = TRUE)
+  documents <- list.files(
+    file.path(root, "collections", c("_posts", "_projects")),
+    pattern = "\\.(md|markdown)$",
+    recursive = TRUE,
+    full.names = TRUE,
+    ignore.case = TRUE
+  )
+  covers <- unique(unlist(
+    lapply(documents, function(file) {
+      metadata <- rmarkdown::yaml_front_matter(file)
+      for (field in c(
+        "social_image",
+        "og_image",
+        "header_image",
+        "header_img"
+      )) {
+        value <- metadata[[field]]
+        if (
+          is.character(value) && length(value) == 1L && nzchar(trimws(value))
+        ) {
+          return(trimws(value))
+        }
+      }
+      NULL
+    }),
+    use.names = FALSE
+  ))
+  covers <- sub(
+    "^https://dieghernan\\.github\\.io(?=/)",
+    "",
+    covers,
+    perl = TRUE
+  )
+  covers <- covers[grepl("^/assets/img/[^?#]+\\.webp$", covers)]
+  originals <- file.path(root, substring(covers, 2L))
+  crops <- file.path(root, series_dir, basename(covers))
+  smaller <- which(
+    file.size(crops) > 0 & file.size(crops) < file.size(originals)
+  )
+  valid <- vapply(
+    smaller,
+    function(i) {
+      tryCatch(
+        {
+          original <- magick::image_info(magick::image_read(originals[i]))
+          crop <- magick::image_info(magick::image_read(crops[i]))
+          nrow(original) == 1L &&
+            original$width == 1200L &&
+            nrow(crop) == 1L &&
+            crop$width == 800L &&
+            crop$height == 450L
+        },
+        error = function(error) FALSE
+      )
+    },
+    logical(1)
+  )
+  thumbnails <- sort(covers[smaller[valid]], method = "radix")
+
+  registry <- file.path(root, "_data", "listing_thumbnails.yml")
+  if (
+    file.exists(registry) && identical(yaml::read_yaml(registry), thumbnails)
+  ) {
+    return(invisible(thumbnails))
+  }
+  temporary <- tempfile(tmpdir = dirname(registry))
+  on.exit(unlink(temporary), add = TRUE)
+  yaml::write_yaml(thumbnails, temporary)
+  if (!file.rename(temporary, registry)) {
+    stop("Could not update listing thumbnails: ", registry, call. = FALSE)
+  }
+  invisible(thumbnails)
+}
+
 # Names, without extension, of the header and social images of a page.
 light_covers <- function(file) {
   metadata <- rmarkdown::yaml_front_matter(file)
