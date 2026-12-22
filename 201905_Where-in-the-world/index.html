@@ -772,11 +772,11 @@ traveled to by plane.</p>
             data-failed-spoken="Unable to copy code"></script>
     <script>
   // The article layout holds its images back so the stylesheets load first.
-  // Request them now: many have no dimensions, and loading them on scroll
-  // would move the section that the table of contents jumps to.
+  // Load images without a reserved aspect ratio before they can move anchors.
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
-      image.loading = 'eager';
+      const ratio = getComputedStyle(image).aspectRatio;
+      if (!ratio || ratio === 'auto') image.loading = 'eager';
     });
   });
 </script>

@@ -178,6 +178,15 @@
     <link rel="describedby" type="text/plain" href="/llms.txt">
 
 
+    <style data-article-image-ratios="_posts/2023-12-16-bertin_dots.md">
+    .e-content img[src$="/assets/img/blog/202312_base_raster-1.webp"] { aspect-ratio: auto 2100 / 1762; }
+    .e-content img[src$="/assets/img/blog/202312_basemap-1.webp"] { aspect-ratio: auto 2100 / 2068; }
+    .e-content img[src$="/assets/img/blog/202312_finalmap-1.webp"] { aspect-ratio: auto 1870 / 2400; }
+    .e-content img[src$="/assets/img/blog/202312_finalmap_hex-1.webp"] { aspect-ratio: auto 1870 / 2400; }
+    .e-content img[src$="/assets/img/blog/202312_hexgrid_base-1.webp"] { aspect-ratio: auto 2100 / 1748; }
+    .e-content img[src$="/assets/img/misc/bertin.png"] { aspect-ratio: auto 996 / 769; }
+    </style>
+
     <!-- start custom head snippets -->
     <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
     <link rel="indieauth-metadata" href="https://indiekey.id/.well-known/oauth-authorization-server/s/j35a2ja6eg5casc2">
@@ -1126,11 +1135,11 @@ Commission, Joint Research Centre.
             data-failed-spoken="Unable to copy code"></script>
     <script>
   // The article layout holds its images back so the stylesheets load first.
-  // Request them now: many have no dimensions, and loading them on scroll
-  // would move the section that the table of contents jumps to.
+  // Load images without a reserved aspect ratio before they can move anchors.
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
-      image.loading = 'eager';
+      const ratio = getComputedStyle(image).aspectRatio;
+      if (!ratio || ratio === 'auto') image.loading = 'eager';
     });
   });
 </script>

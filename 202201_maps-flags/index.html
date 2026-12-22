@@ -174,6 +174,11 @@
     <link rel="describedby" type="text/plain" href="/llms.txt">
 
 
+    <style data-article-image-ratios="_posts/2022-01-28-maps-flags.md">
+    .e-content img[src$="/assets/img/blog/20220128_africa-1.webp"] { aspect-ratio: auto 2100 / 2100; }
+    .e-content img[src$="/assets/img/blog/20220128_flag-1.webp"] { aspect-ratio: auto 2100 / 2100; }
+    </style>
+
     <!-- start custom head snippets -->
     <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
     <link rel="indieauth-metadata" href="https://indiekey.id/.well-known/oauth-authorization-server/s/j35a2ja6eg5casc2">
@@ -770,11 +775,11 @@ We download the 1000-pixel-wide PNGs from version 1.2.10 of
             data-failed-spoken="Unable to copy code"></script>
     <script>
   // The article layout holds its images back so the stylesheets load first.
-  // Request them now: many have no dimensions, and loading them on scroll
-  // would move the section that the table of contents jumps to.
+  // Load images without a reserved aspect ratio before they can move anchors.
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
-      image.loading = 'eager';
+      const ratio = getComputedStyle(image).aspectRatio;
+      if (!ratio || ratio === 'auto') image.loading = 'eager';
     });
   });
 </script>

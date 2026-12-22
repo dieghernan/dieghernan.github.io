@@ -177,6 +177,19 @@
     <link rel="describedby" type="text/plain" href="/llms.txt">
 
 
+    <style data-article-image-ratios="_posts/2023-01-25-star-map-R.md">
+    .e-content img[src$="/assets/img/blog/20230125_celestial_map-1.webp"] { aspect-ratio: auto 1610 / 2100; }
+    .e-content img[src$="/assets/img/blog/20230125_celestial_map_cn-1.webp"] { aspect-ratio: auto 1610 / 2100; }
+    .e-content img[src$="/assets/img/blog/20230125_const-1.webp"] { aspect-ratio: auto 2100 / 1058; }
+    .e-content img[src$="/assets/img/blog/20230125_const-2.webp"] { aspect-ratio: auto 2098 / 2100; }
+    .e-content img[src$="/assets/img/blog/20230125_grat-1.webp"] { aspect-ratio: auto 2100 / 1092; }
+    .e-content img[src$="/assets/img/blog/20230125_grat-2.webp"] { aspect-ratio: auto 2100 / 2094; }
+    .e-content img[src$="/assets/img/blog/20230125_mw-1.webp"] { aspect-ratio: auto 2100 / 892; }
+    .e-content img[src$="/assets/img/blog/20230125_mw-2.webp"] { aspect-ratio: auto 2100 / 804; }
+    .e-content img[src$="/assets/img/blog/20230125_stars-1.webp"] { aspect-ratio: auto 2100 / 982; }
+    .e-content img[src$="/assets/img/blog/20230125_stars-2.webp"] { aspect-ratio: auto 2100 / 1828; }
+    </style>
+
     <!-- start custom head snippets -->
     <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
     <link rel="indieauth-metadata" href="https://indiekey.id/.well-known/oauth-authorization-server/s/j35a2ja6eg5casc2">
@@ -1529,11 +1542,11 @@ a <a href="https://www.jsdelivr.com/github">content delivery network</a>. <a hr
             data-failed-spoken="Unable to copy code"></script>
     <script>
   // The article layout holds its images back so the stylesheets load first.
-  // Request them now: many have no dimensions, and loading them on scroll
-  // would move the section that the table of contents jumps to.
+  // Load images without a reserved aspect ratio before they can move anchors.
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
-      image.loading = 'eager';
+      const ratio = getComputedStyle(image).aspectRatio;
+      if (!ratio || ratio === 'auto') image.loading = 'eager';
     });
   });
 </script>

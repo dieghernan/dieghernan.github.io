@@ -175,6 +175,14 @@
     <link rel="site.standard.document" href="at://did:plc:frgeqa77h66m6s4a67pdotgl/site.standard.document/3mzlzigfuflv2">
 
 
+    <style data-article-image-ratios="_posts/2026-11-06-postal-codes.md">
+    .e-content img[src$="/assets/img/blog/2026-11-06-postal-codes-clip-cells-1.webp"] { aspect-ratio: auto 2100 / 1716; }
+    .e-content img[src$="/assets/img/blog/2026-11-06-postal-codes-ljubljana-1.webp"] { aspect-ratio: auto 2100 / 1716; }
+    .e-content img[src$="/assets/img/blog/2026-11-06-postal-codes-slovenia-postal-codes-1.webp"] { aspect-ratio: auto 2100 / 1930; }
+    .e-content img[src$="/assets/img/blog/2026-11-06-postal-codes-voronoi-1.webp"] { aspect-ratio: auto 1954 / 2100; }
+    .e-content img[src$="/assets/img/blog/2026-11-06-postal-codes-voronoi-toy-example-1.webp"] { aspect-ratio: auto 1360 / 1500; }
+    </style>
+
     <!-- start custom head snippets -->
     <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
     <link rel="indieauth-metadata" href="https://indiekey.id/.well-known/oauth-authorization-server/s/j35a2ja6eg5casc2">
@@ -1410,11 +1418,11 @@ de España con SIG y datos abiertos. <em>Nosolosig</em>.
             data-failed-spoken="Unable to copy code"></script>
     <script>
   // The article layout holds its images back so the stylesheets load first.
-  // Request them now: many have no dimensions, and loading them on scroll
-  // would move the section that the table of contents jumps to.
+  // Load images without a reserved aspect ratio before they can move anchors.
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
-      image.loading = 'eager';
+      const ratio = getComputedStyle(image).aspectRatio;
+      if (!ratio || ratio === 'auto') image.loading = 'eager';
     });
   });
 </script>

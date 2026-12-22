@@ -161,6 +161,21 @@
     <link rel="describedby" type="text/plain" href="/llms.txt">
 
 
+    <style data-article-image-ratios="_posts/2022-05-01-Unknown-pleasures-R.md">
+    .e-content img[src$="/assets/img/blog/20220501_andalucia_colors-1.webp"] { aspect-ratio: auto 2100 / 1260; }
+    .e-content img[src$="/assets/img/blog/20220501_andalucia_combine-1.webp"] { aspect-ratio: auto 2100 / 1260; }
+    .e-content img[src$="/assets/img/blog/20220501_andalucia_dem-1.webp"] { aspect-ratio: auto 2100 / 1098; }
+    .e-content img[src$="/assets/img/blog/20220501_andalucia_dem_agg-1.webp"] { aspect-ratio: auto 2100 / 1100; }
+    .e-content img[src$="/assets/img/blog/20220501_andalucia_frame-1.webp"] { aspect-ratio: auto 2100 / 1266; }
+    .e-content img[src$="/assets/img/blog/20220501_andalucia_joyplot-1.webp"] { aspect-ratio: auto 2100 / 1260; }
+    .e-content img[src$="/assets/img/blog/20220501_andalucia_landonly-1.webp"] { aspect-ratio: auto 2100 / 1260; }
+    .e-content img[src$="/assets/img/blog/20220501_andalucia_ridges-1.webp"] { aspect-ratio: auto 2100 / 1286; }
+    .e-content img[src$="/assets/img/blog/20220501_andalucia_ridges_dens-1.webp"] { aspect-ratio: auto 2100 / 1260; }
+    .e-content img[src$="/assets/img/misc/cp1919-joy-division.jpg"] { aspect-ratio: auto 600 / 492; }
+    .e-content img[src$="/assets/img/misc/pulsar_trio.webp"] { aspect-ratio: auto 600 / 296; }
+    .e-content img[src$="/assets/img/misc/unknown_pleasures-cover.jpg"] { aspect-ratio: auto 800 / 540; }
+    </style>
+
     <!-- start custom head snippets -->
     <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
     <link rel="indieauth-metadata" href="https://indiekey.id/.well-known/oauth-authorization-server/s/j35a2ja6eg5casc2">
@@ -1146,11 +1161,11 @@ Prentice-Hall of Canada.</li>
             data-failed-spoken="Unable to copy code"></script>
     <script>
   // The article layout holds its images back so the stylesheets load first.
-  // Request them now: many have no dimensions, and loading them on scroll
-  // would move the section that the table of contents jumps to.
+  // Load images without a reserved aspect ratio before they can move anchors.
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
-      image.loading = 'eager';
+      const ratio = getComputedStyle(image).aspectRatio;
+      if (!ratio || ratio === 'auto') image.loading = 'eager';
     });
   });
 </script>

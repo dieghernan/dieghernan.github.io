@@ -163,6 +163,14 @@
     <link rel="describedby" type="text/plain" href="/llms.txt">
 
 
+    <style data-article-image-ratios="_posts/2026-02-12-geobounds.md">
+    .e-content img[src$="/assets/img/blog/202602-adm0-1.webp"] { aspect-ratio: auto 2100 / 964; }
+    .e-content img[src$="/assets/img/blog/202602-all-levs-1.webp"] { aspect-ratio: auto 2100 / 1040; }
+    .e-content img[src$="/assets/img/blog/202602-cgaz-1.webp"] { aspect-ratio: auto 2100 / 1768; }
+    .e-content img[src$="/assets/img/blog/202602-overlaps-1.webp"] { aspect-ratio: auto 2100 / 1766; }
+    .e-content img[src$="/assets/img/blog/202602-simpl-1.webp"] { aspect-ratio: auto 2100 / 1332; }
+    </style>
+
     <!-- start custom head snippets -->
     <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
     <link rel="indieauth-metadata" href="https://indiekey.id/.well-known/oauth-authorization-server/s/j35a2ja6eg5casc2">
@@ -905,11 +913,11 @@ this package will help you in your GIS journey.</p>
             data-failed-spoken="Unable to copy code"></script>
     <script>
   // The article layout holds its images back so the stylesheets load first.
-  // Request them now: many have no dimensions, and loading them on scroll
-  // would move the section that the table of contents jumps to.
+  // Load images without a reserved aspect ratio before they can move anchors.
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
-      image.loading = 'eager';
+      const ratio = getComputedStyle(image).aspectRatio;
+      if (!ratio || ratio === 'auto') image.loading = 'eager';
     });
   });
 </script>
