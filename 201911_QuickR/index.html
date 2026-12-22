@@ -173,7 +173,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100..700&amp;family=Inter:wght@100..900&amp;family=Inter+Tight:wght@100..900&amp;display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
     <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/assets/css/main.css">
     <link rel="stylesheet" href="https://dieghernan.github.io/assets/css/custom.css">
@@ -356,7 +355,7 @@
               </ol>
             </nav>
             <p class="chulapa-page-date mb-0">
-              <time datetime="2019-11-07T00:00:00+01:00">2019-11-07</time>
+              <time datetime="2019-11-07T00:00:00+01:00">07 Nov 2019</time>
             </p>
           </div>
           <div class="col-auto lg:col-3 d-flex flex-wrap justify-content-end align-self-start gap-3 fs-lg chulapa-share-links">
@@ -388,14 +387,58 @@
           </aside>
           <article class="lg:col-8 py-5">
             <div class="e-content">
-              <p>How to place an inset map in <strong>R</strong>? There are many solutions out there using
+              <!-- chulapa-search-skip -->
+<div class="chulapa-series-indices chulapa-series-columns-2 bg-1 rounded-5 p-4 small mb-5">
+  <div class="chulapa-series">
+    <p class="fw-bold mb-0">Inset maps with R</p>
+    <p class="mb-0">Issue 1 of 2</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="1" max="2" aria-label="Inset maps with R progress, Issue 1 of 2">1 of 2</progress>
+      <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="Inset maps with R previous and next">
+        <a class="btn-outline btn-sm chulapa-series-link disabled" role="link" aria-disabled="true"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous</a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/202203_insetmaps/" title="Insets with ggplot2 and tmap - and mapsf!">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Insets with ggplot2 and tmap - and mapsf!</span></a>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>Issues<span class="visually-hidden">: Inset maps with R</span></summary>
+      <nav aria-label="Inset maps with R">
+        <ol class="mb-0 ps-6">
+        <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Quick <strong>R</strong>: Inset maps <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/202203_insetmaps/">Insets with <strong>ggplot2</strong> and <strong>tmap</strong> - and <strong>mapsf</strong>!</a></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+  <div class="chulapa-series">
+    <p class="fw-bold mb-0">Quick R</p>
+    <p class="mb-0">Issue 2 of 3</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="2" max="3" aria-label="Quick R progress, Issue 2 of 3">2 of 3</progress>
+      <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="Quick R previous and next">
+        <a class="btn-outline btn-sm chulapa-series-link" href="/201905_Cast-to-subsegments/" title="Cast a line to subsegments in R"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Cast a line to subsegments in R</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/202002_Brexit/" title="We’ll miss you, UK">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: We’ll miss you, UK</span></a>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>Issues<span class="visually-hidden">: Quick R</span></summary>
+      <nav aria-label="Quick R">
+        <ol class="mb-0 ps-6">
+        <li><a class="chulapa-series-item text-decoration-none" href="/201905_Cast-to-subsegments/">Cast a line to subsegments in <strong>R</strong></a></li>
+        <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Quick <strong>R</strong>: Inset maps <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/202002_Brexit/">We’ll miss you, UK</a></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+<!-- /chulapa-search-skip --><p>How to place an inset map in <strong>R</strong>? There are many solutions out there using
 the <strong>ggplot2</strong> package (see <a href="https://www.r-spatial.org/r/2018/10/25/ggplot2-sf-3.html">Drawing beautiful maps programmatically with
 <strong>R</strong>, <strong>sf</strong> and <strong>ggplot2</strong></a>
 by Mel Moreno and Mathieu Basille). However, I like the old reliable <code class="language-plaintext highlighter-rouge">plot</code>
 function, so the question is: is there another way?</p>
 
-<p>There is. I found inspiration
-<a href="https://www.datacamp.com/doc/r/combining-plots">here</a> and I just applied it
+<p>There is. I found inspiration in <a href="https://www.datacamp.com/doc/r/combining-plots">DataCamp’s guide to combining
+plots</a> and I just applied it
 to a map.</p>
 
 <h2 id="required-r-packages" aria-label="Required R packages">Required <strong>R</strong> packages<a href="#required-r-packages" class="chulapa-heading-anchor" title="Permalink to Required R packages"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Required R packages</span></a></h2>
@@ -721,7 +764,7 @@ programmatically with R, sf and ggplot2 — Part 3: Layouts. <em>r-spatial</em>.
                     <p class="card-text small mb-0">A map on a map</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2022-03-03T00:00:00+01:00">2022-03-03</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2022-03-03T00:00:00+01:00">03 Mar 2022</time> <data value="2026-11-26T00:00:00+01:00"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span></data>
                   </div>
                 </div>
               </li>
@@ -732,7 +775,7 @@ programmatically with R, sf and ggplot2 — Part 3: Layouts. <em>r-spatial</em>.
                     <p class="card-text small mb-0">Vignette of the <strong>CountryCodes</strong> project</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-04-27T00:00:00+02:00">2019-04-27</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-04-27T00:00:00+02:00">27 Apr 2019</time>
                   </div>
                 </div>
               </li>
@@ -743,7 +786,7 @@ programmatically with R, sf and ggplot2 — Part 3: Layouts. <em>r-spatial</em>.
                     <p class="card-text small mb-0">All of them are dirty liars.</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-12-04T00:00:00+01:00">2026-12-04</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-12-04T00:00:00+01:00">04 Dec 2026</time>
                   </div>
                 </div>
               </li>
@@ -754,7 +797,7 @@ programmatically with R, sf and ggplot2 — Part 3: Layouts. <em>r-spatial</em>.
                     <p class="card-text small mb-0">From postal points to areas using Voronoi polygons</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-11-06T00:00:00+01:00">2026-11-06</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-11-06T00:00:00+01:00">06 Nov 2026</time>
                   </div>
                 </div>
               </li>
@@ -765,7 +808,7 @@ programmatically with R, sf and ggplot2 — Part 3: Layouts. <em>r-spatial</em>.
                     <p class="card-text small mb-0">Do you know the interrupted Goode homolosine projection?</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-10-24T00:00:00+02:00">2026-10-24</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-10-24T00:00:00+02:00">24 Oct 2026</time>
                   </div>
                 </div>
               </li>
@@ -776,7 +819,7 @@ programmatically with R, sf and ggplot2 — Part 3: Layouts. <em>r-spatial</em>.
                     <p class="card-text small mb-0">Easy access to administrative boundaries from geoBoundaries</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-02-12T00:00:00+01:00">2026-02-12</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-02-12T00:00:00+01:00">12 Feb 2026</time> <data value="2026-11-14T00:00:00+01:00"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span></data>
                   </div>
                 </div>
               </li>
@@ -812,7 +855,7 @@ programmatically with R, sf and ggplot2 — Part 3: Layouts. <em>r-spatial</em>.
       <div class="lg:container d-flex flex-column gap-5 text-center">
         <nav aria-label="Footer links">
           <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-8 mb-0">
-            <li><a class="d-flex" href="https://dieghernan.github.io/atom.xml" title="RSS" aria-label="RSS"><i class="bi bi-rss fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://dieghernan.github.io/subscribe/" title="Subscribe" aria-label="Subscribe"><i class="bi bi-rss fs-xl" aria-hidden="true"></i></a></li>
             <li><a class="d-flex" href="https://github.com/dieghernan" title="GitHub" aria-label="GitHub"><i class="bi bi-github fs-xl" aria-hidden="true"></i></a></li>
             <li><a class="d-flex" href="https://www.r-bloggers.com/" title="R-bloggers" aria-label="R-bloggers"><i class="icon-r-bloggers fs-xl" aria-hidden="true"></i></a></li>
             <li><a class="d-flex" href="https://oneworldwithr.substack.com/" title="Substack" aria-label="Substack"><i class="bi bi-substack fs-xl" aria-hidden="true"></i></a></li>

@@ -168,7 +168,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100..700&amp;family=Inter:wght@100..900&amp;family=Inter+Tight:wght@100..900&amp;display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
     <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/assets/css/main.css">
     <link rel="stylesheet" href="https://dieghernan.github.io/assets/css/custom.css">
@@ -369,9 +368,8 @@
               </ol>
             </nav>
             <p class="chulapa-page-date mb-0">
-              <time datetime="2026-10-25T00:00:00+02:00">2026-10-25</time>
-              <i class="bi bi-arrow-repeat" aria-hidden="true"></i><br>
-              <s class="fw-light"><time datetime="2022-10-17T00:00:00+02:00">2022-10-17</time></s>
+              <span class="visually-hidden">published </span><time class="fg-2" datetime="2022-10-17T00:00:00+02:00">17 Oct 2022</time><br>
+              <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i><span class="visually-hidden">updated </span><time datetime="2026-10-25T00:00:00+02:00">25 Oct 2026</time>
             </p>
           </div>
           <div class="col-auto lg:col-3 d-flex flex-wrap justify-content-end align-self-start gap-3 fs-lg chulapa-share-links">
@@ -403,7 +401,30 @@
           </aside>
           <article class="lg:col-8 py-5">
             <div class="e-content">
-              <div role="note" aria-label="Note" class="callout-note">
+              <!-- chulapa-search-skip -->
+<div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
+  <div class="chulapa-series">
+    <p class="fw-bold mb-0">Hillshading with tidyterra</p>
+    <p class="mb-0">Issue 1 of 2</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="1" max="2" aria-label="Hillshading with tidyterra progress, Issue 1 of 2">1 of 2</progress>
+      <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="Hillshading with tidyterra previous and next">
+        <a class="btn-outline btn-sm chulapa-series-link disabled" role="link" aria-disabled="true"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous</a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/202212_tidyterra-hillshade-2/" title="Hillshade, colors and marginal plots with tidyterra (II)">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Hillshade, colors and marginal plots with tidyterra (II)</span></a>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>Issues<span class="visually-hidden">: Hillshading with tidyterra</span></summary>
+      <nav aria-label="Hillshading with tidyterra">
+        <ol class="mb-0 ps-6">
+        <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Hillshade, colors and marginal plots with <strong>tidyterra</strong> (I) <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/202212_tidyterra-hillshade-2/">Hillshade, colors and marginal plots with <strong>tidyterra</strong> (II)</a></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+<!-- /chulapa-search-skip --><div role="note" aria-label="Note" class="callout-note">
   <p><strong>Updated on October 25, 2026:</strong> This post now uses <strong>ggblend</strong> to combine
 hillshade and elevation colors with a multiply blend, following <a href="https://barney.fly.dev/2026/01/27/ggplot2-blending-adventure/">Barney Harris’s
 blending
@@ -416,16 +437,16 @@ effects</a>.</p>
 <p><em>This is the first post of a series of two, showing how to overlay a SpatRaster
 on top of a hillshade background. The next post shows how to add marginal plots
 including information about the values of the raster by longitude and latitude.
-See the second post
-<a href="https://dieghernan.github.io/202212_tidyterra-hillshade-2/">here</a>.</em></p>
+See <a href="https://dieghernan.github.io/202212_tidyterra-hillshade-2/">the second post of the
+series</a>.</em></p>
 
 <p>Using shadow effects on relief maps is a very common technique that helps
 produce informative yet beautiful maps. If you are interested in this topic and
 you work with <strong>R</strong>, you have probably seen this map:</p>
 
-<p><img src="https://timogrossenbacher.ch/content/images/size/w2000/2023/07/bm-thematic-bivariate-map-with-legend-1-2.png" alt="Map of Swiss municipalities over shaded relief. A nine-color legend combines
-average income and income inequality, measured by the Gini
-coefficient." /></p>
+<p><a href="https://timogrossenbacher.ch/content/images/size/w2000/2023/07/bm-thematic-bivariate-map-with-legend-1-2.png" data-photoswipe="image">
+<img src="https://timogrossenbacher.ch/content/images/size/w2000/2023/07/bm-thematic-bivariate-map-with-legend-1-2.png" alt="Map of Swiss municipalities over shaded relief. A nine-color legend combines average income and income inequality, measured by the Gini coefficient." />
+</a></p>
 
 <p>The production of this map by <a href="https://timogrossenbacher.ch/bivariate-maps-with-ggplot2-and-sf/">Timo
 Grossenbacher</a>
@@ -549,8 +570,8 @@ to convert the object to <code class="language-plaintext highlighter-rouge">Spat
 
 <h2 id="hillshading" aria-label="Hillshading">Hillshading<a href="#hillshading" class="chulapa-heading-anchor" title="Permalink to Hillshading"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Hillshading</span></a></h2>
 
-<p>The next step is to calculate the hillshade. Royé has a very detailed discussion
-<a href="https://dominicroye.github.io/blog/hillshade-effect/#calculate-the-hillshade">here</a>,
+<p>The next step is to calculate the hillshade. Royé has a <a href="https://dominicroye.github.io/blog/hillshade-effect/#calculate-the-hillshade">very detailed
+discussion of the calculation</a>,
 so I would not go into details. Basically what we want to create is a layer that
 approximates the potential “texture” of the surface based on the elevation and
 the sun’s position. This is straightforward with the <code class="language-plaintext highlighter-rouge">terra::terrain()</code> and
@@ -762,8 +783,8 @@ extra touch rounding up and down the range of values to the nearest 500.</p>
 
 <p>I finally selected for my plot the <code class="language-plaintext highlighter-rouge">"dem_poster"</code> palette, but this is
 completely a personal choice. You should select the palette you feel more
-comfortable with. See the full range of color palettes provided by <strong>tidyterra</strong>
-<a href="https://dieghernan.github.io/tidyterra/articles/palettes.html">here</a>.</p>
+comfortable with. See the <a href="https://dieghernan.github.io/tidyterra/articles/palettes.html">full range of color palettes provided by
+<strong>tidyterra</strong></a>.</p>
 
 <h2 id="final-plot" aria-label="Final plot">Final plot<a href="#final-plot" class="chulapa-heading-anchor" title="Permalink to Final plot"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Final plot</span></a></h2>
 
@@ -1049,7 +1070,7 @@ cross-blended hypsometric tints. <em>Cartographic Perspectives</em>, (69), 31–
                     <p class="card-text small mb-0">The rain in Spain does not stay mainly in the plain</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2022-12-12T00:00:00+01:00">2022-12-12</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2022-12-12T00:00:00+01:00">12 Dec 2022</time> <data value="2026-10-25T00:00:00+02:00"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span></data>
                   </div>
                 </div>
               </li>
@@ -1060,7 +1081,7 @@ cross-blended hypsometric tints. <em>Cartographic Perspectives</em>, (69), 31–
                     <p class="card-text small mb-0">Easily work with and plot SpatRasters</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2022-05-25T00:00:00+02:00">2022-05-25</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2022-05-25T00:00:00+02:00">25 May 2022</time>
                   </div>
                 </div>
               </li>
@@ -1071,7 +1092,7 @@ cross-blended hypsometric tints. <em>Cartographic Perspectives</em>, (69), 31–
                     <p class="card-text small mb-0">Bertin’s dot density maps with <strong>R</strong> and GHSL</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2023-12-16T00:00:00+01:00">2023-12-16</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2023-12-16T00:00:00+01:00">16 Dec 2023</time>
                   </div>
                 </div>
               </li>
@@ -1082,7 +1103,7 @@ cross-blended hypsometric tints. <em>Cartographic Perspectives</em>, (69), 31–
                     <p class="card-text small mb-0">Joyplot elevation maps with <strong>ggridges</strong> and <strong>terra</strong></p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2022-05-01T00:00:00+02:00">2022-05-01</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2022-05-01T00:00:00+02:00">01 May 2022</time> <data value="2026-11-24T00:00:00+01:00"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span></data>
                   </div>
                 </div>
               </li>
@@ -1093,7 +1114,7 @@ cross-blended hypsometric tints. <em>Cartographic Perspectives</em>, (69), 31–
                     <p class="card-text small mb-0">All of them are dirty liars.</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-12-04T00:00:00+01:00">2026-12-04</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-12-04T00:00:00+01:00">04 Dec 2026</time>
                   </div>
                 </div>
               </li>
@@ -1104,7 +1125,7 @@ cross-blended hypsometric tints. <em>Cartographic Perspectives</em>, (69), 31–
                     <p class="card-text small mb-0">From postal points to areas using Voronoi polygons</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-11-06T00:00:00+01:00">2026-11-06</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-11-06T00:00:00+01:00">06 Nov 2026</time>
                   </div>
                 </div>
               </li>
@@ -1140,7 +1161,7 @@ cross-blended hypsometric tints. <em>Cartographic Perspectives</em>, (69), 31–
       <div class="lg:container d-flex flex-column gap-5 text-center">
         <nav aria-label="Footer links">
           <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-8 mb-0">
-            <li><a class="d-flex" href="https://dieghernan.github.io/atom.xml" title="RSS" aria-label="RSS"><i class="bi bi-rss fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://dieghernan.github.io/subscribe/" title="Subscribe" aria-label="Subscribe"><i class="bi bi-rss fs-xl" aria-hidden="true"></i></a></li>
             <li><a class="d-flex" href="https://github.com/dieghernan" title="GitHub" aria-label="GitHub"><i class="bi bi-github fs-xl" aria-hidden="true"></i></a></li>
             <li><a class="d-flex" href="https://www.r-bloggers.com/" title="R-bloggers" aria-label="R-bloggers"><i class="icon-r-bloggers fs-xl" aria-hidden="true"></i></a></li>
             <li><a class="d-flex" href="https://oneworldwithr.substack.com/" title="Substack" aria-label="Substack"><i class="bi bi-substack fs-xl" aria-hidden="true"></i></a></li>
