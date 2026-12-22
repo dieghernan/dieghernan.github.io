@@ -2,10 +2,16 @@
 
 Posts with **R** code are written here as `.Rmd` files. The scripts render
 each one to Markdown in `collections/` and its figures to WebP in
-`assets/img/`. Edit the `.Rmd`, not the generated Markdown.
+`assets/img/`. Write new posts in the `.Rmd` and keep it in sync with the
+generated Markdown. When reconciling editorial differences in a published
+post, use the published Markdown as the source of truth. If rendering is
+out of scope, synchronize safe editorial changes directly in both files.
 
 Run every command from the repository root. In RStudio or Positron, use
-`source()` with the same script instead of `Rscript`.
+`source()` from an R session started without trailing command-line arguments.
+The draft and post scripts then use the file lists at the top of each script.
+Set the relevant list to the files you want to render before sourcing it.
+From a terminal, pass the filenames to `Rscript` to select them for that run.
 
 | Script | Use |
 | --- | --- |
@@ -27,16 +33,35 @@ Run every command from the repository root. In RStudio or Positron, use
 3. Fill in `excerpt`, `description`, `tags` and `social_image_alt`. To join a
    series, add its `id` and `order`. The series are in `_config.yml`.
 
+Use the [`site-editor` agent](../.github/agents/site-editor.agent.md) with the
+[`site-style` skill](../.github/skills/site-style/SKILL.md) when writing or
+reviewing a post. The [editorial and publication guide](../.github/skills/site-style/references/publication.md)
+covers figure alt text, chunk options and APA 7 references.
+
 ## 2. Render and preview it
+
+Set the `drafts` list in `recreate_drafts.R` to include `my-post.Rmd`, then run:
+
+```r
+source("_Rmd/recreate_drafts.R")
+```
+
+Or render that file from a terminal:
 
 ```sh
 Rscript _Rmd/recreate_drafts.R my-post.Rmd
+```
+
+Start the preview server from a terminal:
+
+```sh
 bundle exec jekyll serve --drafts
 ```
 
-The script also formats the code, makes the light copy of the cover and
-updates its dimensions. GitHub Pages leaves drafts out, but the Netlify
-previews include them.
+The render script formats the R code with **styler**, makes the light copy
+of the cover and updates its dimensions. To format an Rmd on its own, use
+`styler::style_file()`. GitHub Pages excludes drafts. Netlify builds include
+them.
 
 ## 3. Turn it into a post
 
@@ -51,7 +76,14 @@ previews include them.
    - Change the image paths from `assets/img/drafts/my-post-` to
      `assets/img/blog/2027-01-15-my-post-`.
    - Add the `r_bloggers` tag if the post should reach R-bloggers.
-3. Render it:
+3. Set the `posts` list in `recreate_all.R` to include
+   `2027-01-15-my-post.Rmd`, then run:
+
+   ```r
+   source("_Rmd/recreate_all.R")
+   ```
+
+   Or render that file from a terminal:
 
    ```sh
    Rscript _Rmd/recreate_all.R 2027-01-15-my-post.Rmd
@@ -78,10 +110,11 @@ Webmentions.
 
 ## 6. Share it
 
-1. For DEV, run `Rscript _Rmd/render_devto.R`. It converts every post and
+1. For DEV, run `source("_Rmd/render_devto.R")` or
+   `Rscript _Rmd/render_devto.R`. It converts every post and
    project, so commit only the new file in `_experiments/devto/` and discard
    the other changes.
-2. When the copies on R-bloggers, Substack and DEV are live, add their URLs
+2. As copies on R-bloggers, Substack or DEV go live, add their public permalinks
    under `syndication` in both the `.Rmd` and the Markdown, and push again.
 
 ## Light images
@@ -92,7 +125,17 @@ The header and the listing cards show copies of up to 1200 pixels from
 wider than 1200 pixels or larger than 60 kB, points the front matter to it and
 refreshes it on later renders.
 
+Posts in a series also get a cover cropped to 16:9 in `assets/img/cards/series/`
+for the Series page. Commit it with the other images.
+
 For a page without an `.Rmd`, such as a project, run:
+
+```r
+source("_Rmd/light_images.R")
+light_front_matter("collections/_projects/my-project.md")
+```
+
+Or run it from a terminal:
 
 ```sh
 Rscript _Rmd/light_images.R collections/_projects/my-project.md
