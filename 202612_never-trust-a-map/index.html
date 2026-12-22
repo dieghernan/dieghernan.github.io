@@ -162,7 +162,6 @@
           integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
           integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
-    <script defer src="https://kit.fontawesome.com/afe0d1dec9.js" crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100..700&amp;family=Inter:wght@100..900&amp;family=Inter+Tight:wght@100..900&amp;display=swap">
@@ -373,7 +372,7 @@
                   <li><a class="u-url" href="https://fosstodon.org/@dhernangomez" title="My Mastodon" aria-label="My Mastodon"><i class="bi bi-mastodon" aria-hidden="true"></i></a></li>
                   <li><a class="u-url" href="https://bsky.app/profile/dieghernan.bsky.social" title="My Bluesky" aria-label="My Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a></li>
                   <li><a class="u-url" href="https://github.com/dieghernan" title="My GitHub" aria-label="My GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
-                  <li><a class="u-url" href="https://orcid.org/0000-0001-8457-4658" title="My Orcid" aria-label="My Orcid"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a></li>
+                  <li><a class="u-url" href="https://orcid.org/0000-0001-8457-4658" title="My ORCID (unauthenticated)" aria-label="My ORCID (unauthenticated)"><i class="icon-orcid" aria-hidden="true"></i></a></li>
                 </ul>
               </div>
             </div>
@@ -477,7 +476,7 @@ remaining circles when we change the projection.</p>
 
 <p>If the circles are still circles, where’s the lie?</p>
 
-<p><img src="https://dieghernan.github.io/assets/img/blog/2026-12-04-never-trust-a-map-web-mercator-1.webp" alt="Web Mercator world map with red circles that grow from the equator toward the top and bottom of the map." width="100%" /></p>
+<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/2026-12-04-never-trust-a-map-web-mercator-1.webp" alt="Web Mercator world map with red circles that grow from the equator toward the top and bottom of the map." width="100%" /></p>
 
 <p>Web Mercator comes close to the classic <strong>conformal</strong> pattern. Compare the
 middle row with the rows above and below. The circles stay roughly round, but
@@ -489,7 +488,7 @@ looking so big.</p>
 <p>Equal Earth is an <strong>equal-area</strong> projection. What happens to the circles when we
 preserve area?</p>
 
-<p><img src="https://dieghernan.github.io/assets/img/blog/2026-12-04-never-trust-a-map-equal-earth-1.webp" alt="Equal Earth world map with red ellipses of roughly equal area that become flatter toward high latitudes." width="100%" /></p>
+<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/2026-12-04-never-trust-a-map-equal-earth-1.webp" alt="Equal Earth world map with red ellipses of roughly equal area that become flatter toward high latitudes." width="100%" /></p>
 
 <p>The shapes give the game away. The circles flatten toward the top and bottom,
 but their areas stay roughly the same.</p>
@@ -499,7 +498,7 @@ but their areas stay roughly the same.</p>
 <p>Winkel Tripel is a <strong>compromise</strong> projection. What happens when we let both
 shape and area change?</p>
 
-<p><img src="https://dieghernan.github.io/assets/img/blog/2026-12-04-never-trust-a-map-winkel-tripel-1.webp" alt="Winkel Tripel world map with red indicatrices that vary in size and become more elongated away from the center." width="100%" /></p>
+<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/2026-12-04-never-trust-a-map-winkel-tripel-1.webp" alt="Winkel Tripel world map with red indicatrices that vary in size and become more elongated away from the center." width="100%" /></p>
 
 <p>Follow the second row from the top, east across Russia, and watch the ellipses
 stretch and tilt. Then compare them with the equatorial row to see how their
@@ -521,7 +520,7 @@ such as Lambert Conformal Conic, are designed for particular regions. Their
 distortions become more pronounced when you map a much larger area.</p>
 </div>
 
-<p><img src="https://dieghernan.github.io/assets/img/blog/2026-12-04-never-trust-a-map-projection-gallery-1.webp" alt="Twelve world maps in a four-row, three-column grid. Red indicatrices stay nearly round and grow toward the poles in Web Mercator. In Gall-Peters below it, they stretch vertically near the equator and flatten at high latitudes. Lambert Conformal Conic has a fan-shaped outline, with circular indicatrices that grow larger toward the outer edges of the map. Bonne has a heart-shaped outline with sheared ellipses near its edges. Goode homolosine splits the world into lobes. The two perspective views show a globe centered over North Africa, where the circles flatten toward the rim." width="100%" /></p>
+<p><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/2026-12-04-never-trust-a-map-projection-gallery-1.webp" alt="Twelve world maps in a four-row, three-column grid. Red indicatrices stay nearly round and grow toward the poles in Web Mercator. In Gall-Peters below it, they stretch vertically near the equator and flatten at high latitudes. Lambert Conformal Conic has a fan-shaped outline, with circular indicatrices that grow larger toward the outer edges of the map. Bonne has a heart-shaped outline with sheared ellipses near its edges. Goode homolosine splits the world into lobes. The two perspective views show a globe centered over North Africa, where the circles flatten toward the rim." width="100%" /></p>
 
 <p>The outlines can fool you, too. Compare the two rectangles in the first column.
 In Web Mercator, the circles stay roughly round and grow toward the poles. In
@@ -888,7 +887,7 @@ over it.</p>
 </span><span class="n">draw_map</span><span class="p">(</span><span class="s2">"Goode homolosine"</span><span class="p">,</span><span class="w"> </span><span class="n">tile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">world_tile</span><span class="p">)</span><span class="w">
 </span></code></pre></div>  </div>
 
-  <figure class="chulapa-figure"><img src="https://dieghernan.github.io/assets/img/blog/2026-12-04-never-trust-a-map-goode-imagery-1.webp" alt="Goode homolosine world map with satellite imagery and a grid of red indicatrices. The ellipses are rounder near the center and flatten toward the poles." width="100%" /><figcaption class="caption">Imagery from Esri World Imagery. Source: Esri, Vantor, Earthstar Geographics and
+  <figure class="chulapa-figure"><img loading="lazy" src="https://dieghernan.github.io/assets/img/blog/2026-12-04-never-trust-a-map-goode-imagery-1.webp" alt="Goode homolosine world map with satellite imagery and a grid of red indicatrices. The ellipses are rounder near the center and flatten toward the poles." width="100%" /><figcaption class="caption">Imagery from Esri World Imagery. Source: Esri, Vantor, Earthstar Geographics and
 the GIS User Community.</figcaption></figure>
 
 </details>
@@ -1007,7 +1006,7 @@ projections des cartes géographiques</em>. Gauthier-Villars.
             <aside class="mt-12 mb-5 py-7 px-5 text-center border-top" aria-label="Support my work">
   <p class="mb-5">Find my maps and R projects useful? You can support my open-source work.</p>
   <a class="btn btn-lg btn-solid theme-primary text-wrap" href="https://ko-fi.com/K3K43H86Z" target="_blank" rel="noopener noreferrer">
-    <i class="fa-brands fa-ko-fi me-3" aria-hidden="true"></i>Support my work on Ko-fi<span class="visually-hidden"> (opens in a new tab)</span>
+    <i class="icon-ko-fi me-3" aria-hidden="true"></i>Support my work on Ko-fi<span class="visually-hidden"> (opens in a new tab)</span>
   </a>
 </aside>
 
@@ -1220,7 +1219,7 @@ projections des cartes géographiques</em>. Gauthier-Villars.
             <li><a class="d-flex" href="https://github.com/dieghernan" title="GitHub" aria-label="GitHub"><i class="bi bi-github fs-xl" aria-hidden="true"></i></a></li>
             <li><a class="d-flex" href="https://www.r-bloggers.com/" title="R-bloggers" aria-label="R-bloggers"><i class="icon-r-bloggers fs-xl" aria-hidden="true"></i></a></li>
             <li><a class="d-flex" href="https://oneworldwithr.substack.com/" title="Substack" aria-label="Substack"><i class="bi bi-substack fs-xl" aria-hidden="true"></i></a></li>
-            <li><a class="d-flex" href="https://dev.to/dieghernan/" title="Dev-to" aria-label="Dev-to"><i class="fa-brands fa-dev fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://dev.to/dieghernan/" title="Dev-to" aria-label="Dev-to"><i class="icon-dev fs-xl" aria-hidden="true"></i></a></li>
           </ul>
         </nav>
         <div class="d-flex flex-column gap-3">
@@ -1246,5 +1245,15 @@ projections des cartes géographiques</em>. Gauthier-Villars.
             data-copied-spoken="Code copied to clipboard"
             data-failed="Unable to copy"
             data-failed-spoken="Unable to copy code"></script>
+    <script>
+  // The article layout holds its images back so the stylesheets load first.
+  // Request them now: many have no dimensions, and loading them on scroll
+  // would move the section that the table of contents jumps to.
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
+      image.loading = 'eager';
+    });
+  });
+</script>
   </body>
 </html>

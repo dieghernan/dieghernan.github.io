@@ -188,7 +188,6 @@
           integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
           integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
-    <script defer src="https://kit.fontawesome.com/afe0d1dec9.js" crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100..700&amp;family=Inter:wght@100..900&amp;family=Inter+Tight:wght@100..900&amp;display=swap">
@@ -401,7 +400,7 @@
                   <li><a class="u-url" href="https://fosstodon.org/@dhernangomez" title="My Mastodon" aria-label="My Mastodon"><i class="bi bi-mastodon" aria-hidden="true"></i></a></li>
                   <li><a class="u-url" href="https://bsky.app/profile/dieghernan.bsky.social" title="My Bluesky" aria-label="My Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a></li>
                   <li><a class="u-url" href="https://github.com/dieghernan" title="My GitHub" aria-label="My GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
-                  <li><a class="u-url" href="https://orcid.org/0000-0001-8457-4658" title="My Orcid" aria-label="My Orcid"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a></li>
+                  <li><a class="u-url" href="https://orcid.org/0000-0001-8457-4658" title="My ORCID (unauthenticated)" aria-label="My ORCID (unauthenticated)"><i class="icon-orcid" aria-hidden="true"></i></a></li>
                 </ul>
               </div>
             </div>
@@ -751,7 +750,7 @@ screen, no matter what device you are using.</p>
             <aside class="mt-12 mb-5 py-7 px-5 text-center border-top" aria-label="Support my work">
   <p class="mb-5">Find my maps and R projects useful? You can support my open-source work.</p>
   <a class="btn btn-lg btn-solid theme-primary text-wrap" href="https://ko-fi.com/K3K43H86Z" target="_blank" rel="noopener noreferrer">
-    <i class="fa-brands fa-ko-fi me-3" aria-hidden="true"></i>Support my work on Ko-fi<span class="visually-hidden"> (opens in a new tab)</span>
+    <i class="icon-ko-fi me-3" aria-hidden="true"></i>Support my work on Ko-fi<span class="visually-hidden"> (opens in a new tab)</span>
   </a>
 </aside>
 
@@ -950,7 +949,7 @@ screen, no matter what device you are using.</p>
             <li><a class="d-flex" href="https://github.com/dieghernan" title="GitHub" aria-label="GitHub"><i class="bi bi-github fs-xl" aria-hidden="true"></i></a></li>
             <li><a class="d-flex" href="https://www.r-bloggers.com/" title="R-bloggers" aria-label="R-bloggers"><i class="icon-r-bloggers fs-xl" aria-hidden="true"></i></a></li>
             <li><a class="d-flex" href="https://oneworldwithr.substack.com/" title="Substack" aria-label="Substack"><i class="bi bi-substack fs-xl" aria-hidden="true"></i></a></li>
-            <li><a class="d-flex" href="https://dev.to/dieghernan/" title="Dev-to" aria-label="Dev-to"><i class="fa-brands fa-dev fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://dev.to/dieghernan/" title="Dev-to" aria-label="Dev-to"><i class="icon-dev fs-xl" aria-hidden="true"></i></a></li>
           </ul>
         </nav>
         <div class="d-flex flex-column gap-3">
@@ -976,5 +975,15 @@ screen, no matter what device you are using.</p>
             data-copied-spoken="Code copied to clipboard"
             data-failed="Unable to copy"
             data-failed-spoken="Unable to copy code"></script>
+    <script>
+  // The article layout holds its images back so the stylesheets load first.
+  // Request them now: many have no dimensions, and loading them on scroll
+  // would move the section that the table of contents jumps to.
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
+      image.loading = 'eager';
+    });
+  });
+</script>
   </body>
 </html>
