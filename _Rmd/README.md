@@ -41,6 +41,11 @@ source("_Rmd/light_images.R")
 update_listing_thumbnails()
 ```
 
+Set `web_max_width = 1200` in the Rmd setup chunk to cap the width of
+generated WebP figures. The renderer applies the limit after cropping and
+keeps each figure's proportions. Existing images linked from Markdown are
+outside this step.
+
 ## 1. Write the draft
 
 1. Create `_Rmd/my-post.Rmd`, without a date. Copy the front matter and the

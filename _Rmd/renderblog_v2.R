@@ -97,6 +97,14 @@ render_blog_v2 <- function(file, draft = FALSE, root = .renderblog_v2_root) {
             }
             knitr::plot_crop(local_path)
           }
+          if (!is.null(options$web_max_width)) {
+            image <- magick::image_read(local_path)
+            if (magick::image_info(image)$width > options$web_max_width) {
+              image |>
+                magick::image_resize(paste0(options$web_max_width, "x>")) |>
+                magick::image_write(local_path, format = "png")
+            }
+          }
           converted <- sub("\\.png$", ".webp", local_path, ignore.case = TRUE)
           webp::write_webp(read_plot_png(local_path), converted)
           # Read back the result before removing the intermediate image.
