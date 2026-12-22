@@ -408,7 +408,7 @@ https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-4.webp,
 https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-5.webp,
 https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-6.webp" %}
 
-{% include_cached snippets/masonry.html external=externalgallery photoswipe=true %}
+{% include snippets/masonry.html external=externalgallery photoswipe=true %}
 
 I finally selected for my plot the `"dem_poster"` palette, but this is
 completely a personal choice. You should select the palette you feel more

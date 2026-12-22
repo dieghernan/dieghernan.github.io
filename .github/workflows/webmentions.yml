@@ -2,7 +2,7 @@ name: Send outgoing Webmentions
 
 on:
   workflow_run:
-    workflows: [Deploy Chulapa Jekyll site to Pages]
+    workflows: [Deploy site to GitHub Pages]
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -77,10 +77,6 @@ jobs:
             git fetch --depth=1 origin webmention-state
             git reset --hard FETCH_HEAD
             test -f state.json
-            # Retain the pre-migration baseline alongside Git history.
-            if ! test -f state-before-v3.json; then
-              cp state.json state-before-v3.json
-            fi
           else
             status=$?
             # ls-remote returns 2 only when the branch does not exist.
@@ -101,7 +97,6 @@ jobs:
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git add state.json
-            if test -f state-before-v3.json; then git add state-before-v3.json; fi
             if ! git diff --cached --quiet; then
               git commit -m 'Record outgoing Webmention deliveries'
               git push origin HEAD:refs/heads/webmention-state

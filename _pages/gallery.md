@@ -127,11 +127,11 @@ https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Meat_consumption_rate_%
 https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Organ_donor_rate_per_million_by_country_gradient_map_%282017%29.svg/1280px-Organ_donor_rate_per_million_by_country_gradient_map_%282017%29.svg.png,
 https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Population_per_km2_in_Spain_%282011%29.svg/3840px-Population_per_km2_in_Spain_%282011%29.svg.png" %}
 
-{% include_cached snippets/carousel.html external=externalgallery image_alts=page.gallery_alts label="Maps published on Wikimedia Commons" random="true" controls="true" indicators="true" photoswipe=true %}
+{% include snippets/carousel.html external=externalgallery image_alts=page.gallery_alts label="Maps published on Wikimedia Commons" random="true" controls="true" indicators="true" photoswipe=true %}
 
 
 ## Blog
 
 Featured plots used on my posts.
 
-{% include_cached snippets/masonry.html internal="featured" image_alts=page.gallery_alts index_sort="basename" index_sort_asc=true photoswipe=true %}
+{% include snippets/masonry.html internal="featured" image_alts=page.gallery_alts index_sort="basename" index_sort_asc=true photoswipe=true %}
