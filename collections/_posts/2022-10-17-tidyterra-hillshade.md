@@ -29,18 +29,16 @@ output:
   md_document:
     variant: gfm
     preserve_yaml: yes
-header_image:
-  https://dieghernan.github.io/assets/img/blog/20221017-6-finalplot-1.webp
+header_image: https://dieghernan.github.io/assets/img/cards/20221017-6-finalplot-1.webp
 description: >-
   Create relief maps in R by combining hillshade and elevation colors with
   terra, tidyterra and ggplot2.
 schema_image:
   - https://dieghernan.github.io/assets/img/blog/20221017-6-finalplot-1.webp
-social_image_width: 2100
-social_image_height: 1968
-social_image_type: "image/webp"
-social_image:
-  https://dieghernan.github.io/assets/img/blog/20221017-6-finalplot-1.webp
+social_image_width: 1200
+social_image_height: 1125
+social_image_type: image/webp
+social_image: https://dieghernan.github.io/assets/img/cards/20221017-6-finalplot-1.webp
 social_image_alt: >-
   Relief map of Romania with elevation colors and hillshade highlighting the
   Carpathian arc, accompanied by an altitude legend.

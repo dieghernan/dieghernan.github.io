@@ -10,11 +10,11 @@ tags:
   - cloudflareworkers
   - jekyll
   - html
-header_image: https://dieghernan.github.io/assets/img/blog/202610-chatbot-header.webp
+header_image: https://dieghernan.github.io/assets/img/cards/202610-chatbot-header.webp
 schema_image: https://dieghernan.github.io/assets/img/blog/202610-chatbot-header.webp
-social_image_width: 1730
-social_image_height: 909
-social_image_type: "image/webp"
+social_image_width: 1200
+social_image_height: 631
+social_image_type: image/webp
 social_image_alt: "Paper collage of an open notebook with code-like marks, floating conversation shapes and golden sparkles beside a window overlooking Madrid."
 syndication:
   - https://dev.to/dieghernan/building-a-documentation-chatbot-for-chulapa-4h84

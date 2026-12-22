@@ -13,11 +13,11 @@ tags:
   - chulapa
   - jekyll
   - html
-header_image: https://dieghernan.github.io/assets/img/blog/202610-webmentions-header.webp
+header_image: https://dieghernan.github.io/assets/img/cards/202610-webmentions-header.webp
 schema_image: https://dieghernan.github.io/assets/img/blog/202610-webmentions-header.webp
-social_image_width: 1727
-social_image_height: 911
-social_image_type: "image/webp"
+social_image_width: 1200
+social_image_height: 633
+social_image_type: image/webp
 social_image_alt: "Paper collage of a blog page connected by threads to smaller pages, conversation bubbles and circular portraits."
 description: >-
   A small addition to my Jekyll blog, inspired by Matt Hobbs: Webmentions with

@@ -2,3 +2,15 @@
 {%- if page.url == '/' %}
 {% include custom/h-card.html %}
 {%- endif %}
+{%- if page.layout == 'article' %}
+<script>
+  // The article layout holds its images back so the stylesheets load first.
+  // Request them now: many have no dimensions, and loading them on scroll
+  // would move the section that the table of contents jumps to.
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.e-content img[loading="lazy"]').forEach((image) => {
+      image.loading = 'eager';
+    });
+  });
+</script>
+{%- endif %}

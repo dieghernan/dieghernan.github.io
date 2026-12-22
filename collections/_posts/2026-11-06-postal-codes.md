@@ -29,17 +29,15 @@ output:
   md_document:
     variant: gfm
     preserve_yaml: true
-header_image: "https://dieghernan.github.io/assets/img/blog/\
-  2026-11-06-postal-codes-slovenia-postal-codes-1.webp"
-social_image: "https://dieghernan.github.io/assets/img/blog/\
-  2026-11-06-postal-codes-slovenia-postal-codes-1.webp"
+header_image: https://dieghernan.github.io/assets/img/cards/2026-11-06-postal-codes-slovenia-postal-codes-1.webp
+social_image: https://dieghernan.github.io/assets/img/cards/2026-11-06-postal-codes-slovenia-postal-codes-1.webp
 schema_image:
   - "https://dieghernan.github.io/assets/img/blog/\
     2026-11-06-postal-codes-slovenia-postal-codes-1.webp"
   - "https://dieghernan.github.io/assets/img/blog/\
     2026-11-06-postal-codes-clip-cells-1.webp"
-social_image_width: 2100
-social_image_height: 1930
+social_image_width: 1200
+social_image_height: 1103
 social_image_type: image/webp
 social_image_alt: >-
   Map of Slovenia with estimated postal areas clipped to municipal boundaries.

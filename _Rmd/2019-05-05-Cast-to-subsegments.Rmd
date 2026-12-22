@@ -14,14 +14,14 @@ tags:
   - rstats
   - music
   - r_bloggers
-header_image: "https://dieghernan.github.io/assets/img/blog/20190505_benchmarkfunction-1.webp"
+header_image: https://dieghernan.github.io/assets/img/cards/20190505_benchmarkfunction-1.webp
 output:
   md_document:
     variant: gfm
     preserve_yaml: true
-social_image_width: 1566
-social_image_height: 2100
-social_image_type: "image/webp"
+social_image_width: 1044
+social_image_height: 1400
+social_image_type: image/webp
 social_image_alt: >-
   Map of South America with country boundaries split into short segments,
   illustrated with alternating colors.

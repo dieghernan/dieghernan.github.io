@@ -18,10 +18,10 @@ output:
     variant: gfm
     preserve_yaml: yes
   html_document:
-header_image: https://dieghernan.github.io/assets/img/misc/compress-img.png
+header_image: https://dieghernan.github.io/assets/img/cards/compress-img.webp
 social_image_width: 1200
 social_image_height: 630
-social_image_type: "image/png"
+social_image_type: image/webp
 social_image_alt: "White image-compression icon over a multicolored polygon background."
 description: >-
   Compress the size of your images with R, resmush and reSmush.it

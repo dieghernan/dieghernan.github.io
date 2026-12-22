@@ -1,0 +1,174 @@
+# Light copies of the header and social images, for headers and listing cards.
+#
+# The full image stays in the article. The copy goes to assets/img/cards/ and
+# the front matter points to it. renderblog_v2.R does this when it converts the
+# figures. For any other page, run it from the repository root:
+#
+#   Rscript _Rmd/light_images.R collections/_projects/gifs.md
+#
+# For an image on another site, make the copy and set the path by hand:
+#
+#   source("_Rmd/light_images.R")
+#   light_image("https://example.com/map.png", name = "my-map")
+#
+# Requires magick and rmarkdown.
+
+light_site <- "https://dieghernan.github.io/"
+light_dir <- "assets/img/cards/"
+
+# Write a WebP copy that fits in `width` x `height` and return its path.
+light_image <- function(
+  image,
+  name = tools::file_path_sans_ext(basename(image)),
+  width = 1200,
+  height = 1400,
+  quality = 80
+) {
+  dir.create(light_dir, recursive = TRUE, showWarnings = FALSE)
+  output <- paste0(light_dir, name, ".webp")
+  magick::image_read(image) |>
+    # ">" only shrinks: smaller images keep their size.
+    magick::image_resize(paste0(width, "x", height, ">")) |>
+    magick::image_strip() |>
+    magick::image_write(
+      output,
+      format = "webp",
+      quality = quality,
+      defines = c("webp:lossless" = "false", "webp:method" = "6")
+    )
+  output
+}
+
+# Local path of an image of the site, or NA for other sites.
+light_local_path <- function(url) {
+  path <- sub(paste0("^(", light_site, "|/)"), "", url)
+  if (file.exists(path)) path else NA_character_
+}
+
+# Full image behind a light copy, or NA if it is not in the repository.
+light_source <- function(path) {
+  name <- tools::file_path_sans_ext(basename(path))
+  files <- list.files(
+    c("assets/img/blog", "assets/img/drafts", "assets/img/misc"),
+    full.names = TRUE
+  )
+  files <- files[tools::file_path_sans_ext(basename(files)) == name]
+  if (length(files)) files[1] else NA_character_
+}
+
+# Names, without extension, of the header and social images of a page.
+light_covers <- function(file) {
+  metadata <- rmarkdown::yaml_front_matter(file)
+  urls <- unlist(metadata[c("header_image", "social_image")])
+  unique(tools::file_path_sans_ext(basename(as.character(urls))))
+}
+
+# Return the path the front matter should use. Make the copy if it is missing
+# or older than the full image.
+light_version <- function(path, max_width = 1200, max_kb = 60) {
+  if (startsWith(path, light_dir)) {
+    source <- light_source(path)
+    if (!is.na(source) && file.mtime(source) > file.mtime(path)) {
+      light_image(source)
+    }
+    return(path)
+  }
+  info <- magick::image_info(magick::image_read(path))
+  if (info$width[1] <= max_width && file.size(path) <= max_kb * 1024) {
+    return(path)
+  }
+  output <- paste0(
+    light_dir,
+    tools::file_path_sans_ext(basename(path)),
+    ".webp"
+  )
+  existed <- file.exists(output)
+  if (existed && file.mtime(output) >= file.mtime(path)) {
+    return(output)
+  }
+  light_image(path)
+  # Not worth a second file unless it saves at least a quarter.
+  if (!existed && file.size(output) > 0.75 * file.size(path)) {
+    unlink(output)
+    return(path)
+  }
+  output
+}
+
+# Replace a front matter value, including values folded over several lines.
+light_set <- function(text, key, value) {
+  sub(
+    paste0("(?m)^", key, ":.*(?:\\n[ \\t]+.*)*"),
+    paste0(key, ": ", value),
+    text,
+    perl = TRUE
+  )
+}
+
+# Point the front matter of `files` to light images and update their size.
+# Pass an Rmd and its Markdown together to keep them in step.
+light_front_matter <- function(files) {
+  for (file in files) {
+    text <- readChar(file, file.size(file), useBytes = TRUE)
+    Encoding(text) <- "UTF-8"
+    crlf <- grepl("\r\n", text, fixed = TRUE)
+    text <- gsub("\r\n", "\n", text, fixed = TRUE)
+    end <- regexpr("\n---\n", text, fixed = TRUE)
+    front <- substr(text, 1, end)
+    body <- substring(text, end + 1)
+    metadata <- rmarkdown::yaml_front_matter(file)
+
+    paths <- list()
+    for (key in c("header_image", "social_image")) {
+      url <- metadata[[key]]
+      if (!is.character(url) || length(url) != 1) {
+        next
+      }
+      path <- light_local_path(url)
+      if (is.na(path)) {
+        next
+      }
+      paths[[key]] <- light_version(path)
+      if (paths[[key]] != path) {
+        front <- light_set(front, key, paste0(light_site, paths[[key]]))
+      }
+    }
+
+    # Social cards use social_image, or header_image without it.
+    social <- if (is.null(metadata$social_image)) {
+      paths$header_image
+    } else {
+      paths$social_image
+    }
+    if (!is.null(social)) {
+      info <- magick::image_info(magick::image_read(social))
+      front <- light_set(front, "social_image_width", info$width[1])
+      front <- light_set(front, "social_image_height", info$height[1])
+      front <- light_set(
+        front,
+        "social_image_type",
+        paste0("image/", tolower(info$format[1]))
+      )
+    }
+
+    text <- paste0(front, body)
+    if (crlf) {
+      text <- gsub("\n", "\r\n", text, fixed = TRUE)
+    }
+    writeBin(charToRaw(enc2utf8(text)), file)
+    message(
+      basename(file),
+      ": ",
+      if (length(paths)) {
+        paste(unique(unlist(paths)), collapse = ", ")
+      } else {
+        "no local images"
+      }
+    )
+  }
+  invisible(files)
+}
+
+if (sys.nframe() == 0L) {
+  light_front_matter(commandArgs(trailingOnly = TRUE))
+}

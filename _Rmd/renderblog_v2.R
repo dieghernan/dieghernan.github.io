@@ -12,6 +12,8 @@
   }
 })
 
+source(file.path(.renderblog_v2_root, "_Rmd", "light_images.R"))
+
 render_blog_v2 <- function(file, draft = FALSE, root = .renderblog_v2_root) {
   root <- normalizePath(root, winslash = "/", mustWork = TRUE)
   name <- sub("\\.[Rr]md$", "", basename(file))
@@ -28,6 +30,11 @@ render_blog_v2 <- function(file, draft = FALSE, root = .renderblog_v2_root) {
   image_dir <- paste0("assets/img/", folder, "/")
   dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
   dir.create(file.path(root, image_dir), recursive = TRUE, showWarnings = FALSE)
+
+  # Image paths in light_images.R start at the repository root.
+  old_wd <- setwd(root)
+  on.exit(setwd(old_wd), add = TRUE)
+  covers <- light_covers(input)
 
   old_knit <- knitr::opts_knit$get()
   old_chunk <- knitr::opts_chunk$get()
@@ -81,6 +88,10 @@ render_blog_v2 <- function(file, draft = FALSE, root = .renderblog_v2_root) {
           webp::read_webp(converted)
           unlink(local_path)
           local_path <- converted
+          # Headers and listing cards show a light copy of the cover.
+          if (tools::file_path_sans_ext(basename(converted)) %in% covers) {
+            light_version(sub(paste0(root, "/"), "", converted, fixed = TRUE))
+          }
         }
         absolute <- normalizePath(local_path, winslash = "/", mustWork = TRUE)
         prefix <- paste0(root, "/")
@@ -108,6 +119,8 @@ render_blog_v2 <- function(file, draft = FALSE, root = .renderblog_v2_root) {
   if (!file.copy(temporary, output, overwrite = TRUE)) {
     stop("Could not save Markdown: ", output, call. = FALSE)
   }
+  # Point both files to the light cover and update its dimensions.
+  light_front_matter(c(input, output))
   message("Post rendered: ", output)
   invisible(output)
 }

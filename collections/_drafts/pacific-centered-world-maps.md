@@ -53,7 +53,7 @@ routes, marine biodiversity or simply a less Europe-centric world.
 I tried this with Robinson in **R**. The middle map shows what happens when you
 change the center and leave the polygons as they are.
 
-<img src="https://dieghernan.github.io/assets/img/drafts/pacific-centered-world-maps-compare-1.webp" alt="Three Robinson maps side by side. The left map is centered on Greenwich and splits the Pacific between its edges. The middle map is centered on the Pacific before cutting. Horizontal stripes of land fill its northern half. The right map is cut first and shows one clear ocean in the middle." width="100%" />
+<img src="/assets/img/drafts/pacific-centered-world-maps-compare-1.webp" alt="Three Robinson maps side by side. The left map is centered on Greenwich and splits the Pacific between its edges. The middle map is centered on the Pacific before cutting. Horizontal stripes of land fill its northern half. The right map is cut first and shows one clear ocean in the middle." width="100%" />
 
 ## Cut first, project second
 
@@ -182,7 +182,7 @@ ggplot() +
   )
 ```
 
-<img src="https://dieghernan.github.io/assets/img/drafts/pacific-centered-world-maps-quick-pacific-1.webp" alt="A Pacific-centered Robinson world map in the default ggplot2 style. Light gray land with dark outlines sits on a gray panel with white graticule lines. Asia and Oceania are on the left, the Americas on the right and the 180° meridian runs down the middle. No stripes cross the ocean." width="100%" />
+<img src="/assets/img/drafts/pacific-centered-world-maps-quick-pacific-1.webp" alt="A Pacific-centered Robinson world map in the default ggplot2 style. Light gray land with dark outlines sits on a gray panel with white graticule lines. Asia and Oceania are on the left, the Americas on the right and the 180° meridian runs down the middle. No stripes cross the ocean." width="100%" />
 
 <details markdown="1">
 
@@ -296,7 +296,7 @@ maps <- lapply(projections, function(projection) {
 })
 ```
 
-<img src="https://dieghernan.github.io/assets/img/drafts/pacific-centered-world-maps-gallery-1.webp" alt="Eight Pacific-centered maps in two columns. Web Mercator and Gall–Peters are rectangular, while the other six have curved sides. Greenland looks much larger in Web Mercator than in Equal Earth." width="100%" />
+<img src="/assets/img/drafts/pacific-centered-world-maps-gallery-1.webp" alt="Eight Pacific-centered maps in two columns. Web Mercator and Gall–Peters are rectangular, while the other six have curved sides. Greenland looks much larger in Web Mercator than in Equal Earth." width="100%" />
 
 © EuroGeographics for the administrative boundaries
 {: .caption }

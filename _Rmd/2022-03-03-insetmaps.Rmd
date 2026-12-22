@@ -26,7 +26,7 @@ tags:
   - rspatial
   - rstats
   - r_bloggers
-header_image: "https://dieghernan.github.io/assets/img/blog/20220303_inset-1.webp"
+header_image: https://dieghernan.github.io/assets/img/cards/20220303_inset-1.webp
 output:
   md_document:
     variant: gfm
@@ -34,9 +34,9 @@ output:
 description: >-
   Create inset maps in R with ggplot2, tmap and mapsf to show geographic
   context and outlying regions.
-social_image_width: 2400
-social_image_height: 1840
-social_image_type: "image/webp"
+social_image_width: 1200
+social_image_height: 920
+social_image_type: image/webp
 seo_title: "Inset maps with ggplot2, tmap and mapsf: One World"
 social_title: "Inset maps with ggplot2, tmap and mapsf"
 social_image_alt: >-

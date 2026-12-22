@@ -26,15 +26,15 @@ output:
   md_document:
     variant: gfm
     preserve_yaml: yes
-header_image: "https://dieghernan.github.io/assets/img/blog/202312_finalmap-1.webp"
+header_image: https://dieghernan.github.io/assets/img/cards/202312_finalmap-1.webp
 mathjax: true
 bibliography: bertin.bib
 description: >-
   Create Bertin-style dot density maps in R using Global Human Settlement
   Layer population data.
-social_image_width: 1870
-social_image_height: 2400
-social_image_type: "image/webp"
+social_image_width: 1091
+social_image_height: 1400
+social_image_type: image/webp
 social_image_alt: >-
   Dot density map of the Iberian Peninsula. Larger dots represent higher
   population density, revealing dense urban clusters and sparsely populated

@@ -27,18 +27,17 @@ output:
   md_document:
     variant: gfm
     preserve_yaml: yes
-header_image:
-  https://dieghernan.github.io/assets/img/blog/20221212_finalplot-1.webp
+header_image: https://dieghernan.github.io/assets/img/cards/20221212_finalplot-1.webp
 description: >-
   Map precipitation in Spain with hillshade and marginal profiles using terra,
   tidyterra and ggplot2.
 schema_image:
   - https://dieghernan.github.io/assets/img/blog/20221212_finalplot-1.webp
   - https://dieghernan.github.io/assets/img/blog/20221212_precip_end-1.webp
-social_image: https://dieghernan.github.io/assets/img/blog/20221212_finalplot-1.webp
-social_image_width: 2100
-social_image_height: 2008
-social_image_type: "image/webp"
+social_image: https://dieghernan.github.io/assets/img/cards/20221212_finalplot-1.webp
+social_image_width: 1200
+social_image_height: 1147
+social_image_type: image/webp
 social_image_alt: >-
   Map of mean annual precipitation in Spain with hillshade and marginal bar
   profiles above and to the right. Colors encode rainfall; the profiles

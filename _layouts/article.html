@@ -6,9 +6,11 @@ layout: default
   the content. The panel stays out of page.content, so feeds do not carry it.
   No whitespace goes around it: _scripts/webmentions.py leaves out the panel
   and the rest of the article must keep its digest.
+  Images start as lazy so they do not delay the stylesheets, and
+  custom/custom_bottomscripts.html requests them once the page is ready.
 {%- endcomment -%}
 {%- if page.series -%}
   {%- capture series_panel -%}{% include snippets/series-chapters.html %}{%- endcapture -%}
   {{- series_panel | strip -}}
 {%- endif -%}
-{{ content }}
+{{ content | replace: '<img src=', '<img loading="lazy" src=' }}

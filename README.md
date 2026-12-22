@@ -24,7 +24,7 @@ Featured packages include [tidyterra](https://dieghernan.github.io/tidyterra/), 
 | [_pages/](_pages/) | About, projects, gallery, archives and other site pages. |
 | [collections/_posts/](collections/_posts/) | Published blog articles in Markdown. |
 | [collections/_projects/](collections/_projects/) | Individual project pages. |
-| [_Rmd/](_Rmd/) | R Markdown sources for tutorials and mapping experiments. |
+| [_Rmd/](_Rmd/) | R Markdown sources for tutorials and mapping experiments. See [how to publish a post](_Rmd/README.md). |
 | [_scripts/](_scripts/) | Site-maintenance utilities, project scripts and tests. See the [script guide](_scripts/README.md). |
 | [_includes/](_includes/) and [_layouts/](_layouts/) | Site customizations that extend **Chulapa**. |
 | [assets/](assets/) | Styles, scripts and other static assets. |

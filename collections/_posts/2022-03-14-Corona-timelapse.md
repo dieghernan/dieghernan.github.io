@@ -16,10 +16,10 @@ tags:
   - rstats
   - project
   - guest-author
-header_image: https://raw.githubusercontent.com/dieghernan/corona-atlas.de/master/timelapse/frames/D2021-04-16.png
+header_image: https://dieghernan.github.io/assets/img/cards/2022-03-14-corona-timelapse.webp
 social_image_width: 1000
 social_image_height: 1000
-social_image_type: "image/png"
+social_image_type: image/webp
 social_image_alt: "Map of global COVID-19 risk classifications from the Robert Koch Institute on April 16, 2021. Countries are colored by risk status, with Germany highlighted in blue."
 date: 2022-03-14
 last_modified_at: 2026-10-07
@@ -47,7 +47,7 @@ author:
       icon: "bi bi-github"
       url: "https://github.com/rodrihgh"
     - url: https://orcid.org/0000-0002-1284-4951
-      icon: fa-brands fa-orcid
+      icon: icon-orcid
       label: ORCID
 output:
   md_document:
