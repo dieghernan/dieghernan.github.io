@@ -18,8 +18,9 @@
   {% for category in profile.categories %}
     <span class="p-category">{{ category | escape }}</span>
   {% endfor %}
-  {%- comment -%} Only the home page is a u-url. Bridgy Fed took the first other one as the profile's address. {%- endcomment %}
+  {%- comment -%} Bridgy Fed drops the exact home page address and takes the next u-url as the profile's. Repeat it without the final slash, before the other links. {%- endcomment %}
+  <a class="u-url" rel="me" href="{{ site.url }}">{{ profile.name | escape }}</a>
   {% for link in profile.links %}
-    <a rel="me" href="{{ link.url | escape }}">{{ profile.name | escape }} on {{ link.label | escape }}</a>
+    <a class="u-url" rel="me" href="{{ link.url | escape }}">{{ profile.name | escape }} on {{ link.label | escape }}</a>
   {% endfor %}
 </div>

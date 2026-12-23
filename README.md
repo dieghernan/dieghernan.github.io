@@ -98,9 +98,10 @@ The root [llms.txt](llms.txt) follows the [llms.txt proposal](https://llmstxt.or
 The blog's representative `h-card` supplies its profile to
 [Bridgy Fed](https://fed.brid.gy/web/dieghernan.github.io). Edit
 `indieweb_profile` in `_config.yml` to update it, then refresh the profile
-on the Bridgy Fed user page. The home page is the card's only `u-url`; the
-other profiles use `rel="me"` alone. With more than one `u-url`, Bridgy Fed
-gave the bridged profile a broken address.
+on the Bridgy Fed user page. The card's `u-url` links become the links of the
+bridged profile. Keep the home page twice at the start, with and without the
+final slash: Bridgy Fed drops the exact canonical address and uses the next
+link as the profile's address, which would otherwise be GitHub and return a 404.
 
 The blog uses `dieghernan.github.io` as its custom Bluesky handle.
 `.well-known/atproto-did` verifies the domain with the blog account's DID,
