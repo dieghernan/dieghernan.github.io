@@ -144,9 +144,11 @@ alpha_plot <- style_plot(
 for (variant in c("multiply", "alpha")) {
   plot <- if (variant == "multiply") multiply_plot else alpha_plot
   ggsave(
-    file.path(output_dir, paste0("romania-", variant, ".png")),
+    file.path(output_dir, paste0("romania-", variant, ".webp")),
     plot = plot,
-    device = ragg::agg_png,
+    device = ragg::agg_webp,
+    lossy = TRUE,
+    quality = 90,
     width = 10,
     height = 9.25,
     units = "in",
@@ -156,11 +158,14 @@ for (variant in c("multiply", "alpha")) {
 }
 magick::image_read(file.path(
   output_dir,
-  c("romania-alpha.png", "romania-multiply.png")
+  c("romania-alpha.webp", "romania-multiply.webp")
 )) |>
   magick::image_scale("1400x") |>
   magick::image_append() |>
-  magick::image_write(file.path(output_dir, "romania-comparison.png"))
+  magick::image_write(
+    file.path(output_dir, "romania-comparison.webp"),
+    quality = 90
+  )
 writeLines(
   trimws(capture.output(sessionInfo()), which = "right"),
   file.path(output_dir, "session-info.txt")

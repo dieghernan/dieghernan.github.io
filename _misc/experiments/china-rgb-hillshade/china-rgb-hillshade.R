@@ -213,9 +213,11 @@ plots <- list(
 )
 for (variant in names(plots)) {
   ggsave(
-    file.path(output_dir, paste0("china-", variant, ".png")),
+    file.path(output_dir, paste0("china-", variant, ".webp")),
     plots[[variant]],
-    device = ragg::agg_png,
+    device = ragg::agg_webp,
+    lossy = TRUE,
+    quality = 90,
     width = 10,
     height = 8,
     dpi = 180
@@ -223,10 +225,13 @@ for (variant in names(plots)) {
 }
 magick::image_read(file.path(
   output_dir,
-  paste0("china-", names(plots), ".png")
+  paste0("china-", names(plots), ".webp")
 )) |>
   magick::image_append() |>
-  magick::image_write(file.path(output_dir, "china-comparison.png"))
+  magick::image_write(
+    file.path(output_dir, "china-comparison.webp"),
+    quality = 90
+  )
 writeLines(
   c(
     paste("Downloaded data cache:", normalizePath(data_dir, winslash = "/")),

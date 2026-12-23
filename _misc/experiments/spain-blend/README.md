@@ -48,16 +48,16 @@ system serif font. Rendering uses **ragg**, which supports compositing groups.
 
 Files are saved beside the script:
 
-- `spain-alpha.png`: elevation at 40% opacity.
-- `spain-multiply.png`: multiply blend with hillshade at 85% opacity.
-- `spain-binned.png`: multiply blend with binned elevation colors.
-- `spain-comparison.png`: the variants side by side.
+- `spain-alpha.webp`: elevation at 40% opacity.
+- `spain-multiply.webp`: multiply blend with hillshade at 85% opacity.
+- `spain-binned.webp`: multiply blend with binned elevation colors.
+- `spain-comparison.webp`: the variants side by side.
 - `session-info.txt`: the R environment used for rendering.
 
 Individual maps are 12 × 10 inches at 240 dpi. Each map is resized
 to a width of 1,400 pixels before the comparison image is assembled.
 
-![Comparison of transparency and multiply blending](spain-comparison.png)
+![Comparison of transparency and multiply blending](spain-comparison.webp)
 
 Based on the [Romania hillshade post](https://dieghernan.github.io/202210_tidyterra-hillshade/)
 and [Barney Harris's blending article](https://barney.fly.dev/2026/01/27/ggplot2-blending-adventure/).

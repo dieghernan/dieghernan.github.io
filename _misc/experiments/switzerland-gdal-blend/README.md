@@ -40,7 +40,7 @@ For another GDAL installation, set its executable before running:
 Sys.setenv(GDAL_BLEND_EXE = "C:/path/to/gdal.exe")
 ```
 
-Outputs include two individual maps, `switzerland-comparison.png`, the input
+Outputs include two individual maps, `switzerland-comparison.webp`, the input
 RGBA GeoTIFFs and the blended GeoTIFF. `validation.txt` records the backend and
 the results of checks for grid alignment, exterior transparency and the
 channel-wise multiply formula, allowing a rounding difference of up to 3 units

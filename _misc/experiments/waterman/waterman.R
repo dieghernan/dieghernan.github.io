@@ -98,8 +98,8 @@ svg += `<path d="${path(d3.geoGraticule().step([15, 15])())}" fill="none" stroke
 ))
 
 svg_file <- file.path(output_dir, "waterman.svg")
-png_file <- file.path(output_dir, "waterman.png")
+webp_file <- file.path(output_dir, "waterman.webp")
 writeLines(enc2utf8(ctx$get("svg")), svg_file, useBytes = TRUE)
 magick::image_read_svg(svg_file, width = 2400) |>
-  magick::image_write(png_file, format = "png")
-message("Map saved to ", normalizePath(png_file, winslash = "/"))
+  magick::image_write(webp_file, format = "webp", quality = 90)
+message("Map saved to ", normalizePath(webp_file, winslash = "/"))

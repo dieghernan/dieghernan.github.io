@@ -88,9 +88,11 @@ map <- ggplot() +
   )
 
 ggsave(
-  "china-ggblend.png",
+  "china-ggblend.webp",
   map,
-  device = ragg::agg_png,
+  device = ragg::agg_webp,
+  lossy = TRUE,
+  quality = 90,
   width = 10,
   height = 8,
   dpi = 180

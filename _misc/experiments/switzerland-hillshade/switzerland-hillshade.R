@@ -63,9 +63,11 @@ p1 <- ggplot() +
 
 p1
 ggsave(
-  file.path(output_dir, paste0("switzerland-", "terra", ".png")),
+  file.path(output_dir, paste0("switzerland-", "terra", ".webp")),
   p1,
-  device = ragg::agg_png,
+  device = ragg::agg_webp,
+  lossy = TRUE,
+  quality = 90,
   width = 8,
   height = 6.5,
   dpi = 180
@@ -131,9 +133,11 @@ p2 <- ggplot() +
 
 p2
 ggsave(
-  file.path(output_dir, paste0("switzerland-", "metR", ".png")),
+  file.path(output_dir, paste0("switzerland-", "metR", ".webp")),
   p2,
-  device = ragg::agg_png,
+  device = ragg::agg_webp,
+  lossy = TRUE,
+  quality = 90,
   width = 8,
   height = 6.5,
   dpi = 180
@@ -184,9 +188,11 @@ p3 <- ggplot() +
 
 p3
 ggsave(
-  file.path(output_dir, paste0("switzerland-", "tile", ".png")),
+  file.path(output_dir, paste0("switzerland-", "tile", ".webp")),
   p3,
-  device = ragg::agg_png,
+  device = ragg::agg_webp,
+  lossy = TRUE,
+  quality = 90,
   width = 8,
   height = 6.5,
   dpi = 180
@@ -194,10 +200,13 @@ ggsave(
 
 magick::image_read(file.path(
   output_dir,
-  paste0("switzerland-", c("terra", "tile", "metR"), ".png")
+  paste0("switzerland-", c("terra", "tile", "metR"), ".webp")
 )) |>
   magick::image_append() |>
-  magick::image_write(file.path(output_dir, "switzerland-comparison.png"))
+  magick::image_write(
+    file.path(output_dir, "switzerland-comparison.webp"),
+    quality = 90
+  )
 
 
 writeLines(

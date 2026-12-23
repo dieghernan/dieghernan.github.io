@@ -69,12 +69,12 @@ build data for the sampled plotting grid.
 
 ## Outputs
 
-- `china-reference.png`: fixed colors with an extra layer for the legend.
-- `china-rgb.png`: single-band RGB hillshade with a standard elevation legend.
-- `china-comparison.png`: both maps side by side.
+- `china-reference.webp`: fixed colors with an extra layer for the legend.
+- `china-rgb.webp`: single-band RGB hillshade with a standard elevation legend.
+- `china-comparison.webp`: both maps side by side.
 - `validation.txt`: resolved cache paths, grid dimensions and scale checks.
 - `session-info.txt`: the R environment used for rendering.
 
 Individual maps are 10 × 8 inches at 180 dpi.
 
-![China: fixed colors compared with single-band RGB hillshade](china-comparison.png)
+![China: fixed colors compared with single-band RGB hillshade](china-comparison.webp)

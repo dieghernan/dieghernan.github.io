@@ -169,16 +169,22 @@ island_comparison <- ggplot() +
 
 output_dir <- "_misc/experiments/local-laea"
 ggsave(
-  file.path(output_dir, "world.png"),
+  file.path(output_dir, "world.webp"),
   world_comparison,
   width = 12,
   height = 9,
-  dpi = 200
+  dpi = 200,
+  device = ragg::agg_webp,
+  lossy = TRUE,
+  quality = 90
 )
 ggsave(
-  file.path(output_dir, "islands.png"),
+  file.path(output_dir, "islands.webp"),
   island_comparison,
   width = 13,
   height = 9,
-  dpi = 200
+  dpi = 200,
+  device = ragg::agg_webp,
+  lossy = TRUE,
+  quality = 90
 )

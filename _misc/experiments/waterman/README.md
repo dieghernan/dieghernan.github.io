@@ -41,7 +41,7 @@ and captions are in Spanish and use a system sans-serif font.
 Files are saved beside the script:
 
 - `waterman.svg`: a 1,600 × 1,300 vector map.
-- `waterman.png`: a rasterized map at 2,400 pixels wide.
+- `waterman.webp`: a rasterized map at 2,400 pixels wide.
 - `vendor/`: the cached JavaScript libraries.
 
-![World map in the Waterman projection](waterman.png)
+![World map in the Waterman projection](waterman.webp)

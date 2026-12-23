@@ -37,11 +37,11 @@ throughout.
 
 Files are saved beside the script.
 
-- `world.png` shows five world maps at a common scale, with the three
+- `world.webp` shows five world maps at a common scale, with the three
   cylindrical projections on the top row.
-- `islands.png` compares Greenland, Madagascar and New Zealand's South Island
+- `islands.webp` compares Greenland, Madagascar and New Zealand's South Island
   at a common scale.
 
-![Five world maps with red local equal-area outlines over gray land. Web Mercator enlarges northern land, while Gall-Peters flattens it vertically.](world.png)
+![Five world maps with red local equal-area outlines over gray land. Web Mercator enlarges northern land, while Gall-Peters flattens it vertically.](world.webp)
 
-![Three islands shown in five projections. In Web Mercator Greenland expands in both directions. In Gall-Peters it spreads horizontally and flattens vertically relative to the red reference.](islands.png)
+![Three islands shown in five projections. In Web Mercator Greenland expands in both directions. In Gall-Peters it spreads horizontally and flattens vertically relative to the red reference.](islands.webp)
