@@ -2,6 +2,7 @@
 title: 'Gallery'
 subtitle: Maps and plots
 permalink: /gallery
+show_sidetoc: true
 header_type: hero
 header_image: /assets/img/site/banner.png
 excerpt: A selection of cartography, Wikimedia contributions and visualizations from the blog.
@@ -124,6 +125,15 @@ gallery_previews:
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Population_per_km2_in_Spain_%282011%29.svg/960px-Population_per_km2_in_Spain_%282011%29.svg.png"
 ---
 
+This page gathers a selection of maps and plots from my posts, followed by some
+of the maps I have shared on Wikimedia Commons. Select any image to see it in
+full size.
+
+## Blog
+
+Featured plots used on my posts.
+
+{% include snippets/masonry.html internal="featured" image_alts=page.gallery_alts image_previews=site.data.gallery_previews index_sort="basename" index_sort_asc=true photoswipe=true %}
 
 ## Wikimedia
 
@@ -142,10 +152,3 @@ https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Organ_donor_rate_per_mi
 https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Population_per_km2_in_Spain_%282011%29.svg/3840px-Population_per_km2_in_Spain_%282011%29.svg.png" %}
 
 {% include snippets/carousel.html external=externalgallery image_alts=page.gallery_alts image_previews=page.gallery_previews label="Maps published on Wikimedia Commons" random="true" controls="true" indicators="true" photoswipe=true %}
-
-
-## Blog
-
-Featured plots used on my posts.
-
-{% include snippets/masonry.html internal="featured" image_alts=page.gallery_alts image_previews=site.data.gallery_previews index_sort="basename" index_sort_asc=true photoswipe=true %}
