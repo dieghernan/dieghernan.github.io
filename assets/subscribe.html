@@ -1,0 +1,45 @@
+---
+layout: minimal
+title: Subscribe
+permalink: /subscribe/
+sitemap: false
+include_on_search: false
+---
+{%- comment -%}
+  chulapa2's assets/subscribe.html with the newsletter form before the feeds.
+  This copy replaces the theme's page, so theme updates need carrying over.
+{%- endcomment -%}
+{%- include snippets/ui.html -%}
+<main class="container py-5">
+  <h1>{{ ui.feeds.subscribe | default: ui_en.feeds.subscribe | escape }}</h1>
+  {% include custom/newsletter.html %}
+  <h2>Feeds</h2>
+  <p>{{ ui.feeds.subscribe_intro | default: ui_en.feeds.subscribe_intro | escape }}</p>
+  <ul class="list-unstyled d-flex flex-wrap gap-2 mb-4">
+    <li><a class="btn-solid theme-primary" href="{{ '/atom.xml' | relative_url | escape }}">{{ ui.feeds.atom | default: ui_en.feeds.atom | escape }}</a></li>
+    <li><a class="btn-outline theme-primary" href="{{ '/rss.xml' | relative_url | escape }}">{{ ui.feeds.rss | default: ui_en.feeds.rss | escape }}</a></li>
+    <li><a class="btn-outline theme-primary" href="{{ '/feed.json' | relative_url | escape }}">{{ ui.feeds.json | default: ui_en.feeds.json | escape }}</a></li>
+  </ul>
+  <h2>{{ ui.feeds.recent | default: ui_en.feeds.recent | escape }}</h2>
+  {%- include snippets/feed-entries.html %}
+  {%- if alldocs.size == 0 %}
+  <p>{{ ui.feeds.empty | default: ui_en.feeds.empty | escape }}</p>
+  {%- else %}
+  <ul class="list-unstyled">
+    {%- for entry in alldocs limit: 20 %}
+    {%- include snippets/canonical-url.html url=entry.url canonical=entry.canonical_url %}
+    {%- assign entry_date = entry.date %}
+    {%- if entry_date == site.time %}{%- assign entry_date = entry.last_modified_at %}{%- endif %}
+    {%- assign entry_title_html = entry.title | markdownify | remove: '<p>' | remove: '</p>' | strip %}
+    <li class="border-top py-3">
+      <h3 class="h5 mb-1"><a href="{{ canonical_url | escape }}">{{ entry_title_html }}</a></h3>
+      <time datetime="{{ entry_date | date_to_xmlschema }}">{% include snippets/short-date.html date=entry_date %}</time>
+      {%- if entry.excerpt %}
+      {%- include snippets/document-excerpt.html document=entry words=32 %}
+      <p class="mb-0">{{ excerpt_html }}</p>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</main>

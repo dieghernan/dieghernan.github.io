@@ -1,0 +1,26 @@
+{%- comment -%}
+  Disfora newsletter sign-up, with the theme's colors (assets/css/custom.scss).
+  Disfora and the Cloudflare check it runs load when the form is about to be
+  seen, so readers who do not reach it make no request to them. The form only
+  works on the published domain.
+{%- endcomment -%}
+<aside class="newsletter-signup my-7" aria-label="Get new posts by email">
+  <div data-disfora-newsletter="d7c33d0a-f616-4449-b80c-78b11096bbad"></div>
+  <noscript><p>JavaScript is needed to show the newsletter form. You can follow the <a href="{{ '/atom.xml' | relative_url }}">Atom feed</a> instead.</p></noscript>
+  <p class="small fg-secondary mt-3 mb-0">New posts by email. See the <a href="{{ '/privacy' | relative_url }}">privacy policy</a>.</p>
+</aside>
+<script>
+  (() => {
+    const form = document.querySelector("[data-disfora-newsletter]");
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      const script = document.createElement("script");
+      script.src = "https://disfora.com/public/disfora.js";
+      script.async = true;
+      script.dataset.floatingButton = "false";
+      document.head.append(script);
+    }, { rootMargin: "400px" });
+    observer.observe(form.parentElement);
+  })();
+</script>

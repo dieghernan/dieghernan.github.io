@@ -13,6 +13,7 @@ social_image_height: 630
 social_image_type: image/jpeg
 seo_title: "One World: R packages, maps and open-source projects"
 social_title: "One World: R packages, maps and open-source projects"
+show_newsletter: true
 ---
 
 ## <a href="./blog" class="fg-body text-decoration-none">Recent posts</a>
