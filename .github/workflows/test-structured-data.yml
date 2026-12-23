@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build site with Jekyll
-        run: bundle exec jekyll build --config _config.yml,_config_build.yml
+        run: bundle exec jekyll build --config _config.yml,_misc/config_build.yml
         env:
           JEKYLL_ENV: production
           JEKYLL_GITHUB_TOKEN: ${{ github.token }}

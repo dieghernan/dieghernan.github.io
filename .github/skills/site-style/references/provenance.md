@@ -72,8 +72,8 @@ The user explicitly requires project-wide formatting with **air** for R
 scripts and **styler** for R code in Rmd sources. This is a formatting rule,
 not permission to refactor code or execute analyses.
 
-`_maintenance/references-audit.md` records the reference normalization and
-its intentional exceptions. `_maintenance/link-audit.md` records preserved
+`_misc/maintenance/references-audit.md` records the reference normalization and
+its intentional exceptions. `_misc/maintenance/link-audit.md` records preserved
 links and explains why crawler restrictions are inconclusive.
 
 Chulapa alert syntax appears in existing published posts and project pages.

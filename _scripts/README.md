@@ -1,7 +1,8 @@
 # Scripts
 
-This directory contains site-maintenance utilities, project-specific scripts
-and tests. Run commands from the repository root.
+This directory contains site-maintenance utilities and tests. Run commands from
+the repository root. In **RStudio**, open the project and use the **Terminal**
+tab.
 
 ## Standard.site utilities
 
@@ -44,17 +45,16 @@ and tests. Run commands from the repository root.
 - `webmentions.py` sends outgoing Webmentions. See the
   [Webmentions documentation](../README.md#outgoing-webmentions) for the
   workflow and dry-run instructions.
-- `postal-codes-spain.R` renders the postal-code project image. Its
-  prerequisites and invocation are documented in the script header.
-- `../_Rmd/light_images.R` makes the light copies in `assets/img/cards/` that
+- `../_Rmd/R/light_images.R` makes the light copies in `assets/img/cards/` that
   headers and listing cards use. `renderblog_v2.R` calls it when it converts
-  the figures of a post. For other pages, pass their paths:
+  the figures of a post. For other pages, run in the **R** console:
 
-  ```sh
-  Rscript _Rmd/light_images.R collections/_projects/gifs.md
+  ```r
+  source("_Rmd/R/light_images.R")
+  light_front_matter("collections/_projects/gifs.md")
   ```
 
-- `flights.R` and `DemoMadrid.R` are project-specific R scripts.
+- Project-specific **R** scripts live in [`_misc/scripts/`](../_misc/scripts/).
 - `test_*.py` contains Python tests. See the repository
   [checks](../README.md#checks) for test commands and requirements.
 

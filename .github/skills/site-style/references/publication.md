@@ -58,7 +58,7 @@ Match existing entries by DOI or canonical URL across posts, projects and
 drafts. Reuse the same bibliographic text for the same work and version, and
 keep corresponding Rmd and Markdown reference sections identical. Keep
 documented exceptions, including the requested wording for Goerlich's
-working paper. Consult `_maintenance/references-audit.md` for legacy decisions.
+working paper. Consult `_misc/maintenance/references-audit.md` for legacy decisions.
 
 Confirm metadata with publishers and repositories. Cross-check DOI and
 bibliographic fields through Crossref, DataCite and OpenAlex as appropriate.
@@ -145,16 +145,16 @@ Primary documentation:
 
 ## Render integration
 
-Inspect `_Rmd/renderblog_v2.R` and the current post-specific wrapper before
-changing a rendering workflow. Check which function the wrapper calls.
-Sources are in `_Rmd/`, article outputs in `collections/_posts/` or
-`collections/_drafts/` and images in `assets/img/blog/` or
-`assets/img/drafts/` respectively.
+Inspect `_Rmd/R/renderblog_v2.R` and the scripts that call it before
+changing a rendering workflow. Sources are in `_Rmd/`, or `_Rmd/drafts/` for
+drafts, article outputs in `collections/_posts/` or `collections/_drafts/` and
+images in `assets/img/blog/` or `assets/img/drafts/` respectively.
 
-Use `_Rmd/recreate_all.R` for selected published posts and
-`_Rmd/recreate_drafts.R` for drafts. Pass the Rmd filenames from the repository
-root. The hidden `setup` chunk for an ordinary published post uses the
-following defaults.
+Use `_Rmd/R/recreate_all.R` for selected published posts and
+`_Rmd/R/recreate_drafts.R` for drafts. The user works in **RStudio**: name the
+files in the list of each script and run it with **Source**. From a terminal,
+pass the Rmd filenames from the repository root. The hidden `setup` chunk for an
+ordinary published post uses the following defaults.
 
 ```r
 knitr::opts_chunk$set(

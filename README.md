@@ -24,11 +24,13 @@ Featured packages include [tidyterra](https://dieghernan.github.io/tidyterra/), 
 | [_pages/](_pages/) | About, projects, gallery, archives and other site pages. |
 | [collections/_posts/](collections/_posts/) | Published blog articles in Markdown. |
 | [collections/_projects/](collections/_projects/) | Individual project pages. |
-| [_Rmd/](_Rmd/) | R Markdown sources for tutorials and mapping experiments. The [post workflow](_Rmd/README.md) covers writing, rendering with `source()`, previewing and publishing. |
+| [_Rmd/](_Rmd/) | R Markdown sources for tutorials and mapping experiments. The [post workflow](_Rmd/README.md) covers writing, rendering from **RStudio**, previewing and publishing. |
 | [_scripts/](_scripts/) | Site-maintenance utilities, project scripts and tests. See the [script guide](_scripts/README.md). |
-| [_includes/](_includes/) and [_layouts/](_layouts/) | Site customizations that extend **Chulapa**. |
+| [_includes/](_includes/), [_layouts/](_layouts/) and [_plugins/](_plugins/) | Site customizations that extend **Chulapa**. |
+| [_data/](_data/) | Data that the pages and metadata read. |
 | [assets/](assets/) | Styles, scripts and other static assets. |
 | [_config.yml](_config.yml) | **Jekyll** configuration and site settings. |
+| [_misc/](_misc/) | Everything that is not part of the blog: experiments, copies for DEV, audits and one-off scripts. See its [guide](_misc/README.md). |
 | [llms.txt](llms.txt) | A curated guide to the site for language models. |
 
 ## Run locally
@@ -81,7 +83,7 @@ The structured-data workflow builds the site before checking its rendered
 JSON-LD. To run the same checks locally:
 
 ```sh
-bundle exec jekyll build --config _config.yml,_config_build.yml
+bundle exec jekyll build --config _config.yml,_misc/config_build.yml
 python -m unittest discover -s _scripts -p test_structured_data.py
 ```
 

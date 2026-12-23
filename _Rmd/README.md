@@ -1,21 +1,30 @@
 # Write and publish a post
 
-Posts with **R** code are written here as `.Rmd` files. The scripts render
-each one to Markdown in `collections/` and its figures to WebP in
-`assets/img/`. Write new posts in the `.Rmd` and keep it in sync with the
+Posts with **R** code are written here as `.Rmd` files:
+
+| Path | Contents |
+| --- | --- |
+| `_Rmd/` | Sources of published posts, named with their date |
+| [`_Rmd/drafts/`](drafts/) | Sources of drafts, without a date |
+| [`_Rmd/R/`](R/) | Scripts that render them |
+
+The scripts render each one to Markdown in `collections/` and its figures to
+WebP in `assets/img/`. Write new posts in the `.Rmd` and keep it in sync with the
 generated Markdown. When reconciling editorial differences in a published
 post, use the published Markdown as the source of truth. If rendering is
 out of scope, synchronize safe editorial changes directly in both files.
 
 ## In short
 
-1. [Write](#1-write-the-draft) `_Rmd/my-post.Rmd`. Give each figure a label and
-   a `fig-alt`, and use one of them as `header_image` and `social_image`.
-2. [Render the draft](#2-render-and-preview-it) with
-   `Rscript _Rmd/recreate_drafts.R my-post.Rmd` and preview it with
-   `bundle exec jekyll serve --drafts`.
-3. [Turn it into a post](#3-turn-it-into-a-post): add the date to the name,
-   change the image paths and render it with `recreate_all.R`.
+1. [Write](#1-write-the-draft) `_Rmd/drafts/my-post.Rmd`. Give each figure a
+   label and a `fig-alt`, and use one of them as `header_image` and
+   `social_image`.
+2. [Render the draft](#2-render-and-preview-it): name it in the list of
+   `recreate_drafts.R` and select **Source**. Preview it with
+   `bundle exec jekyll serve --drafts` in the **Terminal** tab.
+3. [Turn it into a post](#3-turn-it-into-a-post): move it out of `drafts/`, add
+   the date to the name, change the image paths and render it with
+   `recreate_all.R`.
 4. [Check it](#4-check-it) and [publish it](#5-publish-it) with every file that
    changed.
 
@@ -32,13 +41,21 @@ For the details, see [Light images](#light-images).
 
 ## Before you start
 
-Run every command from the repository root. In RStudio or Positron, use
-`source()` from an R session started without trailing command-line arguments.
-The draft and post scripts then use the file lists at the top of each script.
-Set the relevant list to the files you want to render before sourcing it.
-From a terminal, pass the filenames to `Rscript` to select them for that run.
+Open `dieghernan.github.io.Rproj` in **RStudio**. The console and the
+**Terminal** tab then start at the repository root, where every script and
+command in this guide must run.
 
-| Script | Use |
+- **Render with Source, not Knit.** Open the script and select **Source**, or
+  run `source()` in the console. **Knit** skips the scripts: it neither converts
+  the figures nor writes the Markdown to `collections/`. Running single chunks
+  while you write is fine.
+- **Check the list first.** `recreate_drafts.R` and `recreate_all.R` render the
+  files in the list at the top of each script. Leave only the ones you want
+  uncommented and save the script.
+
+Without **RStudio**, see [Render from a terminal](#render-from-a-terminal).
+
+| Script in `R/` | Use |
 | --- | --- |
 | `recreate_drafts.R` | Render drafts to `collections/_drafts/` |
 | `recreate_all.R` | Render published posts to `collections/_posts/` |
@@ -53,7 +70,7 @@ proportions from existing Markdown without running the Rmd or rewriting
 images, run from the repository root:
 
 ```r
-source("_Rmd/article_image_ratios.R")
+source("_Rmd/R/article_image_ratios.R")
 update_article_image_ratios("collections/_posts/2026-12-04-never-trust-a-map.md")
 ```
 
@@ -69,8 +86,8 @@ appear as `<U+00B7>` in the figures and the text. If that happens, unset
 
 ## 1. Write the draft
 
-1. Create `_Rmd/my-post.Rmd`, without a date. Copy the front matter and the
-   `setup` chunk from a recent draft or post, with `dpi = 200`. If the plots
+1. Create `_Rmd/drafts/my-post.Rmd`, without a date. Copy the front matter and
+   the `setup` chunk from a recent draft or post, with `dpi = 200`. If the plots
    use **showtext**, set `showtext::showtext_opts()` to the same dpi, or their
    text comes out tiny.
 2. Point `header_image` and `social_image` to the figure for the cover, named
@@ -86,23 +103,29 @@ covers figure alt text, chunk options and APA 7 references.
 
 ## 2. Render and preview it
 
-Set the `drafts` list in `recreate_drafts.R` to include `my-post.Rmd`, then run:
+1. Open `_Rmd/R/recreate_drafts.R` and name the draft in its list:
 
-```r
-source("_Rmd/recreate_drafts.R")
-```
+   ```r
+   drafts <- c(
+     "my-post.Rmd"
+   )
+   ```
 
-Or render that file from a terminal:
+2. Save it and select **Source**, or run in the console:
 
-```sh
-Rscript _Rmd/recreate_drafts.R my-post.Rmd
-```
+   ```r
+   source("_Rmd/R/recreate_drafts.R")
+   ```
 
-Start the preview server from a terminal:
+3. Start the preview server in the **Terminal** tab and open
+   [localhost:4000](http://localhost:4000/):
 
-```sh
-bundle exec jekyll serve --drafts
-```
+   ```sh
+   bundle exec jekyll serve --drafts
+   ```
+
+   Leave it running. After each render, wait for **Jekyll** to rebuild the site
+   and reload the page.
 
 The render script formats the R code with **styler**, makes the light copy
 of the cover and updates its dimensions. To format an Rmd on its own, use
@@ -111,33 +134,32 @@ them.
 
 ## 3. Turn it into a post
 
-1. Rename the source with the publication date:
-
-   ```sh
-   git mv _Rmd/my-post.Rmd _Rmd/2027-01-15-my-post.Rmd
-   ```
-
-2. In the `.Rmd`:
+1. In the **Files** pane, move `my-post.Rmd` from `_Rmd/drafts/` to `_Rmd/` with
+   **More > Move** and rename it with the publication date:
+   `2027-01-15-my-post.Rmd`.
+2. In the `.Rmd`, with **Find/Replace**:
    - Set `dpi = 300`, also in `showtext_opts()` if it has its own value.
    - Change the image paths from `assets/img/drafts/my-post-` to
      `assets/img/blog/2027-01-15-my-post-`.
    - Add the `r-bloggers` tag if the post should reach R-bloggers.
-3. Set the `posts` list in `recreate_all.R` to include
-   `2027-01-15-my-post.Rmd`, then run:
+3. Open `_Rmd/R/recreate_all.R` and leave only the new post in its list. Any
+   other uncommented post is rendered again:
 
    ```r
-   source("_Rmd/recreate_all.R")
+   posts <- c(
+     "2027-01-15-my-post.Rmd"
+     # "2026-12-04-never-trust-a-map.Rmd"
+   )
    ```
 
-   Or render that file from a terminal:
+4. Save it and select **Source**, or run in the console:
 
-   ```sh
-   Rscript _Rmd/recreate_all.R 2027-01-15-my-post.Rmd
+   ```r
+   source("_Rmd/R/recreate_all.R")
    ```
 
-4. Delete the draft: `collections/_drafts/my-post.md`, its figures in
-   `assets/img/drafts/` and its own render script, if it has one. Remove it
-   from the list in `recreate_drafts.R`.
+5. Delete `collections/_drafts/my-post.md` and its figures in
+   `assets/img/drafts/`. Remove the draft from the list in `recreate_drafts.R`.
 
 ## 4. Check it
 
@@ -149,17 +171,18 @@ them.
 
 ## 5. Publish it
 
-Commit the `.Rmd`, the Markdown, the new images in `assets/img/blog/` and
-`assets/img/cards/` and the deleted draft, then push to `main`. GitHub Actions
+In the **Git** pane, stage the `.Rmd`, the Markdown, the new images in
+`assets/img/blog/` and `assets/img/cards/`, the changed files in `_data/` and
+the deleted draft. If you featured a figure, add `assets/img/feat/` and
+`_pages/gallery.md`. Commit and push to `main`. GitHub Actions
 deploys the site, updates the search index, notifies IndexNow and sends the
 Webmentions.
 
 ## 6. Share it
 
-1. For DEV, run `source("_Rmd/render_devto.R")` or
-   `Rscript _Rmd/render_devto.R`. It converts every post and
-   project, so commit only the new file in `_experiments/devto/` and discard
-   the other changes.
+1. For DEV, open `_Rmd/R/render_devto.R` and select **Source**. It converts
+   every post and project, so commit only the new file in `_misc/devto/` and
+   discard the other changes in the **Git** pane.
 2. As copies on R-bloggers, Substack or DEV go live, add their public permalinks
    under `syndication` in both the `.Rmd` and the Markdown, and push again.
 
@@ -178,17 +201,11 @@ when it saves at least a quarter of the cover, so listings, the search and the
 header on phones load it. Projects that show the cover as a large header photo
 leave it out.
 
-For a page without an `.Rmd`, such as a project, run:
+For a page without an `.Rmd`, such as a project, run in the console:
 
 ```r
-source("_Rmd/light_images.R")
+source("_Rmd/R/light_images.R")
 light_front_matter("collections/_projects/my-project.md")
-```
-
-Or run it from a terminal:
-
-```sh
-Rscript _Rmd/light_images.R collections/_projects/my-project.md
 ```
 
 To feature a figure in the gallery, add `#| gallery: true` to its chunk.
@@ -198,3 +215,15 @@ shows. To take it out, remove the option, both images, its text in
 `_pages/gallery.md` and its line in `_data/gallery_previews.yml`.
 
 Images on other sites need a manual step, described in the script's header.
+
+## Render from a terminal
+
+The scripts also take the files as arguments, which replace their lists for that
+run:
+
+```sh
+Rscript _Rmd/R/recreate_drafts.R my-post.Rmd
+Rscript _Rmd/R/recreate_all.R 2027-01-15-my-post.Rmd
+Rscript _Rmd/R/light_images.R collections/_projects/my-project.md
+Rscript _Rmd/R/render_devto.R
+```

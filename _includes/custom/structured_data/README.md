@@ -60,7 +60,7 @@ learning of an upstream metadata change or reviewing its archived status.
 7. After metadata changes, build and check the rendered output:
 
    ```sh
-   bundle exec jekyll build --config _config.yml,_config_build.yml
+   bundle exec jekyll build --config _config.yml,_misc/config_build.yml
    py -m unittest discover -s _scripts -p test_structured_data.py
    ```
 

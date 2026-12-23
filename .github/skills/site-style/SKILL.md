@@ -149,7 +149,7 @@ dimensions on the final WebP.
   See the publication reference for identifier checks and mobile-friendly links.
 - A 403, timeout or crawler failure is not proof of a dead link. Do not remove
   an attribution or silently replace a historical source with a newer edition.
-  See the existing `_maintenance/` audits before reopening settled decisions.
+  See the existing `_misc/maintenance/` audits before reopening settled decisions.
 
 ## Rmd source and generated Markdown
 
