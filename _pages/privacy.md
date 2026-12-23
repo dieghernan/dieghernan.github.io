@@ -103,6 +103,10 @@ The form appears on the [about page](https://dieghernan.github.io/about), in the
 when you scroll near it. At that point your browser connects to Disfora, which
 can see your IP address even if you do not send anything.
 
+The [chulapa2 documentation](https://dieghernan.github.io/chulapa2/docs#get-help)
+has a similar form for questions about the theme. It works in the same way and
+can also receive the address of your site, if you choose to give it.
+
 ## Other services
 
 Pages load resources from third parties, which can see your IP address when
