@@ -23,7 +23,7 @@ From a terminal, pass the filenames to `Rscript` to select them for that run.
 
 Rendering a post or draft refreshes its figure proportions in
 `_data/article_image_ratios.yml`. Jekyll uses them to reserve space for
-local figures while the browser defers downloading them. To refresh the
+local figures until they download. To refresh the
 proportions from existing Markdown without running the Rmd or rewriting
 images, run from the repository root:
 

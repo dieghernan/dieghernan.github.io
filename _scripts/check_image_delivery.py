@@ -26,7 +26,7 @@ class ImageMarkup(HTMLParser):
         super().__init__()
         self.ratios = {}
         self.cards = []
-        self.lazy = set()
+        self.images = set()
         self.stack = []
         self.style_key = None
         self.feed(html)
@@ -40,8 +40,8 @@ class ImageMarkup(HTMLParser):
             self.style_key = attrs.get("data-article-image-ratios")
         if tag == "img" and attrs.get("src"):
             src = attrs["src"]
-            if attrs.get("loading") == "lazy" and any(inside for _, inside in self.stack):
-                self.lazy.add(src)
+            if any(inside for _, inside in self.stack):
+                self.images.add(src)
             if "chulapa-indexcard-img" in classes:
                 self.cards.append(attrs)
 
@@ -110,8 +110,8 @@ def verify(site):
             if images != expected.get(key):
                 errors.append(f"{relative}: rendered ratios differ from the registry for {key}")
             for src in images:
-                if not any(img.endswith(src) for img in markup.lazy):
-                    errors.append(f"{relative}: ratio has no matching lazy image for {src}")
+                if not any(img.endswith(src) for img in markup.images):
+                    errors.append(f"{relative}: ratio has no matching image for {src}")
                 try:
                     figure_bytes += local_image(site, src)[1]
                     figures += 1
