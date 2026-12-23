@@ -622,27 +622,6 @@ December). <em>Final numbers 2017</em>.
   </a>
 </aside>
 
-<aside class="newsletter-signup my-7" aria-label="Get new posts by email">
-  <div data-disfora-newsletter="d7c33d0a-f616-4449-b80c-78b11096bbad"></div>
-  <noscript><p>JavaScript is needed to show the newsletter form. You can follow the <a href="/atom.xml">Atom feed</a> instead.</p></noscript>
-  <p class="small fg-secondary mt-3 mb-0">New posts by email. See the <a href="/privacy">privacy policy</a>.</p>
-</aside>
-<script>
-  (() => {
-    const form = document.querySelector("[data-disfora-newsletter]");
-    const observer = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      observer.disconnect();
-      const script = document.createElement("script");
-      script.src = "https://disfora.com/public/disfora.js";
-      script.async = true;
-      script.dataset.floatingButton = "false";
-      document.head.append(script);
-    }, { rootMargin: "400px" });
-    observer.observe(form.parentElement);
-  })();
-</script>
-
 
 <footer class="mt-5 small" aria-label="Syndicated copies">
   <p class="mb-1">Also published on</p>
@@ -686,6 +665,27 @@ December). <em>Final numbers 2017</em>.
   </details>
 </section>
 <script src="/assets/js/webmentions.js" defer></script>
+
+<aside class="newsletter-signup my-7" aria-label="Get new posts by email">
+  <div data-disfora-newsletter="d7c33d0a-f616-4449-b80c-78b11096bbad"></div>
+  <noscript><p>JavaScript is needed to show the newsletter form. You can follow the <a href="/atom.xml">Atom feed</a> instead.</p></noscript>
+  <p class="small fg-secondary mt-3 mb-0">New posts by email. See the <a href="/privacy">privacy policy</a>.</p>
+</aside>
+<script>
+  (() => {
+    const form = document.querySelector("[data-disfora-newsletter]");
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      const script = document.createElement("script");
+      script.src = "https://disfora.com/public/disfora.js";
+      script.async = true;
+      script.dataset.floatingButton = "false";
+      document.head.append(script);
+    }, { rootMargin: "400px" });
+    observer.observe(form.parentElement);
+  })();
+</script>
 
 <a class="u-bridgy-fed d-none" href="https://fed.brid.gy/" hidden="from-humans">Invisible link for fed.brid.gy</a>
           </article>
