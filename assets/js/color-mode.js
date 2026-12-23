@@ -4,12 +4,19 @@
   // chulapa stored the visitor's choice under this key.
   const legacyStorageKey = "chulapa-theme";
   const prefersDark = matchMedia("(prefers-color-scheme: dark)");
-  let mode = root.dataset.bsTheme || "light";
+  // chulapa-skin.initial-mode: system starts first visits in the device's mode.
+  let mode = root.dataset.chulapaInitialMode || root.dataset.bsTheme || "light";
 
   // System mode still sets data-bs-theme so Bootstrap's mode rules apply.
   function applyMode() {
     const system = prefersDark.matches ? "dark" : "light";
     root.dataset.bsTheme = mode === "system" ? system : mode;
+  }
+
+  // Ignore unknown values. "auto" is chulapa's name for the system mode.
+  function readMode(stored) {
+    if (stored === "light" || stored === "dark") mode = stored;
+    if (stored === "system" || stored === "auto") mode = "system";
   }
 
   prefersDark.addEventListener("change", () => {
@@ -25,8 +32,7 @@
         localStorage.removeItem(legacyStorageKey);
       }
     }
-    if (stored === "light" || stored === "dark") mode = stored;
-    if (stored === "system" || stored === "auto") mode = "system";
+    readMode(stored);
   } catch {
     // Keep the site's primary mode when storage is unavailable.
   }
@@ -75,5 +81,13 @@
     }
 
     updateMenus();
+
+    // The browser reports choices made in the site's other tabs.
+    addEventListener("storage", ({ key, newValue }) => {
+      if (key !== storageKey) return;
+      readMode(newValue);
+      applyMode();
+      updateMenus();
+    });
   }, { once: true });
 })();
