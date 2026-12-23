@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-US" data-bs-theme="light" data-chulapa-initial-mode="system" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
   <head>
-    <!-- chulapa2 Jekyll Theme - v0.1.0-alpha.1 -->
+    <!-- chulapa2 Jekyll Theme - v1.0.0-alpha.2.dev -->
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
@@ -133,7 +133,7 @@
             <img src="https://dieghernan.github.io/assets/img/favicons/android-chrome-72x72.png" width="30" height="30" alt="">
             <span>One World</span>
           </a>
-          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
+          <dialog class="drawer drawer-end" id="primary-menu" tabindex="-1" aria-labelledby="primary-menu-title"
                   data-more-label="More">
             <div class="drawer-header">
               <h2 class="drawer-title" id="primary-menu-title"><span>One World</span></h2>
@@ -331,6 +331,32 @@ to your data. I may pause or stop the newsletter at any time.</p>
 Disfora, Cloudflare and Algolia. Their own terms apply, and I am not
 responsible for their content or availability.</p>
 
+<h2 id="contact" aria-label="Contact">Contact<a href="#contact" class="chulapa-heading-anchor" title="Permalink to Contact"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Contact</span></a></h2>
+
+<p>If you have a question about reusing something, or want to report a problem
+with the site, send me a message.</p>
+
+<div class="contact-form my-7">
+  <div data-disfora-form-id="f14a67c8-6813-45e1-900d-c9b629d9489e"></div>
+  <noscript><p>JavaScript is needed to show the contact form. You can write to <a href="mailto:dev.dieghernan@gmail.com">dev.dieghernan@gmail.com</a> instead.</p></noscript>
+  <p class="small fg-secondary mt-3 mb-0">See the <a href="/privacy#contact-form">privacy policy</a>.</p>
+</div>
+<script>
+  (() => {
+    const form = document.querySelector("[data-disfora-form-id]");
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      const script = document.createElement("script");
+      script.src = "https://disfora.com/public/disfora.js";
+      script.async = true;
+      script.dataset.floatingButton = "false";
+      document.head.append(script);
+    }, { rootMargin: "400px" });
+    observer.observe(form.parentElement);
+  })();
+</script>
+
 <h2 id="changes" aria-label="Changes">Changes<a href="#changes" class="chulapa-heading-anchor" title="Permalink to Changes"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Changes</span></a></h2>
 
 <p>I may update these terms. The date below shows the latest version.</p>
@@ -347,14 +373,14 @@ responsible for their content or availability.</p>
                 <i class="bi bi-list" aria-hidden="true"></i>On this page
               </button>
             </div>
-            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" tabindex="-1" aria-labelledby="chulapa-sidetoc-title">
               <div class="drawer-header">
                 <h2 class="drawer-title" id="chulapa-sidetoc-title">On this page</h2>
                 <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#content-and-reuse" class="nav-link">Content and reuse</a></li><li class="nav-item d-block"><a href="#no-warranty" class="nav-link">No warranty</a></li><li class="nav-item d-block"><a href="#comments" class="nav-link">Comments</a></li><li class="nav-item d-block"><a href="#newsletter" class="nav-link">Newsletter</a></li><li class="nav-item d-block"><a href="#external-links-and-services" class="nav-link">External links and services</a></li><li class="nav-item d-block"><a href="#changes" class="nav-link">Changes</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#content-and-reuse" class="nav-link">Content and reuse</a></li><li class="nav-item d-block"><a href="#no-warranty" class="nav-link">No warranty</a></li><li class="nav-item d-block"><a href="#comments" class="nav-link">Comments</a></li><li class="nav-item d-block"><a href="#newsletter" class="nav-link">Newsletter</a></li><li class="nav-item d-block"><a href="#external-links-and-services" class="nav-link">External links and services</a></li><li class="nav-item d-block"><a href="#contact" class="nav-link">Contact</a></li><li class="nav-item d-block"><a href="#changes" class="nav-link">Changes</a></li></ul>
                 </nav>
               </div>
             </dialog>
@@ -368,6 +394,7 @@ responsible for their content or availability.</p>
         <nav aria-label="Footer links">
           <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-8 mb-0">
             <li><a class="d-flex" href="https://dieghernan.github.io/subscribe/" title="Subscribe" aria-label="Subscribe"><i class="bi bi-rss fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://dieghernan.github.io/about#get-in-touch" title="Contact" aria-label="Contact"><i class="bi bi-envelope fs-xl" aria-hidden="true"></i></a></li>
             <li><a class="d-flex" href="https://github.com/dieghernan" title="GitHub" aria-label="GitHub"><i class="bi bi-github fs-xl" aria-hidden="true"></i></a></li>
             <li><a class="d-flex" href="https://www.r-bloggers.com/" title="R-bloggers" aria-label="R-bloggers"><i class="icon-r-bloggers fs-xl" aria-hidden="true"></i></a></li>
             <li><a class="d-flex" href="https://oneworldwithr.substack.com/" title="Substack" aria-label="Substack"><i class="bi bi-substack fs-xl" aria-hidden="true"></i></a></li>
