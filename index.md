@@ -19,7 +19,7 @@ social_title: "One World: R packages, maps and open-source projects"
 {: .mb-12 }
 
 <div class="blog-listing-cards">
-  {% include custom/listing-cards.html documents=site.posts limit=3 %}
+  {% include custom/listing-cards.html documents=site.posts limit=3 priority=true %}
 </div>
 
 <div class="text-end">

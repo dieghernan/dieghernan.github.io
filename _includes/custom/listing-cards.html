@@ -10,7 +10,16 @@
   {%- assign filename = cover | split: '/' | last -%}
   {%- assign thumbnail = filename | prepend: '/assets/img/cards/series/' | absolute_url | escape -%}
   {%- capture source -%}src="{{ original }}" alt="" loading="lazy"{%- endcapture -%}
-  {%- capture responsive -%}{{ source }} srcset="{{ thumbnail }} 800w, {{ original }} 1200w" sizes="auto, (min-width: 576px) 9vw, 100vw"{%- endcapture -%}
+  {%- capture responsive -%}{{ source }} srcset="{{ thumbnail }} 800w, {{ original }} 1200w" sizes="(min-width: 576px) 9vw, 100vw"{%- endcapture -%}
   {%- assign cards = cards | replace: source, responsive -%}
 {%- endfor -%}
+{%- comment -%}
+  Listings are short, so their covers load with the page instead of waiting
+  for scroll. Without a loading attribute, the theme would make them lazy.
+  priority=true: the page's first list, whose first cover shows on opening.
+{%- endcomment -%}
+{%- if include.priority -%}
+  {%- assign cards = cards | replace_first: ' loading="lazy"', ' loading="eager" fetchpriority="high"' -%}
+{%- endif -%}
+{%- assign cards = cards | replace: ' loading="lazy"', ' loading="eager"' -%}
 {{ cards }}
