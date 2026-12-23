@@ -5,12 +5,12 @@
 {%- if page.show_kofi %}
 {% include custom/kofi.html %}
 {%- endif %}
-{%- if page.show_newsletter %}
-{% include custom/newsletter.html %}
-{%- endif %}
 {% include custom/syndication.html %}
 {%- if page.show_webmentions %}
 {% include custom/webmentions.html %}
+{%- endif %}
+{%- if page.show_newsletter %}
+{% include custom/newsletter.html %}
 {%- endif %}
 {%- unless layout.chulapa_collection_list or layout.chulapa_microformats_feed %}
 <a class="u-bridgy-fed d-none" href="https://fed.brid.gy/" hidden="from-humans">Invisible link for fed.brid.gy</a>
