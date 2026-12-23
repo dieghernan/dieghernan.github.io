@@ -65,6 +65,13 @@ The site links to other sites and uses third-party services such as GitHub,
 Disfora, Cloudflare and Algolia. Their own terms apply, and I am not
 responsible for their content or availability.
 
+## Contact
+
+If you have a question about reusing something, or want to report a problem
+with the site, send me a message.
+
+{% include custom/contact.html %}
+
 ## Changes
 
 I may update these terms. The date below shows the latest version.

@@ -3,7 +3,7 @@ title: Privacy policy
 subtitle: What One World collects and why.
 permalink: /privacy
 header_type: base
-excerpt: How One World handles analytics, comments, mentions and the newsletter.
+excerpt: How One World handles analytics, comments, mentions, messages and the newsletter.
 description: "Privacy policy for One World, the site of dieghernan."
 include_on_search: false
 last_modified_at: 2026-12-23
@@ -22,8 +22,8 @@ You can reach me about privacy at
 
 - I do not sell your data or use it for advertising.
 - The site uses analytics to understand which pages are read.
-- If you comment, mention a post or subscribe to the newsletter, the service
-  you use stores what you send.
+- If you comment, mention a post, subscribe to the newsletter or send me a
+  message, the service you use stores what you send.
 - You can ask me to see, correct or delete your data at any time.
 
 ## Hosting
@@ -86,6 +86,23 @@ Newsletter emails are sent from my own account,
 link, and you can also write to me to be removed. I keep your address until you
 unsubscribe or ask me to delete it.
 
+## Contact form
+
+The contact form is optional. I use what you send only to read your message and
+reply to you. The legal basis is my legitimate interest in answering the people
+who write to me or, for requests about your data, my legal obligation to
+respond.
+
+[Disfora](https://disfora.com/privacy) runs the form and stores the messages
+for me. It receives what you write in the form, including your name and email
+address. I delete messages when I no longer need them to deal with your
+request.
+
+The form appears on the [about page](https://dieghernan.github.io/about), in the
+[terms of use](https://dieghernan.github.io/terms) and on this page. It loads
+when you scroll near it. At that point your browser connects to Disfora, which
+can see your IP address even if you do not send anything.
+
 ## Other services
 
 Pages load resources from third parties, which can see your IP address when
@@ -108,8 +125,15 @@ European Union under their own privacy policies.
 
 Under the GDPR you can ask to access, correct, delete or export your personal
 data, and object to or restrict how it is used. You can withdraw your consent
-to the newsletter at any time. Write to me at the address above. You can also
-complain to the [Spanish Data Protection Agency](https://www.aepd.es/).
+to the newsletter at any time. You can also complain to the [Spanish Data
+Protection Agency](https://www.aepd.es/).
+
+## Contact
+
+For anything about your data, write to me at
+[dev.dieghernan@gmail.com](mailto:dev.dieghernan@gmail.com) or use this form.
+
+{% include custom/contact.html %}
 
 ## Changes
 

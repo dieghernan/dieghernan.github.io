@@ -32,3 +32,9 @@ Explore my [projects]({{ '/projects' | relative_url }}), browse the [gallery]({{
 You can find my code on [GitHub](https://github.com/dieghernan) and follow me on [Mastodon](https://fosstodon.org/@dhernangomez) or [Bluesky](https://bsky.app/profile/dieghernan.bsky.social).
 
 My [ORCID profile](https://orcid.org/0000-0001-8457-4658) connects my work with my author identity.
+
+## Get in touch
+
+Questions, ideas or something to work on together? Send me a message.
+
+{% include custom/contact.html %}
