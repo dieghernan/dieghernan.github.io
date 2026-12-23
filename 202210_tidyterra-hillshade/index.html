@@ -408,7 +408,7 @@
           <aside class="lg:col-2 pt-5" aria-label="Author">
             <div class="chulapa-author p-author h-card d-flex flex-column gap-2 lg:text-center small">
               <div class="d-flex lg:flex-column align-items-center gap-2">
-                <span class="avatar avatar-xl"><img class="avatar-img bg-body u-photo" src="https://dieghernan.github.io/assets/img/site/avatar.png" alt="" loading="lazy"></span>
+                <span class="avatar avatar-xl"><img class="avatar-img bg-body u-photo" src="https://dieghernan.github.io/assets/img/site/avatar.png" alt=""></span>
                 <a class="fw-bold p-name u-url" href="https://dieghernan.github.io/">dieghernan</a>
               </div>
               <div class="d-flex lg:flex-column flex-wrap align-items-center gap-2">
@@ -469,7 +469,7 @@ produce informative yet beautiful maps. If you are interested in this topic and
 you work with <strong>R</strong>, you have probably seen this map:</p>
 
 <p><a href="https://timogrossenbacher.ch/content/images/size/w2000/2023/07/bm-thematic-bivariate-map-with-legend-1-2.png" data-photoswipe="image">
-<img loading=lazy data-chulapa-deferred src="https://timogrossenbacher.ch/content/images/size/w2000/2023/07/bm-thematic-bivariate-map-with-legend-1-2.png" alt="Map of Swiss municipalities over shaded relief. A nine-color legend combines average income and income inequality, measured by the Gini coefficient." />
+<img src="https://timogrossenbacher.ch/content/images/size/w2000/2023/07/bm-thematic-bivariate-map-with-legend-1-2.png" alt="Map of Swiss municipalities over shaded relief. A nine-color legend combines average income and income inequality, measured by the Gini coefficient." />
 </a></p>
 
 <p>The production of this map by <a href="https://timogrossenbacher.ch/bivariate-maps-with-ggplot2-and-sf/">Timo
@@ -590,7 +590,7 @@ to convert the object to <code class="language-plaintext highlighter-rouge">Spat
   </span><span class="n">example_theme</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20221017-1-autoplot-1.webp" alt="Elevation map of Romania. Colors represent altitude and highlight the arc of the Carpathian Mountains." width="100%" /></p>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20221017-1-autoplot-1.webp" alt="Elevation map of Romania. Colors represent altitude and highlight the arc of the Carpathian Mountains." width="100%" /></p>
 
 <h2 id="hillshading" aria-label="Hillshading">Hillshading<a href="#hillshading" class="chulapa-heading-anchor" title="Permalink to Hillshading"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Hillshading</span></a></h2>
 
@@ -635,7 +635,7 @@ does not add terrain information or modify the hillshading algorithm.</p>
 </span><span class="c1">#&gt; &lt;SpatRaster&gt; resampled to 501501 cells.</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20221017-2-hillroye-1.webp" alt="Grayscale hillshade map of Romania, revealing the Carpathian mountain arc through simulated light and shadow." width="100%" /></p>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20221017-2-hillroye-1.webp" alt="Grayscale hillshade map of Romania, revealing the Carpathian mountain arc through simulated light and shadow." width="100%" /></p>
 
 <p>We can also do the following hack to avoid the use of a <code class="language-plaintext highlighter-rouge">scale_fill_*</code> (via
 <strong>ggplot2</strong> or via <code class="language-plaintext highlighter-rouge">ggnewscale::new_scale_fill()</code>):</p>
@@ -679,7 +679,7 @@ number of cells are the same.</p>
 </span><span class="n">hill_plot</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20221017-3-hillalt-1.webp" alt="Alternative grayscale hillshade map of Romania, showing terrain relief with a different shading calculation." width="100%" /></p>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20221017-3-hillalt-1.webp" alt="Alternative grayscale hillshade map of Romania, showing terrain relief with a different shading calculation." width="100%" /></p>
 
 <h2 id="selecting-colors" aria-label="Selecting colors">Selecting colors<a href="#selecting-colors" class="chulapa-heading-anchor" title="Permalink to Selecting colors"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Selecting colors</span></a></h2>
 
@@ -707,7 +707,7 @@ distance among colors is the same:</p>
   </span><span class="n">scale_fill_gradientn</span><span class="p">(</span><span class="n">colours</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">grad</span><span class="p">,</span><span class="w"> </span><span class="n">na.value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">NA</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20221017-regular-gradient-1.webp" alt="Elevation map of Romania using a regular color gradient. Green lowlands surround the higher Carpathian Mountains." width="100%" /></p>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20221017-regular-gradient-1.webp" alt="Elevation map of Romania using a regular color gradient. Green lowlands surround the higher Carpathian Mountains." width="100%" /></p>
 
 <p>For that reason, <strong>tidyterra</strong> provides additional gradients whose colors are
 placed unevenly with the goal of providing a better understanding of the maps:</p>
@@ -720,7 +720,7 @@ placed unevenly with the goal of providing a better understanding of the maps:</
   </span><span class="n">scale_fill_gradientn</span><span class="p">(</span><span class="n">colours</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">grad_hypso</span><span class="p">,</span><span class="w"> </span><span class="n">na.value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">NA</span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20221017-hypso-gradient-1.webp" alt="Elevation map of Romania using a hypsometric color gradient to distinguish lowlands, uplands and mountain peaks." width="100%" /></p>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20221017-hypso-gradient-1.webp" alt="Elevation map of Romania using a hypsometric color gradient to distinguish lowlands, uplands and mountain peaks." width="100%" /></p>
 
 <p>Can you notice the difference? In the first map greens are the dominant color.
 However greens are representing a wide range of elevations (0-750 meters) that
@@ -786,22 +786,22 @@ extra touch rounding up and down the range of values to the nearest 500.</p>
 
 <div class="chulapa-masonry my-5" data-photoswipe-gallery="masonry">
   <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-1.webp" aria-label="Open image 1">
-    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-1.webp" alt="" loading="lazy" data-chulapa-deferred="" />
+    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-1.webp" alt="" />
   </a>
   <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-2.webp" aria-label="Open image 2">
-    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-2.webp" alt="" loading="lazy" data-chulapa-deferred="" />
+    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-2.webp" alt="" />
   </a>
   <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-3.webp" aria-label="Open image 3">
-    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-3.webp" alt="" loading="lazy" data-chulapa-deferred="" />
+    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-3.webp" alt="" />
   </a>
   <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-4.webp" aria-label="Open image 4">
-    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-4.webp" alt="" loading="lazy" data-chulapa-deferred="" />
+    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-4.webp" alt="" />
   </a>
   <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-5.webp" aria-label="Open image 5">
-    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-5.webp" alt="" loading="lazy" data-chulapa-deferred="" />
+    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-5.webp" alt="" />
   </a>
   <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-6.webp" aria-label="Open image 6">
-    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-6.webp" alt="" loading="lazy" data-chulapa-deferred="" />
+    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-6.webp" alt="" />
   </a>
 </div>
 
@@ -863,7 +863,7 @@ with <code class="language-plaintext highlighter-rouge">ggplot_build()</code> be
 </span><span class="n">base_plot</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20221017-5-blend-1.webp" alt="Relief map of Romania combining elevation colors with hillshade so mountain slopes remain visible beneath the color gradient." width="100%" /></p>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20221017-5-blend-1.webp" alt="Relief map of Romania combining elevation colors with hillshade so mountain slopes remain visible beneath the color gradient." width="100%" /></p>
 
 <p>The opaque elevation layer inside the blend covers the scale-trained layer
 underneath, which supplies the legend. The legend shows the elevation palette
@@ -920,7 +920,7 @@ used by <strong>ggblend</strong>.</p>
   </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<p><img loading=lazy data-chulapa-deferred src="https://dieghernan.github.io/assets/img/blog/20221017-6-finalplot-1.webp" alt="Relief map of Romania with elevation colors and hillshade highlighting the Carpathian arc, accompanied by an altitude legend." width="100%" /></p>
+<p><img src="https://dieghernan.github.io/assets/img/blog/20221017-6-finalplot-1.webp" alt="Relief map of Romania with elevation colors and hillshade highlighting the Carpathian arc, accompanied by an altitude legend." width="100%" /></p>
 
 <iframe class="chulapa-spotify d-block w-100 rounded-5 border-0 my-5" src="https://open.spotify.com/embed/track/1KP6ieHBqTmEjqLy75gAEn" title="High by Lighthouse Family on Spotify" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
 <p class="visually-hidden-focusable"><a href="https://open.spotify.com/track/1KP6ieHBqTmEjqLy75gAEn">Open High by Lighthouse Family on Spotify</a></p>
@@ -1205,6 +1205,7 @@ cross-blended hypsometric tints. <em>Cartographic Perspectives</em>, (69), 31–
     </footer>
     <script type="module" src="https://dieghernan.github.io/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/carousel.js"></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/gallery-images.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_photoswipe.js" data-chulapa-photoswipe
             data-viewer-label="Image gallery"
             data-viewer-image="Image viewer"
@@ -1214,7 +1215,6 @@ cross-blended hypsometric tints. <em>Cartographic Perspectives</em>, (69), 31–
             data-viewer-previous="Previous"
             data-viewer-next="Next"
             data-viewer-error="The image cannot be loaded."></script>
-    <script type="module" src="https://dieghernan.github.io/assets/js/content-images.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/embeds.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/sidetoc.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_search.js"></script>
