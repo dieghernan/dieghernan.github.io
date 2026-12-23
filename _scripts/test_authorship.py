@@ -37,6 +37,10 @@ class AuthorshipTests(unittest.TestCase):
         self.assertEqual(urls[:2], [HOME, HOME.rstrip("/")])
         self.assertIn("https://github.com/dieghernan", urls[2:])
         self.assertIn("https://fosstodon.org/@dhernangomez", urls[2:])
+        # Without a name, Bridgy Fed shows the link as "Link".
+        rel_urls = parsed(SITE / "index.html")["rel-urls"]
+        names = [rel_urls[url].get("text") or rel_urls[url].get("title") for url in urls[2:]]
+        self.assertEqual(names, ["GitHub", "Mastodon", "Bluesky", "ORCID", "Stack Overflow", "X"])
         rel_me = parsed(SITE / "index.html")["rels"]["me"]
         self.assertIn("https://github.com/dieghernan", rel_me)
         self.assertIn("https://fed.brid.gy/r/" + HOME, rel_me)

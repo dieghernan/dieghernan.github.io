@@ -20,7 +20,8 @@
   {% endfor %}
   {%- comment -%} Bridgy Fed drops the exact home page address and takes the next u-url as the profile's. Repeat it without the final slash, before the other links. {%- endcomment %}
   <a class="u-url" rel="me" href="{{ site.url }}">{{ profile.name | escape }}</a>
+  {%- comment -%} Bridgy Fed names each link after its title when the head already lists it without text. {%- endcomment %}
   {% for link in profile.links %}
-    <a class="u-url" rel="me" href="{{ link.url | escape }}">{{ profile.name | escape }} on {{ link.label | escape }}</a>
+    <a class="u-url" rel="me" href="{{ link.url | escape }}" title="{{ link.label | escape }}">{{ link.label | escape }}</a>
   {% endfor %}
 </div>
