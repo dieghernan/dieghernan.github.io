@@ -106,7 +106,18 @@
     <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
     <link rel="indieauth-metadata" href="https://indiekey.id/.well-known/oauth-authorization-server/s/j35a2ja6eg5casc2">
     <link rel="pingback" href="https://webmention.io/dieghernan.github.io/xmlrpc">
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8"></script>
+    <script>
+      (() => {
+        const load = () => {
+          const script = document.createElement("script");
+          script.src = "https://cloud.umami.is/script.js";
+          script.dataset.websiteId = "c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8";
+          document.head.append(script);
+        };
+        if (document.prerendering) document.addEventListener("prerenderingchange", load, { once: true });
+        else load();
+      })();
+    </script>
     <meta name="msvalidate.01" content="6AB8513679757EDD8E6978F8E8BC2508">
     <meta name="fediverse:creator" content="@dhernangomez@fosstodon.org">
     <meta name="theme-color" content="#22272e">
@@ -456,6 +467,17 @@ municipalities, base polygons, coordinates and imagery.</li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202612_never-trust-a-map/">Never trust a map</a></p>
+                    <p class="card-text small mb-0">All of them are dirty liars.</p>
+                  </div>
+                  <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-12-04T00:00:00+01:00">04 Dec 2026</time>
+                  </div>
+                </div>
+              </li>
+              <li class="carousel-item">
+                <div class="card chulapa-related h-100">
+                  <div class="card-body p-5 pb-2">
                     <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202203_Corona-timelapse/">Corona timelapse</a></p>
                     <p class="card-text small mb-0">Travel restrictions amidst the COVID crisis across time - a German perspective</p>
                   </div>
@@ -467,11 +489,11 @@ municipalities, base polygons, coordinates and imagery.</li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/201911_QuickR/">Quick <strong>R</strong>: Inset maps</a></p>
-                    <p class="card-text small mb-0">An alternative using plot()</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/201905_Leaflet_R_Jekyll/"><strong>Leaflet</strong>, <strong>R</strong>, Markdown, <strong>Jekyll</strong> and GitHub</a></p>
+                    <p class="card-text small mb-0">Make it work in 6 steps - a short tutorial</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-11-07T00:00:00+01:00">07 Nov 2019</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-05-20T00:00:00+02:00">20 May 2019</time> <data value="2021-05-30T00:00:00+02:00"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span></data>
                   </div>
                 </div>
               </li>
@@ -489,33 +511,22 @@ municipalities, base polygons, coordinates and imagery.</li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202312_bertin_dots/">Beautiful maps with <strong>R</strong> (V): Point densities</a></p>
-                    <p class="card-text small mb-0">Bertin’s dot density maps with <strong>R</strong> and GHSL</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202205_tidyterra/">Introducing <strong>tidyterra</strong></a></p>
+                    <p class="card-text small mb-0">Easily work with and plot SpatRasters</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2023-12-16T00:00:00+01:00">16 Dec 2023</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2022-05-25T00:00:00+02:00">25 May 2022</time>
                   </div>
                 </div>
               </li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/leaflet-providersESP/">Leaflet-providersESP</a></p>
-                    <p class="card-text small mb-0">Plugin for Leaflet.js</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202602_geobounds/">Introducing <strong>geobounds</strong></a></p>
+                    <p class="card-text small mb-0">Easy access to administrative boundaries from geoBoundaries</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2020-10-26T00:00:00+01:00">26 Oct 2020</time>
-                  </div>
-                </div>
-              </li>
-              <li class="carousel-item">
-                <div class="card chulapa-related h-100">
-                  <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/201904_Using-CountryCodes/">Using the <strong>CountryCodes</strong> database and <strong>sf</strong> package</a></p>
-                    <p class="card-text small mb-0">Vignette of the <strong>CountryCodes</strong> project</p>
-                  </div>
-                  <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-04-27T00:00:00+02:00">27 Apr 2019</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-02-12T00:00:00+01:00">12 Feb 2026</time> <data value="2026-11-14T00:00:00+01:00"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span></data>
                   </div>
                 </div>
               </li>

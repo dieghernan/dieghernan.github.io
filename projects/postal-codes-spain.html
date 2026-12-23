@@ -118,7 +118,18 @@
     <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
     <link rel="indieauth-metadata" href="https://indiekey.id/.well-known/oauth-authorization-server/s/j35a2ja6eg5casc2">
     <link rel="pingback" href="https://webmention.io/dieghernan.github.io/xmlrpc">
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8"></script>
+    <script>
+      (() => {
+        const load = () => {
+          const script = document.createElement("script");
+          script.src = "https://cloud.umami.is/script.js";
+          script.dataset.websiteId = "c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8";
+          document.head.append(script);
+        };
+        if (document.prerendering) document.addEventListener("prerenderingchange", load, { once: true });
+        else load();
+      })();
+    </script>
     <meta name="msvalidate.01" content="6AB8513679757EDD8E6978F8E8BC2508">
     <meta name="fediverse:creator" content="@dhernangomez@fosstodon.org">
     <meta name="theme-color" content="#22272e">
@@ -569,6 +580,17 @@ postales de España con SIG y datos abiertos. <em>Nosolosig</em>.
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202210_tidyterra-hillshade/">Hillshade, colors and marginal plots with <strong>tidyterra</strong> (I)</a></p>
+                    <p class="card-text small mb-0">How to overlay SpatRasters</p>
+                  </div>
+                  <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2022-10-17T00:00:00+02:00">17 Oct 2022</time> <data value="2026-10-25T00:00:00+02:00"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span></data>
+                  </div>
+                </div>
+              </li>
+              <li class="carousel-item">
+                <div class="card chulapa-related h-100">
+                  <div class="card-body p-5 pb-2">
                     <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/Country-Codes-and-International-Organizations/">Country codes &amp; organizations</a></p>
                     <p class="card-text small mb-0">A database with geocodes</p>
                   </div>
@@ -580,55 +602,44 @@ postales de España con SIG y datos abiertos. <em>Nosolosig</em>.
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202510_mapping-antarctica/">Mapping Antarctica</a></p>
-                    <p class="card-text small mb-0">Cool maps from the South Pole</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/201910_WikiMap1/">Wikipedia maps (I): Organ donor rates</a></p>
+                    <p class="card-text small mb-0">A choropleth map with <strong>R</strong></p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2025-10-25T00:00:00+02:00">25 Oct 2025</time> <data value="2026-11-14T00:00:00+01:00"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span></data>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-10-16T00:00:00+02:00">16 Oct 2019</time> <data value="2026-10-07T00:00:00+02:00"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span></data>
                   </div>
                 </div>
               </li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/corona-atlas/">Corona Atlas</a></p>
-                    <p class="card-text small mb-0">Historical international COVID-19 risk areas designated by German authorities</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202312_bertin_dots/">Beautiful maps with <strong>R</strong> (V): Point densities</a></p>
+                    <p class="card-text small mb-0">Bertin’s dot density maps with <strong>R</strong> and GHSL</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2021-04-30T00:00:00+02:00">30 Apr 2021</time> <data value="2026-10-07T00:00:00+02:00"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span></data>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2023-12-16T00:00:00+01:00">16 Dec 2023</time>
                   </div>
                 </div>
               </li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202602_geobounds/">Introducing <strong>geobounds</strong></a></p>
-                    <p class="card-text small mb-0">Easy access to administrative boundaries from geoBoundaries</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/201905_Where-in-the-world/">Where in the world?</a></p>
+                    <p class="card-text small mb-0">A <strong>leaflet</strong> map with the places I have flown</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2026-02-12T00:00:00+01:00">12 Feb 2026</time> <data value="2026-11-14T00:00:00+01:00"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span></data>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-05-13T00:00:00+02:00">13 May 2019</time>
                   </div>
                 </div>
               </li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202205_tidyterra/">Introducing <strong>tidyterra</strong></a></p>
-                    <p class="card-text small mb-0">Easily work with and plot SpatRasters</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/201912_Beautiful3/">Beautiful maps with <strong>R</strong> (III): Patterns and hatched maps</a></p>
+                    <p class="card-text small mb-0">A solution for black-and-white and academic maps</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2022-05-25T00:00:00+02:00">25 May 2022</time>
-                  </div>
-                </div>
-              </li>
-              <li class="carousel-item">
-                <div class="card chulapa-related h-100">
-                  <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/202203_Corona-timelapse/">Corona timelapse</a></p>
-                    <p class="card-text small mb-0">Travel restrictions amidst the COVID crisis across time - a German perspective</p>
-                  </div>
-                  <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2022-03-14T00:00:00+01:00">14 Mar 2022</time> <data value="2026-10-07T00:00:00+02:00"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span></data>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-12-12T00:00:00+01:00">12 Dec 2019</time> <data value="2026-10-07T00:00:00+02:00"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span></data>
                   </div>
                 </div>
               </li>
