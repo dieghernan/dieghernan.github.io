@@ -78,7 +78,7 @@
     const icon = document.createElement('i');
     icon.className = `bi bi-${type === 'in-reply-to' ? 'reply' : 'link-45deg'} fg-info`;
     icon.setAttribute('aria-hidden', 'true');
-    const text = document.createElement('span');
+    const text = document.createElement('div');
     text.className = 'text-truncate';
     const { title, detail } = describe(mention, url);
     const mentionLink = link(title, url);
@@ -90,9 +90,26 @@
       source.textContent = ` · ${detail}`;
       text.append(source);
     }
-    article.append(icon, text);
+    const body = document.createElement('div');
+    // Let long titles and replies shorten inside the row.
+    body.style.minWidth = '0';
+    body.append(text);
+    const reply = type === 'in-reply-to' ? replyText(mention.content?.text) : '';
+    if (reply) {
+      const quote = document.createElement('p');
+      quote.className = 'mb-0 text-truncate';
+      quote.textContent = reply;
+      body.append(quote);
+    }
+    article.append(icon, body);
     results.append(article);
     results.hidden = false;
+  }
+
+  // A reply in one line, without the names it is addressed to.
+  function replyText(value) {
+    if (typeof value !== 'string') return '';
+    return value.replace(/\s+/g, ' ').trim().replace(/^(?:@[\w.-]+(?:@[\w.-]+)?\s+)+/, '');
   }
 
   // Many sites send no author. Use the page's title then, or its host and path.
