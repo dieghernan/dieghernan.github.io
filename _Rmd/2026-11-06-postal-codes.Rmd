@@ -30,6 +30,7 @@ output:
     variant: gfm
     preserve_yaml: true
 header_image: https://dieghernan.github.io/assets/img/cards/2026-11-06-postal-codes-slovenia-postal-codes-1.webp
+image_small: https://dieghernan.github.io/assets/img/cards/series/2026-11-06-postal-codes-slovenia-postal-codes-1.webp
 social_image: https://dieghernan.github.io/assets/img/cards/2026-11-06-postal-codes-slovenia-postal-codes-1.webp
 schema_image:
   - "https://dieghernan.github.io/assets/img/blog/\

@@ -14,6 +14,7 @@ tags:
   - jekyll
   - html
 header_image: https://dieghernan.github.io/assets/img/cards/202610-webmentions-header.webp
+image_small: https://dieghernan.github.io/assets/img/cards/series/202610-webmentions-header.webp
 schema_image: https://dieghernan.github.io/assets/img/blog/202610-webmentions-header.webp
 social_image_width: 1200
 social_image_height: 633

@@ -25,6 +25,7 @@ tags:
   - music
   - r-bloggers
 header_image: https://dieghernan.github.io/assets/img/cards/202610_goode-map-1.webp
+image_small: https://dieghernan.github.io/assets/img/cards/series/202610_goode-map-1.webp
 social_image: https://dieghernan.github.io/assets/img/cards/202610_goode-map-1.webp
 social_image_width: 1200
 social_image_height: 649

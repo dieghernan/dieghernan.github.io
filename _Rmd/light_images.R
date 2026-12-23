@@ -11,7 +11,7 @@
 #   source("_Rmd/light_images.R")
 #   light_image("https://example.com/map.png", name = "my-map")
 #
-# Requires magick and rmarkdown.
+# Requires magick, rmarkdown and yaml.
 
 light_site <- "https://dieghernan.github.io/"
 light_dir <- "assets/img/cards/"
@@ -57,8 +57,8 @@ light_source <- function(path) {
   if (length(files)) files[1] else NA_character_
 }
 
-# Crop a header image to 16:9 for the Series page and return its path. Drafts
-# are left out: the page shows their header image instead.
+# Crop a cover to 16:9 for the listings and the Series page and return its path.
+# Drafts are left out: those pages show their full cover instead.
 series_cover <- function(path, width = 800, height = 450, quality = 80) {
   source <- light_source(path)
   if (is.na(source)) {
@@ -88,81 +88,120 @@ series_cover <- function(path, width = 800, height = 450, quality = 80) {
   output
 }
 
-# Index cards prefer the social cover, then fall back to the header cover.
-update_listing_thumbnails <- function(root = ".") {
-  root <- normalizePath(root, winslash = "/", mustWork = TRUE)
-  documents <- list.files(
-    file.path(root, "collections", c("_posts", "_projects")),
-    pattern = "\\.(md|markdown)$",
-    recursive = TRUE,
-    full.names = TRUE,
-    ignore.case = TRUE
-  )
-  covers <- unique(unlist(
-    lapply(documents, function(file) {
-      metadata <- rmarkdown::yaml_front_matter(file)
-      for (field in c(
-        "social_image",
-        "og_image",
-        "header_image",
-        "header_img"
-      )) {
-        value <- metadata[[field]]
-        if (
-          is.character(value) && length(value) == 1L && nzchar(trimws(value))
-        ) {
-          return(trimws(value))
-        }
+# Make the 800 px copies that the gallery shows for the featured plots. The
+# full image opens on click. `_data/gallery_previews.yml` pairs both files.
+light_gallery <- function() {
+  previews <- list()
+  for (path in list.files("assets/img/feat", full.names = TRUE)) {
+    name <- paste0("gallery/", tools::file_path_sans_ext(basename(path)))
+    output <- paste0(light_dir, name, ".webp")
+    if (!file.exists(output) || file.mtime(output) < file.mtime(path)) {
+      dir.create(dirname(output), recursive = TRUE, showWarnings = FALSE)
+      light_image(path, name = name, width = 800, height = 1200)
+    }
+    # Not worth a second file unless it saves at least a quarter.
+    if (file.size(output) > 0.75 * file.size(path)) {
+      unlink(output)
+      next
+    }
+    previews[[paste0("/", path)]] <- paste0("/", output)
+  }
+  yaml::write_yaml(previews, "_data/gallery_previews.yml")
+  invisible(previews)
+}
+
+# Add figures to the gallery: copy them to assets/img/feat/ and write their
+# alternative text in the page. `figures` holds the texts, named by path.
+light_feature <- function(figures, page = "_pages/gallery.md") {
+  text <- readChar(page, file.size(page), useBytes = TRUE)
+  Encoding(text) <- "UTF-8"
+  crlf <- grepl("\r\n", text, fixed = TRUE)
+  text <- gsub("\r\n", "\n", text, fixed = TRUE)
+  known <- rmarkdown::yaml_front_matter(page)$gallery_alts
+  entry_end <- ": >-(?:\\n    .*)+"
+  for (path in names(figures)) {
+    copy <- file.path("assets/img/feat", basename(path))
+    if (!identical(unname(tools::md5sum(copy)), unname(tools::md5sum(path)))) {
+      file.copy(path, copy, overwrite = TRUE)
+    }
+    key <- paste0("/", copy)
+    alt <- gsub("\\s+", " ", trimws(figures[[path]]))
+    if (is.na(alt) || !nzchar(alt)) {
+      warning("No fig-alt for the gallery: ", path, call. = FALSE)
+      next
+    }
+    if (identical(known[[key]], alt)) {
+      next
+    }
+    entry <- paste0(
+      "  \"",
+      key,
+      "\": >-\n",
+      paste0("    ", strwrap(alt, 75), collapse = "\n")
+    )
+    # Replace its entry, or add one after the last figure of the blog.
+    old <- regexpr(
+      paste0("  \"\\Q", key, "\\E\"", entry_end),
+      text,
+      perl = TRUE
+    )
+    if (old < 0) {
+      all <- gregexpr(
+        paste0("  \"/assets/img/feat/[^\"]+\"", entry_end),
+        text,
+        perl = TRUE
+      )[[1]]
+      if (all[1] < 0) {
+        stop("No gallery_alts entries to extend in ", page, call. = FALSE)
       }
-      NULL
-    }),
-    use.names = FALSE
-  ))
-  covers <- sub(
-    "^https://dieghernan\\.github\\.io(?=/)",
-    "",
-    covers,
+      last <- length(all)
+      cut <- all[last] + attr(all, "match.length")[last] - 1L
+      text <- paste0(
+        substr(text, 1, cut),
+        "\n",
+        entry,
+        substring(text, cut + 1L)
+      )
+    } else {
+      text <- paste0(
+        substr(text, 1, old - 1L),
+        entry,
+        substring(text, old + attr(old, "match.length"))
+      )
+    }
+    message("Gallery: ", copy)
+  }
+  if (crlf) {
+    text <- gsub("\n", "\r\n", text, fixed = TRUE)
+  }
+  writeBin(charToRaw(enc2utf8(text)), page)
+  invisible(figures)
+}
+
+# Set image_small, which listings show instead of the cover, to its 16:9 crop.
+# Phones also show it in the header when both images are the same. The band of
+# a post frames it alike, but the full photo of a project would look blurred.
+light_small <- function(front, cover, header = NULL, project = FALSE) {
+  crop <- paste0(
+    series_dir,
+    tools::file_path_sans_ext(basename(cover)),
+    ".webp"
+  )
+  # As in light_version(), only when it saves at least a quarter.
+  lighter <- file.exists(crop) && file.size(crop) <= 0.75 * file.size(cover)
+  if (!lighter || (project && identical(cover, header))) {
+    return(sub("(?m)^image_small:.*\\n", "", front, perl = TRUE))
+  }
+  value <- paste0(light_site, crop)
+  if (grepl("(?m)^image_small:", front, perl = TRUE)) {
+    return(light_set(front, "image_small", value))
+  }
+  sub(
+    "(?m)^(header_image:.*(?:\\n[ \\t]+.*)*)",
+    paste0("\\1\nimage_small: ", value),
+    front,
     perl = TRUE
   )
-  covers <- covers[grepl("^/assets/img/[^?#]+\\.webp$", covers)]
-  originals <- file.path(root, substring(covers, 2L))
-  crops <- file.path(root, series_dir, basename(covers))
-  smaller <- which(
-    file.size(crops) > 0 & file.size(crops) < file.size(originals)
-  )
-  valid <- vapply(
-    smaller,
-    function(i) {
-      tryCatch(
-        {
-          original <- magick::image_info(magick::image_read(originals[i]))
-          crop <- magick::image_info(magick::image_read(crops[i]))
-          nrow(original) == 1L &&
-            original$width == 1200L &&
-            nrow(crop) == 1L &&
-            crop$width == 800L &&
-            crop$height == 450L
-        },
-        error = function(error) FALSE
-      )
-    },
-    logical(1)
-  )
-  thumbnails <- sort(covers[smaller[valid]], method = "radix")
-
-  registry <- file.path(root, "_data", "listing_thumbnails.yml")
-  if (
-    file.exists(registry) && identical(yaml::read_yaml(registry), thumbnails)
-  ) {
-    return(invisible(thumbnails))
-  }
-  temporary <- tempfile(tmpdir = dirname(registry))
-  on.exit(unlink(temporary), add = TRUE)
-  yaml::write_yaml(thumbnails, temporary)
-  if (!file.rename(temporary, registry)) {
-    stop("Could not update listing thumbnails: ", registry, call. = FALSE)
-  }
-  invisible(thumbnails)
 }
 
 # Names, without extension, of the header and social images of a page.
@@ -235,6 +274,16 @@ light_front_matter <- function(files) {
       }
       path <- light_local_path(url)
       if (is.na(path)) {
+        if (startsWith(url, light_site) || startsWith(url, "/")) {
+          warning(
+            basename(file),
+            ": no file for ",
+            key,
+            ": ",
+            url,
+            call. = FALSE
+          )
+        }
         next
       }
       paths[[key]] <- light_version(path)
@@ -254,6 +303,7 @@ light_front_matter <- function(files) {
       paths$social_image
     }
     if (!is.null(social)) {
+      series_cover(social)
       info <- magick::image_info(magick::image_read(social))
       front <- light_set(front, "social_image_width", info$width[1])
       front <- light_set(front, "social_image_height", info$height[1])
@@ -261,6 +311,12 @@ light_front_matter <- function(files) {
         front,
         "social_image_type",
         paste0("image/", tolower(info$format[1]))
+      )
+      front <- light_small(
+        front,
+        social,
+        header = paths$header_image,
+        project = grepl("_projects/", file, fixed = TRUE)
       )
     }
 

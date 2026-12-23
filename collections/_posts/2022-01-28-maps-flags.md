@@ -23,6 +23,7 @@ tags:
   - rstats
   - r-bloggers
 header_image: https://dieghernan.github.io/assets/img/cards/20220128_flag-1.webp
+image_small: https://dieghernan.github.io/assets/img/cards/series/20220128_flag-1.webp
 redirect_from:
   - /202101_maps-flags/
 output:

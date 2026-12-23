@@ -27,6 +27,7 @@ output:
     variant: gfm
     preserve_yaml: yes
 header_image: https://dieghernan.github.io/assets/img/cards/202312_finalmap-1.webp
+image_small: https://dieghernan.github.io/assets/img/cards/series/202312_finalmap-1.webp
 mathjax: true
 bibliography: bertin.bib
 description: >-
@@ -49,8 +50,8 @@ new post by [Benjamin Nowak](https://twitter.com/BjnNowak) showing how to create
 a dot density map based on the work of the French cartographer [Jacques
 Bertin](https://en.wikipedia.org/wiki/Jacques_Bertin) (1918–2010):
 
-<a href="https://dieghernan.github.io/assets/img/misc/bertin.png" data-photoswipe="image">
-<img src="https://dieghernan.github.io/assets/img/misc/bertin.png" alt="Dot map of France from Jacques Bertin's Semiologie graphique. Dots of different sizes depict population concentrations.">
+<a href="https://dieghernan.github.io/assets/img/misc/bertin.webp" data-photoswipe="image">
+<img src="https://dieghernan.github.io/assets/img/misc/bertin.webp" alt="Dot map of France from Jacques Bertin's Semiologie graphique. Dots of different sizes depict population concentrations.">
 </a>
 
 In this post, I create a similar map for Iberia using graduated symbols to

@@ -148,4 +148,4 @@ https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Population_per_km2_in_S
 
 Featured plots used on my posts.
 
-{% include snippets/masonry.html internal="featured" image_alts=page.gallery_alts index_sort="basename" index_sort_asc=true photoswipe=true %}
+{% include snippets/masonry.html internal="featured" image_alts=page.gallery_alts image_previews=site.data.gallery_previews index_sort="basename" index_sort_asc=true photoswipe=true %}

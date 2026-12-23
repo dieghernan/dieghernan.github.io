@@ -32,6 +32,7 @@ output:
     variant: gfm
     preserve_yaml: true
 header_image: https://dieghernan.github.io/assets/img/cards/202510_good_pol-1.webp
+image_small: https://dieghernan.github.io/assets/img/cards/series/202510_good_pol-1.webp
 last_modified_at: 2026-11-14
 social_image_width: 1200
 social_image_height: 1051

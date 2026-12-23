@@ -11,6 +11,7 @@ description: >-
   Put the same circles on twelve world maps and see what each projection
   does to them.
 header_image: "https://dieghernan.github.io/assets/img/blog/2026-12-04-never-trust-a-map-og-lcc-1.webp"
+image_small: https://dieghernan.github.io/assets/img/cards/series/2026-12-04-never-trust-a-map-og-lcc-1.webp
 social_image: "https://dieghernan.github.io/assets/img/blog/2026-12-04-never-trust-a-map-og-lcc-1.webp"
 social_image_width: 1200
 social_image_height: 630

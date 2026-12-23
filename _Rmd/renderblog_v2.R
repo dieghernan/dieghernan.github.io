@@ -88,6 +88,16 @@ render_blog_v2 <- function(file, draft = FALSE, root = .renderblog_v2_root) {
   on.exit(setwd(old_wd), add = TRUE)
   covers <- light_covers(input)
 
+  # Figures with `gallery: true`, with their alternative text.
+  featured <- character()
+  feature <- function(path, options, number) {
+    if (!draft && isTRUE(options$gallery)) {
+      alt <- options$fig.alt
+      alt <- if (length(alt)) rep_len(alt, number)[number] else NA_character_
+      featured[sub(paste0(root, "/"), "", path, fixed = TRUE)] <<- alt
+    }
+  }
+
   old_knit <- knitr::opts_knit$get()
   old_chunk <- knitr::opts_chunk$get()
   old_hooks <- knitr::knit_hooks$get()
@@ -131,6 +141,7 @@ render_blog_v2 <- function(file, draft = FALSE, root = .renderblog_v2_root) {
         }
         if (grepl("\\.png$", path, ignore.case = TRUE)) {
           local_path <- convert_plot(local_path, options, root, covers)
+          feature(local_path, options, max(options$fig.cur, 1L))
         }
         absolute <- normalizePath(local_path, winslash = "/", mustWork = TRUE)
         prefix <- paste0(root, "/")
@@ -160,7 +171,11 @@ render_blog_v2 <- function(file, draft = FALSE, root = .renderblog_v2_root) {
     for (number in seq_len(count)) {
       local_path <- file.path(root, knitr::fig_path(".png", options, number))
       if (file.exists(local_path)) {
-        convert_plot(local_path, options, root, covers)
+        feature(
+          convert_plot(local_path, options, root, covers),
+          options,
+          number
+        )
       }
     }
     invisible()
@@ -177,7 +192,10 @@ render_blog_v2 <- function(file, draft = FALSE, root = .renderblog_v2_root) {
   light_front_matter(c(input, output))
   update_article_image_ratios(output, root)
   if (!draft) {
-    update_listing_thumbnails(root)
+    if (length(featured)) {
+      light_feature(featured)
+    }
+    light_gallery()
   }
   message("Post rendered: ", output)
   invisible(output)

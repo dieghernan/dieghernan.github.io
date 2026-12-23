@@ -7,6 +7,31 @@ generated Markdown. When reconciling editorial differences in a published
 post, use the published Markdown as the source of truth. If rendering is
 out of scope, synchronize safe editorial changes directly in both files.
 
+## In short
+
+1. [Write](#1-write-the-draft) `_Rmd/my-post.Rmd`. Give each figure a label and
+   a `fig-alt`, and use one of them as `header_image` and `social_image`.
+2. [Render the draft](#2-render-and-preview-it) with
+   `Rscript _Rmd/recreate_drafts.R my-post.Rmd` and preview it with
+   `bundle exec jekyll serve --drafts`.
+3. [Turn it into a post](#3-turn-it-into-a-post): add the date to the name,
+   change the image paths and render it with `recreate_all.R`.
+4. [Check it](#4-check-it) and [publish it](#5-publish-it) with every file that
+   changed.
+
+Rendering converts the figures to WebP, caps their width, makes the light
+copies of the cover and updates the front matter. These chunk options change
+what it does with a figure:
+
+| Option | Use |
+| --- | --- |
+| `#\| web_max_width: 1600` | Keep more detail than the usual 1200 px |
+| `#\| gallery: true` | Show the figure in the gallery once it is a post |
+
+For the details, see [Light images](#light-images).
+
+## Before you start
+
 Run every command from the repository root. In RStudio or Positron, use
 `source()` from an R session started without trailing command-line arguments.
 The draft and post scripts then use the file lists at the top of each script.
@@ -30,15 +55,6 @@ images, run from the repository root:
 ```r
 source("_Rmd/article_image_ratios.R")
 update_article_image_ratios("collections/_posts/2026-12-04-never-trust-a-map.md")
-```
-
-Rendering a published post also refreshes `_data/listing_thumbnails.yml`.
-The listing cards reuse existing 800 px Series crops when they are smaller
-than the 1200 px cover. To refresh the listing independently, run:
-
-```r
-source("_Rmd/light_images.R")
-update_listing_thumbnails()
 ```
 
 The renderer caps generated WebP figures at 1200 px wide, after cropping, and
@@ -155,8 +171,12 @@ The header and the listing cards show copies of up to 1200 pixels from
 wider than 1200 pixels or larger than 60 kB, points the front matter to it and
 refreshes it on later renders.
 
-Posts in a series also get a cover cropped to 16:9 in `assets/img/cards/series/`
-for the Series page. Commit it with the other images.
+Every post, but not a draft, also gets its cover cropped to 16:9 in
+`assets/img/cards/series/`, which the Series page uses too. Commit it with the
+other images. The renderer names that crop as `image_small` in the front matter
+when it saves at least a quarter of the cover, so listings, the search and the
+header on phones load it. Projects that show the cover as a large header photo
+leave it out.
 
 For a page without an `.Rmd`, such as a project, run:
 
@@ -170,5 +190,11 @@ Or run it from a terminal:
 ```sh
 Rscript _Rmd/light_images.R collections/_projects/my-project.md
 ```
+
+To feature a figure in the gallery, add `#| gallery: true` to its chunk.
+Rendering the post, but not the draft, copies it to `assets/img/feat/`, writes
+its `fig-alt` in `_pages/gallery.md` and makes the 800 px copy that the gallery
+shows. To take it out, remove the option, both images, its text in
+`_pages/gallery.md` and its line in `_data/gallery_previews.yml`.
 
 Images on other sites need a manual step, described in the script's header.

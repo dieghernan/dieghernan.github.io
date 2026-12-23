@@ -31,6 +31,7 @@ output:
     preserve_yaml: yes
   html_document:
 header_image: https://dieghernan.github.io/assets/img/cards/202402_bonne_proj-1.webp
+image_small: https://dieghernan.github.io/assets/img/cards/series/202402_bonne_proj-1.webp
 social_image_width: 1200
 social_image_height: 1374
 social_image_type: image/webp

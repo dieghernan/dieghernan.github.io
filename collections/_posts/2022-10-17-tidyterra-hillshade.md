@@ -30,6 +30,7 @@ output:
     variant: gfm
     preserve_yaml: yes
 header_image: https://dieghernan.github.io/assets/img/cards/20221017-6-finalplot-1.webp
+image_small: https://dieghernan.github.io/assets/img/cards/series/20221017-6-finalplot-1.webp
 description: >-
   Create relief maps in R by combining hillshade and elevation colors with
   terra, tidyterra and ggplot2.

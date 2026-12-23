@@ -15,6 +15,7 @@ tags:
   - music
   - r-bloggers
 header_image: https://dieghernan.github.io/assets/img/cards/20190505_benchmarkfunction-1.webp
+image_small: https://dieghernan.github.io/assets/img/cards/series/20190505_benchmarkfunction-1.webp
 output:
   md_document:
     variant: gfm

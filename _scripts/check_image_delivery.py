@@ -29,6 +29,7 @@ class ImageMarkup(HTMLParser):
         self.images = set()
         self.stack = []
         self.style_key = None
+        self.source = None
         self.feed(html)
 
     def handle_starttag(self, tag, attrs):
@@ -38,12 +39,16 @@ class ImageMarkup(HTMLParser):
             self.stack.append((tag, "e-content" in classes))
         if tag == "style":
             self.style_key = attrs.get("data-article-image-ratios")
+        if tag == "picture":
+            self.source = None
+        if tag == "source":
+            self.source = attrs.get("srcset")
         if tag == "img" and attrs.get("src"):
             src = attrs["src"]
             if any(inside for _, inside in self.stack):
                 self.images.add(src)
             if "chulapa-indexcard-img" in classes:
-                self.cards.append(attrs)
+                self.cards.append((attrs["src"], self.source))
 
     def handle_data(self, data):
         if self.style_key:
@@ -53,6 +58,8 @@ class ImageMarkup(HTMLParser):
             }
 
     def handle_endtag(self, tag):
+        if tag == "picture":
+            self.source = None
         if tag == "style":
             self.style_key = None
         for index in range(len(self.stack) - 1, -1, -1):
@@ -68,10 +75,22 @@ def local_image(directory, url):
         return image.size, path.stat().st_size
 
 
+def small_covers():
+    """Map each cover with an image_small to that lighter copy."""
+    covers = {}
+    for file in sorted((ROOT / "collections").glob("_p*/*.md")):
+        text = file.read_text(encoding="utf-8")
+        page = yaml.safe_load(text.split("---", 2)[1]) or {}
+        if page.get("image_small"):
+            cover = page.get("social_image") or page["header_image"]
+            covers[urlsplit(cover).path] = urlsplit(page["image_small"]).path
+    return covers
+
+
 def verify(site):
     data = ROOT / "_data"
     ratios = yaml.safe_load((data / "article_image_ratios.yml").read_text(encoding="utf-8"))
-    covers = set(yaml.safe_load((data / "listing_thumbnails.yml").read_text(encoding="utf-8")))
+    covers = small_covers()
     expected = {}
     errors = []
     for key, images in ratios.items():
@@ -86,13 +105,12 @@ def verify(site):
                 errors.append(f"{key}: cannot verify {src}: {error}")
 
     previews = {}
-    for cover in covers:
-        preview = "/assets/img/cards/series/" + cover.rsplit("/", 1)[-1]
+    for cover, preview in covers.items():
         try:
-            original_size, original_bytes = local_image(ROOT, cover)
+            _, original_bytes = local_image(ROOT, cover)
             preview_size, preview_bytes = local_image(ROOT, preview)
-            if original_size[0] != 1200 or preview_size != (800, 450) or preview_bytes >= original_bytes:
-                errors.append(f"{cover}: preview must be 800 × 450 and smaller than its 1200 px cover")
+            if preview_size != (800, 450) or preview_bytes >= original_bytes:
+                errors.append(f"{cover}: preview must be 800 × 450 and smaller than its cover")
             previews[cover] = (preview, original_bytes - preview_bytes)
         except OSError as error:
             errors.append(f"{cover}: cannot verify thumbnail assets: {error}")
@@ -120,20 +138,16 @@ def verify(site):
 
         if relative != "index.html" and not relative.startswith("blog/"):
             continue
-        for image in markup.cards:
-            cover = urlsplit(image["src"]).path
+        for src, source in markup.cards:
+            cover = urlsplit(src).path
             if cover not in previews:
                 continue
             preview = previews[cover][0]
-            candidates = [
-                (urlsplit(url).path, width)
-                for url, width in re.findall(r"(\S+)\s+(\d+w)", image.get("srcset", ""))
-            ]
-            if candidates != [(preview, "800w"), (cover, "1200w")]:
-                errors.append(f"{relative}: incorrect responsive candidates for {cover}")
+            if not source or urlsplit(source).path != preview:
+                # Another page can share the cover without a lighter copy.
                 continue
-            if not all((site / unquote(path).lstrip("/")).is_file() for path, _ in candidates):
-                errors.append(f"{relative}: missing responsive candidate for {cover}")
+            if not (site / unquote(preview).lstrip("/")).is_file():
+                errors.append(f"{relative}: missing lighter copy of {cover}")
                 continue
             cards += 1
             used_covers.add(cover)
@@ -141,9 +155,9 @@ def verify(site):
     if not emitted:
         errors.append("No registered article ratios were rendered. Use a full Jekyll build.")
     if not cards:
-        errors.append("No registered listing thumbnails were rendered.")
+        errors.append("No listing card rendered an image_small copy.")
     print(f"Figures: {figures} across {len(emitted)} pages, {figure_bytes:,} file bytes covered.")
-    print(f"Listing: {cards} card placements using {len(used_covers)} of {len(covers)} registered previews.")
+    print(f"Listing: {cards} card placements using {len(used_covers)} of {len(covers)} lighter covers.")
     print(f"Distinct rendered previews are {sum(previews[key][1] for key in used_covers):,} bytes lighter.")
     for key in sorted(expected.keys() - emitted):
         if not key.startswith("_drafts/"):

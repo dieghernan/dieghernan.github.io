@@ -15,6 +15,7 @@ tags:
   - rstats
   - project
 header_image: https://dieghernan.github.io/assets/img/misc/postal-codes-spain.webp
+image_small: https://dieghernan.github.io/assets/img/cards/series/postal-codes-spain.webp
 social_image: https://dieghernan.github.io/assets/img/cards/postal-codes-spain.webp
 date: 2026-11-03
 project_links:
