@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-US" data-bs-theme="light" data-chulapa-initial-mode="system" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
   <head>
-    <!-- chulapa2 Jekyll Theme - v0.1.0-beta.1 -->
+    <!-- chulapa2 Jekyll Theme - v0.1.0-alpha.1 -->
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
@@ -659,6 +659,27 @@ if you enjoyed the post, you can share it on your preferred social network.</p>
     <i class="icon-ko-fi me-3" aria-hidden="true"></i>Support my work on Ko-fi<span class="visually-hidden"> (opens in a new tab)</span>
   </a>
 </aside>
+
+<aside class="newsletter-signup my-7" aria-label="Get new posts by email">
+  <div data-disfora-newsletter="d7c33d0a-f616-4449-b80c-78b11096bbad"></div>
+  <noscript><p>JavaScript is needed to show the newsletter form. You can follow the <a href="/atom.xml">Atom feed</a> instead.</p></noscript>
+  <p class="small fg-secondary mt-3 mb-0">New posts by email. See the <a href="/privacy">privacy policy</a>.</p>
+</aside>
+<script>
+  (() => {
+    const form = document.querySelector("[data-disfora-newsletter]");
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      const script = document.createElement("script");
+      script.src = "https://disfora.com/public/disfora.js";
+      script.async = true;
+      script.dataset.floatingButton = "false";
+      document.head.append(script);
+    }, { rootMargin: "400px" });
+    observer.observe(form.parentElement);
+  })();
+</script>
 
 
 <footer class="mt-5 small" aria-label="Syndicated copies">
