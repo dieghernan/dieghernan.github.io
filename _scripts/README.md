@@ -14,7 +14,8 @@ and tests. Run commands from the repository root.
 
 - `standard-document-missing.mjs` checks the pages in the Bridgy Fed
   `site.standard.document` collection for a matching `<link>` in each page's
-  `<head>`. It makes requests to Bridgy Fed and the listed pages:
+  `<head>`. It prints the lines to add to the map and fails when any is
+  missing. It makes requests to Bridgy Fed and the listed pages:
 
   ```sh
   node _scripts/standard-document-missing.mjs

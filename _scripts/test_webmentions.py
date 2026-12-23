@@ -1,4 +1,5 @@
 """Offline tests: no external notifications or HTTP requests."""
+from datetime import date, timedelta
 from email.message import Message
 from pathlib import Path
 import tempfile
@@ -76,14 +77,48 @@ class WebmentionsTests(unittest.TestCase):
                 raise TimeoutError('receiver unavailable')
             return self.request(url, data)
         state = {'version': 3, 'posts': {}}
-        wm.process(self.posts, state, request=fail)
+        wm.process(self.posts, state, request=fail, today=date(2026, 1, 1))
         self.assertNotIn(TARGET, state['posts'][SOURCE])
         self.assertEqual(state['results'][SOURCE][TARGET], {
-            'status': 'retry_target', 'error': 'TimeoutError',
+            'status': 'retry_target', 'error': 'TimeoutError', 'attempts': 1,
+            'since': '2026-01-01', 'digest': self.post['digest'],
         })
         wm.process(self.posts, state, request=self.request)
         self.assertIn(TARGET, state['posts'][SOURCE])
         self.assertEqual(state['results'][SOURCE][TARGET], {'status': 'accepted'})
+
+    def failing_runs(self, target, days):
+        def fail(url, data=None):
+            if url == SOURCE:
+                return url, Message(), self.html
+            self.calls.append((url, data))
+            raise TimeoutError('unavailable')
+        self.html = article(f'<p>Hello <a href="{target}">world</a></p>')
+        self.post.update(digest=wm.Page(self.html).digest, targets=[target])
+        state = {'version': 3, 'posts': {}}
+        for day in days:
+            wm.process(self.posts, state, request=fail, today=date(2026, 1, 1) + timedelta(days=day))
+        return state, fail
+
+    def test_failing_target_is_abandoned_until_the_article_changes(self):
+        state, fail = self.failing_runs(TARGET, [0, 2, 4, 6, 7])
+        self.assertEqual(state['results'][SOURCE][TARGET]['status'], 'gave_up')
+        self.assertEqual(len(self.calls), 5)
+        wm.process(self.posts, state, request=fail, today=date(2026, 2, 1))
+        self.assertEqual(len(self.calls), 5)
+        self.html = self.html.replace('Hello', 'Updated')
+        self.post['digest'] = wm.Page(self.html).digest
+        wm.process(self.posts, state, request=fail, today=date(2026, 2, 1))
+        self.assertEqual(len(self.calls), 6)
+        self.assertEqual(state['results'][SOURCE][TARGET]['attempts'], 1)
+
+    def test_many_failures_in_a_few_days_keep_retrying(self):
+        state, _ = self.failing_runs(TARGET, [0] * 10 + [6])
+        self.assertEqual(state['results'][SOURCE][TARGET]['status'], 'retry_target')
+
+    def test_bridgy_fed_is_never_abandoned(self):
+        state, _ = self.failing_runs(BRIDGY, range(0, 60, 5))
+        self.assertEqual(state['results'][SOURCE][BRIDGY]['status'], 'retry_target')
 
     def test_stale_live_article_is_not_sent(self):
         state = {'version': 3, 'posts': {}}

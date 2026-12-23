@@ -53,6 +53,15 @@ class AuthorshipTests(unittest.TestCase):
                 self.assertEqual(author["properties"]["url"][0], url)
                 self.assertEqual(author["properties"]["photo"][0]["value"], photo)
 
+    def test_series_panel_stays_outside_the_article_content(self):
+        for relative in ("202612_never-trust-a-map/index.html", "projects/celestial-data/index.html"):
+            with self.subTest(article=relative):
+                html = (SITE / relative).read_text(encoding="utf-8")
+                self.assertEqual(html.count('class="chulapa-series-indices'), 1)
+                self.assertLess(html.index('class="chulapa-series-indices'), html.index('class="e-content"'))
+                entry, = [item for item in parsed(SITE / relative)["items"] if "h-entry" in item["type"]]
+                self.assertNotIn("chulapa-series", entry["properties"]["content"][0]["html"])
+
     def test_custom_atom_feeds_use_each_authors_canonical_url(self):
         ns = {"a": "http://www.w3.org/2005/Atom"}
         for filename in ("rbloggers.xml", "rweekly.xml"):

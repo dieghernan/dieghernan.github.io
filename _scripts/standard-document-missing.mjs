@@ -75,6 +75,13 @@ const url = value.site && value.path
 
 if (missing.length) {
   console.table(missing);
+  const lines = missing.filter(({ status }) => status === "Falta link")
+    .map(({ url, uri }) => `  ${JSON.stringify(new URL(url).pathname)}: ${JSON.stringify(uri)},`);
+  if (lines.length) {
+    console.log(`Para _data/standard_site_documents.json:\n${lines.join("\n")}`);
+  }
+  // Fail, so the scheduled workflow sends a notice.
+  process.exitCode = 1;
 } else {
   console.log("Todos los documentos tienen su link en el head.");
 }

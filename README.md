@@ -138,7 +138,9 @@ To add a new document to the map:
 
 4. Publish the blog and run the script again. The page no longer appears.
 
-The script reads the live site and changes no files.
+The script reads the live site and changes no files. The `Check standard.site
+links` workflow runs it every day and fails when a page lacks its link, so
+GitHub sends an email. Its log has the lines to add.
 
 WebFinger forwarding is not configured: GitHub Pages cannot provide the HTTP
 redirects with preserved query parameters that Bridgy Fed requires.
@@ -204,8 +206,10 @@ Subsequent runs skip unchanged deliveries and retry failed requests. Links
 without an endpoint are recorded, too. Edited articles can notify existing
 destinations again. Removing links or deleting posts does not send deletion
 notifications. For each source and target URL, `state.json` also retains the
-latest outcome (`accepted`, `no_endpoint`, `retry_source` or `retry_target`);
-retry outcomes include the exception type. Keep the state branch: restoring it
+latest outcome (`accepted`, `no_endpoint`, `retry_source`, `retry_target` or
+`gave_up`); failed outcomes include the exception type. A target that fails at
+least 5 times over 7 days or more is given up until its article changes. Bridgy
+Fed is always retried. Keep the state branch: restoring it
 from Git preserves delivery history and latest outcomes, whereas losing it
 causes the archive to be processed again.
 

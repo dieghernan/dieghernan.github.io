@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Send post Webmentions after deployment, using a durable per-target ledger."""
 import argparse
+from datetime import date, timedelta
 import hashlib
 from functools import partial
 from http.client import HTTPConnection, HTTPSConnection
@@ -17,6 +18,10 @@ from urllib.request import (build_opener, getproxies, HTTPHandler, HTTPSHandler,
 ORIGIN = 'https://dieghernan.github.io'
 LIMIT = 4 * 1024 * 1024
 LEDGER_VERSION = 3
+# Give up on a target after this many failures over at least this many days, so
+# neither a short outage nor several deployments in one day discard it.
+MAX_ATTEMPTS = 5
+MIN_RETRY_DAYS = 7
 
 
 def internal(url):
@@ -316,7 +321,26 @@ def discover(target, request=fetch):
     return None
 
 
-def process(posts, state, request=fetch, checkpoint=lambda: None):
+def failed_target(previous, digest, target, error, today):
+    """Count the failures of a target since the article last changed."""
+    if previous.get('digest') != digest:
+        previous = {}
+    attempts = previous.get('attempts', 0) + 1
+    since = previous.get('since', today.isoformat())
+    expired = (attempts >= MAX_ATTEMPTS
+               and today - date.fromisoformat(since) >= timedelta(days=MIN_RETRY_DAYS))
+    # Bridgy Fed publishes the article, so it is always retried.
+    return {
+        'status': 'gave_up' if expired and not bridgy_target(target) else 'retry_target',
+        'error': type(error).__name__,
+        'attempts': attempts,
+        'since': since,
+        'digest': digest,
+    }
+
+
+def process(posts, state, request=fetch, checkpoint=lambda: None, today=None):
+    today = today or date.today()
     if state is None:
         state = {'version': LEDGER_VERSION, 'posts': {}, 'results': {}}
     if state.get('version') not in (1, 2, LEDGER_VERSION) or not isinstance(state.get('posts'), dict):
@@ -351,7 +375,9 @@ def process(posts, state, request=fetch, checkpoint=lambda: None):
                 raise ValueError('Published article does not match the deployed artifact yet')
         except Exception as error:
             for target in pending:
+                previous = results.get(source, {}).get(target, {})
                 record_result(source, target, {
+                    **{key: previous[key] for key in ('attempts', 'since', 'digest') if key in previous},
                     'status': 'retry_source',
                     'error': type(error).__name__,
                 })
@@ -370,11 +396,13 @@ def process(posts, state, request=fetch, checkpoint=lambda: None):
                 seen[target] = post['digest']
                 record_result(source, target, {'status': result})
             except Exception as error:
-                record_result(source, target, {
-                    'status': 'retry_target',
-                    'error': type(error).__name__,
-                })
-                print(f'Retry target {target}: {type(error).__name__}: {error}')
+                previous = results.get(source, {}).get(target, {})
+                result = failed_target(previous, post['digest'], target, error, today)
+                if result['status'] == 'gave_up':
+                    seen[target] = post['digest']
+                record_result(source, target, result)
+                action = 'Gave up on' if result['status'] == 'gave_up' else 'Retry target'
+                print(f'{action} {target}: {type(error).__name__}: {error}')
     return state
 
 
