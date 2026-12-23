@@ -10,6 +10,8 @@
   const seen = new Set();
   // Avatars shown in each group. A last circle counts the rest.
   const visibleAvatars = 8;
+  // Four digits do not fit in the circle: 1,992 shows as 1K.
+  const shortCount = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 0, roundingMode: 'floor' });
   let page = 0;
 
   function safeURL(value) {
@@ -62,14 +64,12 @@
       }
       if (!group.more) {
         group.more = document.createElement('span');
-        group.more.className = 'avatar bg-subtle-info fg-emphasis-info fw-bold';
+        group.more.className = 'avatar border-secondary bg-subtle-info fs-sm fw-bold';
         group.more.setAttribute('role', 'img');
         group.list.append(group.more);
       }
       const rest = group.count - visibleAvatars;
-      group.more.textContent = `+${rest}`;
-      // Three digits need a smaller size to fit.
-      group.more.classList.toggle('fs-sm', rest > 99);
+      group.more.textContent = `+${shortCount.format(rest)}`;
       group.more.setAttribute('aria-label', `${rest} more`);
       return;
     }
@@ -131,7 +131,7 @@
 
   // A Bootstrap avatar: the author's photo, or their initial when there is none or it fails.
   function makeAvatar(avatar, authorName, photoURL) {
-    avatar.className = 'avatar text-decoration-none';
+    avatar.className = 'avatar border-secondary';
     // Take a whole character, so a name that starts with an emoji keeps it.
     const initial = () => { avatar.textContent = Array.from(authorName.trim())[0] || '?'; };
     const photo = safeURL(photoURL);
