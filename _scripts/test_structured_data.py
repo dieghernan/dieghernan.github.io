@@ -77,6 +77,19 @@ class StructuredDataTests(unittest.TestCase):
         html, _ = page("/about")
         self.assertNotIn('rel="site.standard.document"', html)
 
+    def test_articles_link_their_bridged_copy_by_canonical_url(self):
+        pattern = r'<link rel="alternate" type="application/activity\+json" href="([^"]+)">'
+        for url in ("/202612_never-trust-a-map/", "/projects/7egment/", "/projects/COVID19"):
+            with self.subTest(url=url):
+                html, _ = page(url)
+                head = html.split("</head>", 1)[0]
+                canonical, = re.findall(r'<link rel="canonical" href="([^"]+)">', head)
+                self.assertEqual(re.findall(pattern, head), ["https://fed.brid.gy/r/" + canonical])
+        for url in ("/", "/about"):
+            with self.subTest(url=url):
+                html, _ = page(url)
+                self.assertNotIn("application/activity+json", html.split("</head>", 1)[0])
+
     def test_profile_uses_the_shared_personal_identity(self):
         _, blocks = page("/about")
         profile, = [item for item in blocks if item.get("@type") == "ProfilePage"]

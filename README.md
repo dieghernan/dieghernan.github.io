@@ -123,6 +123,11 @@ redirects with preserved query parameters that Bridgy Fed requires.
 Jekyll's HTML redirects do not satisfy that requirement. The blog retains
 its Bridgy Fed address in the fediverse.
 
+Posts and project pages link their bridged copy with
+`<link rel="alternate" type="application/activity+json">`, so fediverse
+servers find it when someone searches for the page's URL. The custom head
+include adds the link.
+
 Publish through Webmentions sent by the `Send outgoing Webmentions` workflow
 after deployment. The [article footer include](_includes/custom/custom_article_footer.html)
 adds a hidden `u-bridgy-fed` link inside each article's `h-entry`, which the

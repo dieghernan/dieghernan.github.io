@@ -1,6 +1,6 @@
 ---
 title: Sfera
-subtitle: A Pebble <i class="bi bi-battery" aria-hidden="true"></i> project
+subtitle: A Pebble project <i class="bi bi-battery" aria-hidden="true"></i>
 excerpt: Sfera for Pebble Time Round is a highly customizable watch face that gets the most out of the smartwatch's capabilities. Set your preferences and enjoy this beautifully designed watch face.
 tags:
   - discontinued

@@ -3,6 +3,11 @@
 {%- if standard_site_document %}
     <link rel="site.standard.document" href="{{ standard_site_document | escape }}">
 {%- endif %}
+{%- comment -%} Lets fediverse servers find the bridged copy of an article from its URL. {%- endcomment -%}
+{%- if page.collection == 'posts' or page.collection == 'projects' -%}
+{%- include snippets/canonical-url.html url=page.url canonical=page.canonical_url %}
+    <link rel="alternate" type="application/activity+json" href="https://fed.brid.gy/r/{{ canonical_url | escape }}">
+{%- endif %}
 {% if page.profile_page %}{% include custom/profile-page.html %}{% endif %}
 {% if page.series_page %}{% include custom/series-jsonld.html %}{% endif %}
 {%- assign article_image_key = page.path | split: '/' | slice: -2, 2 | join: '/' -%}
