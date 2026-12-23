@@ -91,12 +91,11 @@ make_icons <- function(logo = logo_dir, folder = "assets/img/favicons") {
       magick::image_strip()
   }
 
-  android <- c(36, 48, 72, 96, 144, 192, 256, 384, 512)
+  # The navbar shows the first one and the manifest lists the others.
+  android <- c(72, 192, 512)
   icons <- c(
     setNames(android, paste0("android-chrome-", android, "x", android)),
-    "apple-touch-icon" = 180,
-    "favicon-32x32" = 32,
-    "favicon-16x16" = 16
+    "apple-touch-icon" = 180
   )
   for (name in names(icons)) {
     # A palette of 256 colors makes the files about three times lighter.
@@ -108,9 +107,19 @@ make_icons <- function(logo = logo_dir, folder = "assets/img/favicons") {
       )
   }
 
-  ico <- file.path(folder, "favicon.ico")
+  # Android crops this one to its own shape: the logo stays inside the central
+  # circle, 80% of the width, that is always visible.
+  magick::image_blank(512, 512, color = "black") |>
+    magick::image_composite(resize(448), gravity = "center") |>
+    magick::image_quantize(max = 256, colorspace = "sRGB", dither = FALSE) |>
+    magick::image_write(
+      file.path(folder, "maskable-512x512.png"),
+      format = "png8"
+    )
+
+  # Browsers also ask for this one at the root of the site.
   magick::image_join(lapply(c(48, 32, 16), resize)) |>
-    magick::image_write(ico, format = "ico")
+    magick::image_write("favicon.ico", format = "ico")
   file.copy(
     file.path(logo, "logo.svg"),
     file.path(folder, "favicon.svg"),
@@ -121,5 +130,3 @@ make_icons <- function(logo = logo_dir, folder = "assets/img/favicons") {
 }
 
 make_icons()
-# Browsers also ask for the icon at the root of the site.
-file.copy("assets/img/favicons/favicon.ico", "favicon.ico", overwrite = TRUE)

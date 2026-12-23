@@ -30,7 +30,12 @@ extr_cens <- ggplot(shp_cens) +
   ) +
   theme_void()
 
-ggsave("./assets/img/wiki/PorcExtMadrid2020.svg", width = 7, height = 7)
+dir.create("_misc/scripts/madrid-demographics", showWarnings = FALSE)
+ggsave(
+  "_misc/scripts/madrid-demographics/PorcExtMadrid2020.svg",
+  width = 7,
+  height = 7
+)
 
 
 extr_barr <- ggplot(shp_barrio) +
@@ -47,8 +52,16 @@ extr_barr <- ggplot(shp_barrio) +
   theme(legend.text = element_text(size = 20))
 
 extr_barr
-ggsave("./assets/img/wiki/PorcExtMadrid2020Barrio.svg", width = 7, height = 7)
-ggsave("./assets/img/wiki/PorcExtMadrid2020Barrio.png", width = 7, height = 7)
+ggsave(
+  "_misc/scripts/madrid-demographics/PorcExtMadrid2020Barrio.svg",
+  width = 7,
+  height = 7
+)
+ggsave(
+  "_misc/scripts/madrid-demographics/PorcExtMadrid2020Barrio.png",
+  width = 7,
+  height = 7
+)
 
 
 extr_dist <- ggplot(shp_dist) +
@@ -63,7 +76,11 @@ extr_dist <- ggplot(shp_dist) +
   ) +
   theme_void()
 
-ggsave("./assets/img/wiki/PorcExtMadrid2020Dist.svg", width = 7, height = 7)
+ggsave(
+  "_misc/scripts/madrid-demographics/PorcExtMadrid2020Dist.svg",
+  width = 7,
+  height = 7
+)
 
 ggplot(shp_dist) +
   geom_sf(aes(fill = Densidad), color = NA) +
@@ -78,4 +95,8 @@ ggplot(shp_dist) +
   theme_void()
 
 
-ggsave("./assets/img/wiki/DensMadrid2020Dist.svg", width = 7, height = 7)
+ggsave(
+  "_misc/scripts/madrid-demographics/DensMadrid2020Dist.svg",
+  width = 7,
+  height = 7
+)

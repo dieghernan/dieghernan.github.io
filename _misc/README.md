@@ -15,8 +15,8 @@ The working directory must be the repository root.
 
 ## Logo and icons
 
-`branding/logo.R` draws the logo and makes every icon in
-`assets/img/favicons/`:
+`branding/logo.R` draws the logo and makes `favicon.ico`, at the root, and every
+icon in `assets/img/favicons/`:
 
 1. To make the icons from `logo.png` and `logo.svg`, open the script and select
    **Source**.

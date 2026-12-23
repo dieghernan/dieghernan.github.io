@@ -144,7 +144,7 @@ algolia:
   - blog/*.html
   - index.html
   - index.md
-  - _pages/*.md
+  - _pages/**/*.md
   - assets/**
   extensions_to_index:
   - html
@@ -390,9 +390,18 @@ exclude:
 - AGENTS.md
 - LICENSE
 - README.md
-- Gemfile
+- assets/img/samples/README.md
+- "*.Rproj"
+# Jekyll never publishes these. Listing them keeps `jekyll serve` from
+# rebuilding the site when they change.
 - _misc
+- _Rmd
+- _scripts
+- .github
+- .quarto
 - .Rproj.user
+- .Rhistory
+- .RData
 # The social preview of the GitHub repository. No page shows it.
 - assets/img/site/github-preview.jpg
 # Unused parts of the vendored Leaflet widget dependencies: Bootstrap 3 and Ionicons.
