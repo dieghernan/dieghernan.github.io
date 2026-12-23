@@ -98,7 +98,9 @@ The root [llms.txt](llms.txt) follows the [llms.txt proposal](https://llmstxt.or
 The blog's representative `h-card` supplies its profile to
 [Bridgy Fed](https://fed.brid.gy/web/dieghernan.github.io). Edit
 `indieweb_profile` in `_config.yml` to update it, then refresh the profile
-on the Bridgy Fed user page.
+on the Bridgy Fed user page. The home page is the card's only `u-url`; the
+other profiles use `rel="me"` alone. With more than one `u-url`, Bridgy Fed
+gave the bridged profile a broken address.
 
 The blog uses `dieghernan.github.io` as its custom Bluesky handle.
 `.well-known/atproto-did` verifies the domain with the blog account's DID,
@@ -117,6 +119,26 @@ to its `site.standard.document` AT URI. The custom head include adds a
 document is bridged, add its path and URI from the blog's AT Protocol
 repository to this map, then rebuild. Keep paths case-sensitive and preserve
 trailing slashes. Builds do not query Bridgy Fed.
+
+To add a new document to the map:
+
+1. Publish the post and wait until Bridgy Fed has bridged it.
+2. List the published pages without their link, with the AT URI of each one:
+
+   ```sh
+   node _scripts/standard-document-missing.mjs
+   ```
+
+3. Add a line with the page's path and that URI to
+   `_data/standard_site_documents.json`:
+
+   ```json
+   "/202612_never-trust-a-map/": "at://did:plc:frgeqa77h66m6s4a67pdotgl/site.standard.document/3n3u2otio6e32",
+   ```
+
+4. Publish the blog and run the script again. The page no longer appears.
+
+The script reads the live site and changes no files.
 
 WebFinger forwarding is not configured: GitHub Pages cannot provide the HTTP
 redirects with preserved query parameters that Bridgy Fed requires.

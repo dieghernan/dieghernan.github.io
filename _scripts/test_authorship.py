@@ -32,7 +32,11 @@ class AuthorshipTests(unittest.TestCase):
         card, = cards
         self.assertEqual(card["properties"]["name"], ["dieghernan"])
         self.assertEqual(card["properties"]["uid"], [HOME])
-        self.assertEqual(card["properties"]["url"][0], HOME)
+        # Bridgy Fed uses any other u-url as the bridged profile's address.
+        self.assertEqual(card["properties"]["url"], [HOME])
+        rel_me = parsed(SITE / "index.html")["rels"]["me"]
+        self.assertIn("https://github.com/dieghernan", rel_me)
+        self.assertIn("https://fed.brid.gy/r/" + HOME, rel_me)
 
     def test_articles_keep_their_own_author_identity(self):
         cases = [
