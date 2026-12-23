@@ -156,12 +156,19 @@
     <script src="https://dieghernan.github.io/assets/js/lfx-heat-0.1.0/lfx-heat-bindings.js"></script>
 
     <!-- End Leaflet -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FWXW2HLTVZ"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() { window.dataLayer.push(arguments); }
       gtag("js", new Date());
       gtag("config", "G-FWXW2HLTVZ");
+      // The queue above keeps the visit. Google's script waits for the page,
+      // so it does not compete with the images for the connection.
+      addEventListener("load", () => setTimeout(() => {
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=G-FWXW2HLTVZ";
+        document.head.append(script);
+      }, 1000));
     </script>
     <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://dieghernan.goatcounter.com/count"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
@@ -329,7 +336,7 @@
     </header>
     <main class="h-entry" id="chulapa-content" tabindex="-1">
       <a class="u-url" href="https://dieghernan.github.io/201905_Where-in-the-world/" hidden>https://dieghernan.github.io/201905_Where-in-the-world/</a>
-      <data class="u-photo u-featured" value="https://dieghernan.github.io/assets/img/blog/201905_Where-in-the-world.webp" hidden></data>
+      <img class="u-photo u-featured" src="https://dieghernan.github.io/assets/img/blog/201905_Where-in-the-world.webp" alt="Dark world map with green routes connecting Spain to destinations marked by blue circles." loading="lazy" hidden>
       <data class="dt-published" value="2019-05-13T00:00:00+02:00" hidden></data>
       <header class="chulapa-header text-start">
         <img class="chulapa-header-banner" src="https://dieghernan.github.io/assets/img/blog/201905_Where-in-the-world.webp" fetchpriority="high"
@@ -762,6 +769,7 @@ traveled to by plane.</p>
     </footer>
     <script type="module" src="https://dieghernan.github.io/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/carousel.js"></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/embeds.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_search.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
             data-label="Copy code to clipboard"

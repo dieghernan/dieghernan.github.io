@@ -130,12 +130,19 @@
     <link rel="preload" href="https://dieghernan.github.io/assets/fonts/chulapa/Chulapa-Bold.woff2" as="font" type="font/woff2"
           crossorigin>
     <script src="https://dieghernan.github.io/assets/js/color-mode.js"></script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FWXW2HLTVZ"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() { window.dataLayer.push(arguments); }
       gtag("js", new Date());
       gtag("config", "G-FWXW2HLTVZ");
+      // The queue above keeps the visit. Google's script waits for the page,
+      // so it does not compete with the images for the connection.
+      addEventListener("load", () => setTimeout(() => {
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=G-FWXW2HLTVZ";
+        document.head.append(script);
+      }, 1000));
     </script>
     <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://dieghernan.goatcounter.com/count"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
@@ -327,7 +334,7 @@
     </header>
     <main class="h-entry" data-bs-spy="scroll" data-bs-target="#sidetoc" id="chulapa-content" tabindex="-1">
       <a class="u-url" href="https://dieghernan.github.io/202402_optimize-images-r/" hidden>https://dieghernan.github.io/202402_optimize-images-r/</a>
-      <data class="u-photo u-featured" value="https://dieghernan.github.io/assets/img/cards/compress-img.webp" hidden></data>
+      <img class="u-photo u-featured" src="https://dieghernan.github.io/assets/img/cards/compress-img.webp" alt="White image-compression icon over a multicolored polygon background." loading="lazy" hidden>
       <data class="dt-published" value="2024-02-05T00:00:00+01:00" hidden></data>
       <header class="chulapa-header text-start">
         <img class="chulapa-header-banner" src="https://dieghernan.github.io/assets/img/cards/compress-img.webp" fetchpriority="high"
@@ -398,7 +405,7 @@ using <a href="https://resmush.it/">reSmush.it</a>.</p>
 
 <p>This post was featured in <a href="https://rweekly.fireside.fm/152?t=705">episode 152 of R Weekly Highlights</a>.</p>
 
-<iframe class="d-block my-5" src="https://player.fireside.fm/v3/87RSVeFz+jIaHRwHf?theme=dark&amp;t=705" width="100%" height="200" frameborder="0" scrolling="no"></iframe>
+<iframe class="d-block my-5" src="https://player.fireside.fm/v3/87RSVeFz+jIaHRwHf?theme=dark&amp;t=705" width="100%" height="200" loading="lazy" frameborder="0" scrolling="no"></iframe>
 
 <h2 id="what-is-resmushit" aria-label="What is reSmush.it?">What is reSmush.it?<a href="#what-is-resmushit" class="chulapa-heading-anchor" title="Permalink to What is reSmush.it?"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to What is reSmush.it?</span></a></h2>
 
@@ -1077,6 +1084,7 @@ your work.</p>
             data-viewer-next="Next"
             data-viewer-error="The image cannot be loaded."></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/content-images.js"></script>
+    <script type="module" src="https://dieghernan.github.io/assets/js/embeds.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/sidetoc.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/chulapa_search.js"></script>
     <script type="module" src="https://dieghernan.github.io/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
