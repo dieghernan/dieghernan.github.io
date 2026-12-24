@@ -99,6 +99,10 @@ render_blog_v2 <- function(file, draft = FALSE, root = .renderblog_v2_root) {
     }
   }
 
+  # A theme_set() in one post must not reach the next one.
+  old_theme <- ggplot2::theme_set(ggplot2::theme_gray())
+  on.exit(ggplot2::theme_set(old_theme), add = TRUE)
+
   old_knit <- knitr::opts_knit$get()
   old_chunk <- knitr::opts_chunk$get()
   old_hooks <- knitr::knit_hooks$get()
