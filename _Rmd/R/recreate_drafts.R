@@ -4,8 +4,8 @@ source("_Rmd/R/renderblog_v2.R")
 drafts <- commandArgs(trailingOnly = TRUE)
 if (!length(drafts)) {
   drafts <- c(
-    "pacific-centered-world-maps.Rmd"
-    # "better-hillshading-R.Rmd"
+    "pacific-centered-world-maps.Rmd",
+    "better-hillshading-R.Rmd"
   )
 }
 
