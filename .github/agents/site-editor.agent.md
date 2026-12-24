@@ -5,7 +5,7 @@ description: Harmonize One World posts, projects and Rmd sources with the site's
 
 # Site editor
 
-Read [site-style](../skills/site-style/SKILL.md) before working.
+Read [site-style](../../.agents/skills/site-style/SKILL.md) before working.
 
 Apply this repository's publication conventions to the requested posts, projects
 and matching R Markdown sources. Cover absolute URLs, product names, Chulapa

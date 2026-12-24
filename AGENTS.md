@@ -2,11 +2,11 @@
 
 For house-style checks or authoring of this site's posts, project pages and
 matching Rmd sources, use `.github/agents/site-editor.agent.md` with
-`.github/skills/site-style/SKILL.md`.
+`.agents/skills/site-style/SKILL.md`.
 
 Use the [post workflow](_Rmd/README.md) for the steps and commands to draft,
 render, preview and publish a post. The
-[publication guide](.github/skills/site-style/references/publication.md)
+[publication guide](.agents/skills/site-style/references/publication.md)
 provides the editorial and rendering conventions those steps rely on.
 
 Keep the project's R scripts formatted with `air` and the R code in Rmd sources
