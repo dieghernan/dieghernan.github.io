@@ -17,7 +17,6 @@ tags:
 header_image: https://dieghernan.github.io/assets/img/cards/2023-01-25-star-map-r.webp
 date: 2023-01-23
 permalink: /projects/celestial-data/
-mathjax: true
 citation: # Matches CITATION.cff in celestial_data.
   id: frohnhernangomez:2023
   type: dataset
@@ -62,7 +61,7 @@ produced by this project consist of the same data provided by the
 the **R** package **sf** ([Pebesma 2018](https://dieghernan.github.io/projects/celestial-data/#ref-pebesma2018)) to ensure its
 validity:
 
-- The spatial data objects are bounded by $$[-180, -90, 180, 90]$$.
+- The spatial data objects are bounded by <math><mrow><mo>[</mo><mo form="prefix">−</mo><mn>180</mn><mo>,</mo><mo form="prefix">−</mo><mn>90</mn><mo>,</mo><mn>180</mn><mo>,</mo><mn>90</mn><mo>]</mo></mrow></math>.
 
 - The coordinates represent J2000 celestial directions in degrees.
   [EPSG:4326](https://epsg.io/4326) is assigned for compatibility with GIS

@@ -28,7 +28,6 @@ output:
     preserve_yaml: yes
 header_image: https://dieghernan.github.io/assets/img/cards/202312_finalmap-1.webp
 image_small: https://dieghernan.github.io/assets/img/cards/series/202312_finalmap-1.webp
-mathjax: true
 bibliography: bertin.bib
 description: >-
   Create Bertin-style dot density maps in R using Global Human Settlement
@@ -358,11 +357,9 @@ When working with `sf::st_make_grid(square = FALSE)`, the parameter `cellsize`
 should be the "diameter" of the hexagon instead of the area. Luckily, we can
 infer this value since the area of a hexagon is
 
-$$
-A = \frac{\sqrt{3}}{2}d^{2}
-$$
+<math display="block" class="mb-5"><mi>A</mi><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac><msup><mi>d</mi><mn>2</mn></msup></math>
 
-So we can extract $$d$$ from the previous expression knowing the area $$A$$ of
+So we can extract <math><mi>d</mi></math> from the previous expression knowing the area <math><mi>A</mi></math> of
 the aggregated cells:
 
 ```{r}
