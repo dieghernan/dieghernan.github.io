@@ -180,8 +180,6 @@
     <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/assets/css/main.css">
     <link rel="stylesheet" href="https://dieghernan.github.io/assets/css/custom.css">
     <script src="https://dieghernan.github.io/assets/js/color-mode.js"></script>
-    <script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"
-            integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" crossorigin="anonymous"></script>
     <link rel="describedby" type="text/plain" href="/llms.txt">
     <link rel="alternate" type="application/activity+json" href="https://fed.brid.gy/r/https://dieghernan.github.io/202312_bertin_dots/">
 
@@ -718,9 +716,9 @@ each cell in the aggregated raster.</li>
 should be the “diameter” of the hexagon instead of the area. Luckily, we can
 infer this value since the area of a hexagon is</p>
 
-\[A = \frac{\sqrt{3}}{2}d^{2}\]
+<math display="block" class="mb-5"><mi>A</mi><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac><msup><mi>d</mi><mn>2</mn></msup></math>
 
-<p>So we can extract \(d\) from the previous expression knowing the area \(A\) of
+<p>So we can extract <math><mi>d</mi></math> from the previous expression knowing the area <math><mi>A</mi></math> of
 the aggregated cells:</p>
 
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Hex grid with sf ----</span><span class="w">

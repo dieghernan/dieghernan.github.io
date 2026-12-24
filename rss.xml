@@ -14,7 +14,7 @@
     <copyright>(c) 2026, dieghernan</copyright>
     
     <pubDate>Fri, 04 Dec 2026 00:00:00 +0100</pubDate>
-    <lastBuildDate>Thu, 24 Dec 2026 17:13:33 +0100</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 17:49:44 +0100</lastBuildDate>
     <category>blog</category>
     <ttl>60</ttl>
     <atom:link href="https://dieghernan.github.io/rss.xml" rel="self" type="application/rss+xml" />
@@ -4293,9 +4293,9 @@ each cell in the aggregated raster.&lt;/li&gt;
 should be the “diameter” of the hexagon instead of the area. Luckily, we can
 infer this value since the area of a hexagon is&lt;/p&gt;
 
-&lt;p&gt;[A = \frac{\sqrt{3}}{2}d^{2}]&lt;/p&gt;
+&lt;math display=&quot;block&quot; class=&quot;mb-5&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;msqrt&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;/msqrt&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/mfrac&gt;&lt;msup&gt;&lt;mi&gt;d&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;/math&gt;
 
-&lt;p&gt;So we can extract \(d\) from the previous expression knowing the area \(A\) of
+&lt;p&gt;So we can extract &lt;math&gt;&lt;mi&gt;d&lt;/mi&gt;&lt;/math&gt; from the previous expression knowing the area &lt;math&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/math&gt; of
 the aggregated cells:&lt;/p&gt;
 
 &lt;div class=&quot;language-r highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;c1&quot;&gt;# Hex grid with sf ----&lt;/span&gt;&lt;span class=&quot;w&quot;&gt;
@@ -5321,7 +5321,7 @@ validity:&lt;/p&gt;
 
 &lt;ul&gt;
   &lt;li&gt;
-    &lt;p&gt;The spatial data objects are bounded by \([-180, -90, 180, 90]\).&lt;/p&gt;
+    &lt;p&gt;The spatial data objects are bounded by &lt;math&gt;&lt;mrow&gt;&lt;mo&gt;[&lt;/mo&gt;&lt;mo form=&quot;prefix&quot;&gt;−&lt;/mo&gt;&lt;mn&gt;180&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mo form=&quot;prefix&quot;&gt;−&lt;/mo&gt;&lt;mn&gt;90&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;180&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;90&lt;/mn&gt;&lt;mo&gt;]&lt;/mo&gt;&lt;/mrow&gt;&lt;/math&gt;.&lt;/p&gt;
   &lt;/li&gt;
   &lt;li&gt;
     &lt;p&gt;The coordinates represent J2000 celestial directions in degrees.
