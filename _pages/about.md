@@ -9,7 +9,12 @@ include_on_search: true
 profile_page: true
 ---
 
-![dieghernan's avatar](/assets/img/site/avatar.png){: width="120" height="120" .rounded-circle .md:float-end .md:ms-7 .mb-5 }
+<div class="d-flex md:d-block justify-content-center">
+  <a href="{{ '/privacy#contact' | absolute_url }}" class="avatar avatar-xl d-block md:float-end md:ms-7 mb-5" style="--bs-avatar-size: 120px;--bs-avatar-status-size: 35px;">
+    <img src="{{ '/assets/img/site/avatar.png' | absolute_url }}" alt="dieghernan's avatar" class="avatar-img border border-1 border-inverse" width="120" height="120" fetchpriority="high">
+    <span class="avatar-status status-online" role="img" aria-label="Online"></span>
+  </a>
+</div>
 
 {% include custom/h-card.html %}
 
