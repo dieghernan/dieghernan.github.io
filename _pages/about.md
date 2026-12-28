@@ -11,7 +11,7 @@ profile_page: true
 
 <div class="d-flex md:d-block justify-content-center">
   <a href="#get-in-touch" aria-label="Get in touch" class="avatar avatar-xl d-block md:float-end md:ms-7 mb-5" style="--bs-avatar-size: 120px;--bs-avatar-status-size: 30px;">
-    <img src="{{ '/assets/img/site/avatar.png' | absolute_url }}" alt="dieghernan's avatar" class="avatar-img" width="120" height="120" fetchpriority="high">
+    <img src="{{ '/assets/img/site/avatar.png' | absolute_url }}" alt="dieghernan's avatar" class="avatar-img" style="border: 2px solid var(--bs-border-color);" width="120" height="120" fetchpriority="high">
     <span class="avatar-status status-online" aria-hidden="true"></span>
   </a>
 </div>
