@@ -1,8 +1,8 @@
 ---
 review: always
-tags_choose_4: rstats,ggplot2,maps,maptiles,music,r_bloggers,r_package,rspatial,terra,tidyterra
+tags_choose_4: rstats,ggplot2,maps,maptiles,music,r-bloggers,r-package,rspatial,terra,tidyterra
 description: Easily work with and plot SpatRasters
-cover_image: https://dieghernan.github.io/assets/img/blog/20220525_easteregg-2.webp
+cover_image: https://dieghernan.github.io/assets/img/cards/20220525_easteregg-2.webp
 cover_image_bk: ~
 series: review
 ai_disclosure_level: no_ai

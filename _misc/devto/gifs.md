@@ -2,8 +2,8 @@
 review: always
 tags_choose_4: rstats,csv,dataset,geojson,maps,project,rspatial
 description: EGIF reports, reconciled fire records and cartography with R
-cover_image: https://dieghernan.github.io/assets/img/misc/gifs-social.jpg
-cover_image_bk: https://dieghernan.github.io/assets/img/misc/gifs-social.jpg
+cover_image: https://dieghernan.github.io/assets/img/cards/gifs-social.webp
+cover_image_bk: https://dieghernan.github.io/assets/img/cards/gifs-social.webp
 series: review
 ai_disclosure_level: no_ai
 ---
@@ -21,7 +21,7 @@ Has includes? FALSE
 
 The project combines exports from MITECO's General Forest Fire Statistics (EGIF) with its annual reports and provisional updates. It preserves source information and reconciliation notes so that users can trace how records were selected, grouped and located.
 
-![Large forest fires in Spain, 2010–2026. Dark map with orange circles sized by forest area burned.](https://dieghernan.github.io/gifs/gif_spain.png)
+[![Large forest fires in Spain, 2010–2026. Dark map with orange circles sized by forest area burned.](https://dieghernan.github.io/assets/img/cards/gifs-map.webp)](https://dieghernan.github.io/gifs/gif_spain.png){: data-photoswipe="image"}
 
 ## Two related data products
 

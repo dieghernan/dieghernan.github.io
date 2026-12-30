@@ -1,6 +1,6 @@
 ---
 review: always
-tags_choose_4: rstats,html,jekyll,leaflet,maps,r_bloggers,rspatial
+tags_choose_4: rstats,html,jekyll,leaflet,maps,r-bloggers,rspatial
 description: Make it work in 6 steps - a short tutorial
 cover_image: https://dieghernan.github.io/assets/img/blog/20190520_imgpost.webp
 cover_image_bk: ~
@@ -15,7 +15,7 @@ Has details_summary? FALSE
 Has math? FALSE
 Has includes? FALSE
 
-Recently, I have been struggling when trying to embed a [leaflet](https://rstudio.github.io/leaflet) map created with **RStudio** on my blog, hosted on GitHub via [Jekyll](https://jekyllrb.com) (**Spoiler**: [I succeeded <i class="fa fa-thumbs-up"></i>](https://dieghernan.github.io/201905_Where-in-the-world/)). In my case, I use the [<span
+Recently, I have been struggling when trying to embed a [leaflet](https://rstudio.github.io/leaflet) map created with **RStudio** on my blog, hosted on GitHub via [Jekyll](https://jekyllrb.com) (**Spoiler**: [I succeeded <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>](https://dieghernan.github.io/201905_Where-in-the-world/)). In my case, I use the [<span
 class="chulapa">Chulapa</span>](https://dieghernan.github.io/chulapa/) remote theme that I created.
 
 **Index**
@@ -176,7 +176,7 @@ Now you just have to publish your post as usual! If everything has been properly
 <div id="htmlwidget-60e5339b540855d29db4" style="width:672px;height:480px;" class="leaflet html-widget"></div>
 <script type="application/json" data-for="htmlwidget-60e5339b540855d29db4">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addTiles","args":["//{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",null,null,{"minZoom":0,"maxZoom":18,"tileSize":256,"subdomains":"abc","errorTileUrl":"","tms":false,"noWrap":false,"zoomOffset":0,"zoomReverse":false,"opacity":1,"zIndex":1,"detectRetina":false,"attribution":"&copy; <a href=\"http://openstreetmap.org\">OpenStreetMap<\/a> contributors, <a href=\"http://creativecommons.org/licenses/by-sa/2.0/\">CC-BY-SA<\/a>"}]},{"method":"addMarkers","args":[-36.852,174.768,null,null,null,{"interactive":true,"draggable":false,"keyboard":true,"title":"","alt":"","zIndexOffset":0,"opacity":1,"riseOnHover":false,"riseOffset":250},"The birthplace of R",null,null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]}],"limits":{"lat":[-36.852,-36.852],"lng":[174.768,174.768]}},"evals":[],"jsHooks":[]}</script>
 
-<div role="note" aria-label="Warning" class="callout-warning mt-4" markdown="1">
+<div role="note" aria-label="Warning" class="callout-warning mt-7" markdown="1">
 Have you checked the YAML front matter of your `.md` file? Have another look,
 especially if you have followed my [tip](https://dieghernan.github.io/201905_Leaflet_R_Jekyll//#pro-tip).
 </div>

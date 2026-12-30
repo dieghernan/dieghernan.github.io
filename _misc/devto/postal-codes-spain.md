@@ -3,7 +3,7 @@ review: always
 tags_choose_4: rstats,dataset,gpkg,leaflet,maps,project,rspatial,sf
 description: Estimated postal code areas from open data
 cover_image: https://dieghernan.github.io/assets/img/misc/postal-codes-spain.webp
-cover_image_bk: https://dieghernan.github.io/assets/img/misc/postal-codes-spain.jpg
+cover_image_bk: https://dieghernan.github.io/assets/img/cards/postal-codes-spain.webp
 series: review
 ai_disclosure_level: no_ai
 ---
@@ -36,13 +36,11 @@ The data is shared under a [Creative Commons Attribution 4.0 International licen
 Search for a postal code or address, select a two-digit prefix and compare the estimated areas with CartoCiudad. The viewer uses the simplified data and does not display areas pending assignment. Its controls are in Spanish.
 
 <p class="d-flex flex-wrap">
-  <a class="btn btn-primary mr-2 mb-2" href="https://dieghernan.github.io/codigospostales/visor/mapa/#prefix=28">Open the map in a full window</a>
-  <a class="btn btn-outline-primary mb-2" href="https://dieghernan.github.io/codigospostales/visor/">Viewer guide</a>
+  <a class="btn btn-solid theme-primary me-3 mb-3" href="https://dieghernan.github.io/codigospostales/visor/mapa/#prefix=28">Open the map in a full window</a>
+  <a class="btn btn-outline theme-primary mb-3" href="https://dieghernan.github.io/codigospostales/visor/">Viewer guide</a>
 </p>
 
-<div class="embed-responsive embed-responsive-4by3 my-2 chulapa-rounded-lg border border-primary">
-  <iframe class="embed-responsive-item" title="Interactive map of estimated postal code areas in Spain" src="https://dieghernan.github.io/codigospostales/visor/mapa/#prefix=28" allowfullscreen loading="lazy"></iframe>
-</div>
+<iframe class="postal-map-frame d-block w-100 mb-9 rounded-4 border" title="Interactive map of estimated postal code areas in Spain" src="https://dieghernan.github.io/codigospostales/visor/mapa/#prefix=28" allowfullscreen loading="lazy"></iframe>
 
 ## Methodology
 

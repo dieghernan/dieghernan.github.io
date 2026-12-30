@@ -1,8 +1,8 @@
 ---
 review: always
-tags_choose_4: rstats,dataset,geobounds,ggplot2,maps,r_bloggers,r_package,rspatial,sf
+tags_choose_4: rstats,dataset,geobounds,ggplot2,maps,r-bloggers,r-package,rspatial,sf
 description: Easy access to administrative boundaries from geoBoundaries
-cover_image: https://dieghernan.github.io/assets/img/blog/202602-overlaps-1.webp
+cover_image: https://dieghernan.github.io/assets/img/cards/202602-overlaps-1.webp
 cover_image_bk: ~
 series: review
 ai_disclosure_level: no_ai

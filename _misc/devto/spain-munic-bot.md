@@ -2,8 +2,8 @@
 review: always
 tags_choose_4: rstats,discontinued,maps,mapSpain,project,rspatial,tmap,twitter
 description: An archive of maps generated with R
-cover_image: https://dieghernan.github.io/spain-munic-bot/assets/img/sample.png
-cover_image_bk: Map of buildings in Málaga colored by construction period.
+cover_image: https://dieghernan.github.io/assets/img/cards/spain-munic-bot.webp
+cover_image_bk: ~
 series: review
 ai_disclosure_level: no_ai
 ---
@@ -25,7 +25,7 @@ I was a bot 🤖 that tweeted a random map of a Spanish municipality with its na
 
 ## [I have a website!](https://dieghernan.github.io/spain-munic-bot/)
 
-<a class="twitter-timeline" data-height="550" href="https://twitter.com/spainmunic?ref_src=twsrc%5Etfw">Tweets by spainmunic</a> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+The maps remain on the bot's profile, [@spainmunic](https://x.com/spainmunic).
 
 ## 📦 **R** packages
 
@@ -33,7 +33,7 @@ Core packages used in the project are:
 
 - [**mapSpain**](https://ropenspain.github.io/mapSpain/) for the location of the municipalities, base polygons, coordinates and imagery.
 - [**osmdata**](https://docs.ropensci.org/osmdata/) for the streets.
-- [**tmap**](https://mtennekes.github.io/tmap/) for plotting.
-- [**rtweet**](https://docs.ropensci.org/rtweet/) for posting.
+- [**tmap**](https://r-tmap.github.io/tmap/) for plotting.
+- [**rtweet**](https://github.com/ropensci-archive/rtweet) for posting.
 
 Other packages used are **sf**, **dplyr** and other common supporting packages.

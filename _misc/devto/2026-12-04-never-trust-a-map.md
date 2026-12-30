@@ -1,6 +1,6 @@
 ---
 review: always
-tags_choose_4: rstats,ggplot2,giscoR,maps,music,r_bloggers,rspatial,sf
+tags_choose_4: rstats,ggplot2,giscoR,maps,music,r-bloggers,rspatial,sf
 description: All of them are dirty liars.
 cover_image: https://dieghernan.github.io/assets/img/blog/2026-12-04-never-trust-a-map-og-lcc-1.webp
 cover_image_bk: https://dieghernan.github.io/assets/img/blog/2026-12-04-never-trust-a-map-og-lcc-1.webp
@@ -116,7 +116,7 @@ I tried both approaches on all twelve projections, and the maps looked much the 
 
 For more projection examples with **sf** and **ggplot2**, see Nabil-Fareed Alikhan's [*Variations on map projections in R*](https://happykhan.com/posts/map-projections-in-r).
 
-<details class="my-4" markdown="1">
+<details markdown="1">
 
 <summary>Show the R code</summary>
 
@@ -427,7 +427,7 @@ Imagery from Esri World Imagery. Source: Esri, Vantor, Earthstar Geographics and
 
 </details>
 
-<details class="my-4" markdown="1">
+<details markdown="1">
 
 <summary>Show the gallery code</summary>
 

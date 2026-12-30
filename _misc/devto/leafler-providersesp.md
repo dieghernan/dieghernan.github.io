@@ -2,7 +2,7 @@
 review: always
 tags_choose_4: rstats,leaflet,maps,project
 description: Plugin for Leaflet.js
-cover_image: https://dieghernan.github.io/assets/img/misc/leaflet-providersesp.png
+cover_image: https://dieghernan.github.io/assets/img/cards/leaflet-providersesp.webp
 cover_image_bk: ~
 series: review
 ai_disclosure_level: no_ai
@@ -68,19 +68,15 @@ This code generates a Leaflet map with a layer provided by Leaflet-providersESP.
 </html>
 ```
 
-<div class="embed-responsive embed-responsive-4by3 my-2 chulapa-rounded-lg border border-primary">
-  <iframe class="embed-responsive-item" title="Leaflet-providersESP minimal map demo" src="https://dieghernan.github.io/leaflet-providersESP/demo/minimal" allowfullscreen loading="lazy"></iframe>
-</div>
+<iframe class="d-block w-100 ratio-4x3 my-3 rounded-4 border border-primary" title="Leaflet-providersESP minimal map demo" src="https://dieghernan.github.io/leaflet-providersESP/demo/minimal" allowfullscreen loading="lazy"></iframe>
 
 ## All providers
 
-{: .mt-5 .mb-2}
+{: .mt-12 .mb-3}
 
 <p class="d-flex flex-wrap">
-  <a class="btn btn-primary mr-2 mb-2" href="https://dieghernan.github.io/leaflet-providersESP/allproviders/">Open the map in a full window</a>
-  <a class="btn btn-outline-primary mb-2" href="https://dieghernan.github.io/leaflet-providersESP/">Documentation</a>
+  <a class="btn btn-solid theme-primary me-3 mb-3" href="https://dieghernan.github.io/leaflet-providersESP/visor/">Open the map in a full window</a>
+  <a class="btn btn-outline theme-primary mb-3" href="https://dieghernan.github.io/leaflet-providersESP/">Documentation</a>
 </p>
 
-<div class="embed-responsive embed-responsive-4by3 my-2 chulapa-rounded-lg border border-primary">
-  <iframe class="embed-responsive-item" title="Leaflet-providersESP map with all providers" src="https://dieghernan.github.io/leaflet-providersESP/allproviders/" allowfullscreen loading="lazy"></iframe>
-</div>
+<iframe class="d-block w-100 ratio-4x3 my-3 rounded-4 border border-primary" title="Leaflet-providersESP map with all providers" src="https://dieghernan.github.io/leaflet-providersESP/visor/" allowfullscreen loading="lazy"></iframe>

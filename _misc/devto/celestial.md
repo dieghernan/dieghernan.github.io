@@ -2,7 +2,7 @@
 review: always
 tags_choose_4: rstats,astronomy,celestial,csv,dataset,geojson,gpkg,maps,project
 description: A compilation of celestial data files
-cover_image: https://dieghernan.github.io/celestial_data/assets/img/ogimage.webp
+cover_image: https://dieghernan.github.io/assets/img/cards/2023-01-25-star-map-r.webp
 cover_image_bk: Map of stars and constellations from the Celestial Data collection.
 series: review
 ai_disclosure_level: no_ai
@@ -21,11 +21,7 @@ This project provides several datasets of celestial objects as of the J2000 epoc
 
 The original files were provided by the [d3-celestial plugin](https://github.com/ofrohn/d3-celestial/) ([Frohn 2015](https://dieghernan.github.io/projects/celestial-data/#ref-frohn2015)) under [BSD 3-Clause](https://opensource.org/licenses/BSD-3-Clause). The datasets produced by this project consist of the same data provided by the [d3-celestial plugin](https://github.com/ofrohn/d3-celestial/) processed with the **R** package **sf** ([Pebesma 2018](https://dieghernan.github.io/projects/celestial-data/#ref-pebesma2018)) to ensure its validity:
 
-- The spatial data objects are bounded by
-  ``` math
-  [-180, -90, 180, 90]
-  ```
-  .
+- The spatial data objects are bounded by <math><mrow><mo>\[</mo><mo form="prefix">−</mo><mn>180</mn><mo>,</mo><mo form="prefix">−</mo><mn>90</mn><mo>,</mo><mn>180</mn><mo>,</mo><mn>90</mn><mo>\]</mo></mrow></math>.
 
 - The coordinates represent J2000 celestial directions in degrees. [EPSG:4326](https://epsg.io/4326) is assigned for compatibility with GIS software. The angles are right ascension and declination.
 
@@ -52,7 +48,7 @@ Data are provided in GeoJSON (`*.geojson`) and GeoPackage (`*.gpkg`) formats. Ad
 
 The data source can be found in the corresponding [GitHub repo](https://github.com/dieghernan/celestial_data/tree/main/data).
 
-<details markdown=1 class="my-2">
+<details markdown=1>
 <summary>
 List of files provided:
 </summary>
@@ -125,25 +121,6 @@ List of files provided:
 </details>
 
 See additional details in the [data description](https://dieghernan.github.io/celestial_data/data).
-
-## Citation
-
-Please cite these datasets as:
-
-Frohn, O., & Hernangómez, D. (2023). Celestial Data \[Data set\]. <https://doi.org/10.5281/zenodo.7561601>
-
-A BibTeX entry:
-
-``` bibtex
-
-@misc{frohnhernangomez:2023,
-    title        = {Celestial Data},
-    author       = {Olaf Frohn and Diego Hernangómez},
-    year         = 2023,
-    doi          = {10.5281/zenodo.7561601},
-    url          = {https://dieghernan.github.io/celestial_data/},
-}
-```
 
 ## References
 

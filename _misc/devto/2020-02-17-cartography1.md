@@ -1,6 +1,6 @@
 ---
 review: always
-tags_choose_4: rstats,beautiful_maps,maps,r_bloggers,r_package,rspatial,sf
+tags_choose_4: rstats,beautiful-maps,maps,r-bloggers,r-package,rspatial,sf
 description: Vignette of the package expansion
 cover_image: https://dieghernan.github.io/assets/img/blog/20200217_wordcloud2-1.webp
 cover_image_bk: ~

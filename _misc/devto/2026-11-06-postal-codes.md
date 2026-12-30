@@ -1,9 +1,9 @@
 ---
 review: always
-tags_choose_4: rstats,dataset,ggplot2,giscoR,maps,music,r_bloggers,rspatial,sf,voronoi
+tags_choose_4: rstats,dataset,ggplot2,giscoR,maps,music,r-bloggers,rspatial,sf,voronoi
 description: From postal points to areas using Voronoi polygons
-cover_image: https://dieghernan.github.io/assets/img/blog/2026-11-06-postal-codes-slovenia-postal-codes-1.webp
-cover_image_bk: https://dieghernan.github.io/assets/img/blog/2026-11-06-postal-codes-slovenia-postal-codes-1.webp
+cover_image: https://dieghernan.github.io/assets/img/cards/2026-11-06-postal-codes-slovenia-postal-codes-1.webp
+cover_image_bk: https://dieghernan.github.io/assets/img/cards/2026-11-06-postal-codes-slovenia-postal-codes-1.webp
 series: review
 ai_disclosure_level: no_ai
 ---

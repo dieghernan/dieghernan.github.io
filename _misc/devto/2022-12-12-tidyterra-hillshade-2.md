@@ -1,9 +1,9 @@
 ---
 review: always
-tags_choose_4: rstats,ggplot2,hillshading,inset,maps,mapSpain,music,r_bloggers,rspatial,terra,tidyterra
+tags_choose_4: rstats,ggplot2,hillshading,inset-maps,maps,mapSpain,music,r-bloggers,rspatial,terra,tidyterra
 description: The rain in Spain does not stay mainly in the plain
-cover_image: https://dieghernan.github.io/assets/img/blog/20221212_finalplot-1.webp
-cover_image_bk: https://dieghernan.github.io/assets/img/blog/20221212_finalplot-1.webp
+cover_image: https://dieghernan.github.io/assets/img/cards/20221212_finalplot-1.webp
+cover_image_bk: https://dieghernan.github.io/assets/img/cards/20221212_finalplot-1.webp
 series: review
 ai_disclosure_level: no_ai
 ---
@@ -25,7 +25,7 @@ Dominic Royé also demonstrates how to use **ggblend** in [Hillshade
 effects](https://dominicroye.github.io/blog/hillshade-effect/).
 </div>
 
-*This is the second post of the series "Hillshade, colors and marginal plots with **tidyterra**". In this post, I explore an approach for annotating marginal plots on a **ggplot2** map of a SpatRaster, including information about the values by longitude and latitude. See the first post of the series [here](https://dieghernan.github.io/202210_tidyterra-hillshade/).*
+*This is the second post of the series "Hillshade, colors and marginal plots with **tidyterra**". In this post, I explore an approach for annotating marginal plots on a **ggplot2** map of a SpatRaster, including information about the values by longitude and latitude. See [the first post of the series](https://dieghernan.github.io/202210_tidyterra-hillshade/).*
 
 If you love watching classic movies, especially from Hollywood's Golden Age, you may recognize the following lyrics:
 

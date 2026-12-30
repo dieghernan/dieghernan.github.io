@@ -2,7 +2,7 @@
 review: always
 tags_choose_4: rstats,COVID19,discontinued,guest-author,leaflet,maps,project,python
 description: Travel restrictions amidst the COVID crisis across time - a German perspective
-cover_image: https://raw.githubusercontent.com/dieghernan/corona-atlas.de/master/timelapse/frames/D2021-04-16.png
+cover_image: https://dieghernan.github.io/assets/img/cards/2022-03-14-corona-timelapse.webp
 cover_image_bk: ~
 series: review
 ai_disclosure_level: no_ai

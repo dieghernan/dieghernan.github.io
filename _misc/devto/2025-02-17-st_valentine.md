@@ -1,8 +1,8 @@
 ---
 review: always
-tags_choose_4: rstats,beautiful_maps,ggplot2,giscoR,maps,music,r_bloggers,rspatial,sf
+tags_choose_4: rstats,beautiful-maps,ggplot2,giscoR,maps,music,r-bloggers,rspatial,sf
 description: Do you know the Bonne projection?
-cover_image: https://dieghernan.github.io/assets/img/blog/202402_bonne_proj-1.webp
+cover_image: https://dieghernan.github.io/assets/img/cards/202402_bonne_proj-1.webp
 cover_image_bk: ~
 series: review
 ai_disclosure_level: no_ai

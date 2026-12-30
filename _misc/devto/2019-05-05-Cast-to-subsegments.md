@@ -1,8 +1,8 @@
 ---
 review: always
-tags_choose_4: rstats,function,music,r_bloggers,rnaturalearth,rspatial,sf
+tags_choose_4: rstats,functions,music,r-bloggers,rnaturalearth,rspatial,sf
 description: User-defined function using the <strong>sf</strong> package
-cover_image: https://dieghernan.github.io/assets/img/blog/20190505_benchmarkfunction-1.webp
+cover_image: https://dieghernan.github.io/assets/img/cards/20190505_benchmarkfunction-1.webp
 cover_image_bk: ~
 series: review
 ai_disclosure_level: no_ai

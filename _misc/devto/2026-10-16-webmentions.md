@@ -2,7 +2,7 @@
 review: always
 tags_choose_4: rstats,chulapa,html,indieweb,jekyll,webmentions
 description: Bringing mentions, likes and reposts back to the blog
-cover_image: https://dieghernan.github.io/assets/img/blog/202610-webmentions-header.webp
+cover_image: https://dieghernan.github.io/assets/img/cards/202610-webmentions-header.webp
 cover_image_bk: ~
 series: review
 ai_disclosure_level: no_ai

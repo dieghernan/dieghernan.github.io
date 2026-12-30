@@ -1,8 +1,8 @@
 ---
 review: always
-tags_choose_4: rstats,beautiful_maps,ggplot2,giscoR,maps,r_bloggers,rspatial,sf,terra,tidyterra
+tags_choose_4: rstats,beautiful-maps,ggplot2,giscoR,maps,r-bloggers,rspatial,sf,terra,tidyterra
 description: Bertin's dot density maps with <strong>R</strong> and GHSL
-cover_image: https://dieghernan.github.io/assets/img/blog/202312_finalmap-1.webp
+cover_image: https://dieghernan.github.io/assets/img/cards/202312_finalmap-1.webp
 cover_image_bk: ~
 series: review
 ai_disclosure_level: no_ai
@@ -17,9 +17,11 @@ Has includes? FALSE
 
 Recently, the [**R** Graph Gallery](https://r-graph-gallery.com/) published a new post by [Benjamin Nowak](https://twitter.com/BjnNowak) showing how to create a dot density map based on the work of the French cartographer [Jacques Bertin](https://en.wikipedia.org/wiki/Jacques_Bertin) (1918–2010):
 
-![Dot map of France from Jacques Bertin's Semiologie graphique. Dots of different sizes depict population concentrations.](https://dieghernan.github.io/assets/img/misc/bertin.png)
+<a href="https://dieghernan.github.io/assets/img/misc/bertin.webp" data-photoswipe="image">
+<img src="https://dieghernan.github.io/assets/img/misc/bertin.webp" alt="Dot map of France from Jacques Bertin's Semiologie graphique. Dots of different sizes depict population concentrations.">
+</a>
 
-In this post, I create a similar map for Iberia using graduated symbols to represent population density. Unlike conventional dot density maps, where dots represent a fixed number of individuals, symbol sizes here indicate density classes. I also explore a variation using a hexagonal grid instead of a rectangular one. This is the fifth issue of the series [Beautiful Maps with **R**](https://dieghernan.github.io/tags#beautiful_maps).
+In this post, I create a similar map for Iberia using graduated symbols to represent population density. Unlike conventional dot density maps, where dots represent a fixed number of individuals, symbol sizes here indicate density classes. I also explore a variation using a hexagonal grid instead of a rectangular one. This is the fifth issue of the series [Beautiful Maps with **R**](https://dieghernan.github.io/tags#beautiful-maps).
 
 ## Libraries
 
@@ -268,19 +270,9 @@ The issue here is that **terra** does not produce this type of grid. However, it
 
 When working with `sf::st_make_grid(square = FALSE)`, the parameter `cellsize` should be the "diameter" of the hexagon instead of the area. Luckily, we can infer this value since the area of a hexagon is
 
-``` math
-A = \frac{\sqrt{3}}{2}d^{2}
-```
+<math display="block" class="mb-5"><mi>A</mi><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac><msup><mi>d</mi><mn>2</mn></msup></math>
 
-So we can extract
-``` math
-d
-```
-from the previous expression knowing the area
-``` math
-A
-```
-of the aggregated cells:
+So we can extract <math><mi>d</mi></math> from the previous expression knowing the area <math><mi>A</mi></math> of the aggregated cells:
 
 ``` r
 # Hex grid with sf ----

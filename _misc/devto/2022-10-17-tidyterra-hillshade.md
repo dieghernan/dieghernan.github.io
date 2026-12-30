@@ -1,9 +1,9 @@
 ---
 review: always
-tags_choose_4: rstats,ggplot2,hillshading,maps,music,r_bloggers,rspatial,terra,tidyterra
+tags_choose_4: rstats,ggplot2,hillshading,maps,music,r-bloggers,rspatial,terra,tidyterra
 description: How to overlay SpatRasters
-cover_image: https://dieghernan.github.io/assets/img/blog/20221017-6-finalplot-1.webp
-cover_image_bk: https://dieghernan.github.io/assets/img/blog/20221017-6-finalplot-1.webp
+cover_image: https://dieghernan.github.io/assets/img/cards/20221017-6-finalplot-1.webp
+cover_image_bk: https://dieghernan.github.io/assets/img/cards/20221017-6-finalplot-1.webp
 series: review
 ai_disclosure_level: no_ai
 ---
@@ -25,11 +25,13 @@ demonstrates how to use **ggblend** in [Hillshade
 effects](https://dominicroye.github.io/blog/hillshade-effect/).
 </div>
 
-*This is the first post of a series of two, showing how to overlay a SpatRaster on top of a hillshade background. The next post shows how to add marginal plots including information about the values of the raster by longitude and latitude. See the second post [here](https://dieghernan.github.io/202212_tidyterra-hillshade-2/).*
+*This is the first post of a series of two, showing how to overlay a SpatRaster on top of a hillshade background. The next post shows how to add marginal plots including information about the values of the raster by longitude and latitude. See [the second post of the series](https://dieghernan.github.io/202212_tidyterra-hillshade-2/).*
 
 Using shadow effects on relief maps is a very common technique that helps produce informative yet beautiful maps. If you are interested in this topic and you work with **R**, you have probably seen this map:
 
-![Map of Swiss municipalities over shaded relief. A nine-color legend combines average income and income inequality, measured by the Gini coefficient.](https://timogrossenbacher.ch/content/images/size/w2000/2023/07/bm-thematic-bivariate-map-with-legend-1-2.png)
+<a href="https://timogrossenbacher.ch/content/images/size/w2000/2023/07/bm-thematic-bivariate-map-with-legend-1-2.png" data-photoswipe="image">
+<img src="https://timogrossenbacher.ch/content/images/size/w2000/2023/07/bm-thematic-bivariate-map-with-legend-1-2.png" alt="Map of Swiss municipalities over shaded relief. A nine-color legend combines average income and income inequality, measured by the Gini coefficient.">
+</a>
 
 The production of this map by [Timo Grossenbacher](https://timogrossenbacher.ch/bivariate-maps-with-ggplot2-and-sf/) has been a reference for years. The 2016 article *Beautiful thematic maps with ggplot2 (only)* now redirects to the 2019 tutorial. However, recent developments in the **R** package ecosystem (**terra**, **sf** and support of both classes on **ggplot2**, development of **ggnewscale**, etc.) can make it even easier to produce these types of maps.
 
@@ -143,7 +145,7 @@ autoplot(r) +
 
 ## Hillshading
 
-The next step is to calculate the hillshade. Royé has a very detailed discussion [here](https://dominicroye.github.io/blog/hillshade-effect/#calculate-the-hillshade), so I would not go into details. Basically what we want to create is a layer that approximates the potential "texture" of the surface based on the elevation and the sun's position. This is straightforward with the `terra::terrain()` and `terra::shade()` functions.
+The next step is to calculate the hillshade. Royé has a [very detailed discussion of the calculation](https://dominicroye.github.io/blog/hillshade-effect/#calculate-the-hillshade), so I would not go into details. Basically what we want to create is a layer that approximates the potential "texture" of the surface based on the elevation and the sun's position. This is straightforward with the `terra::terrain()` and `terra::shade()` functions.
 
 The resulting hillshade may have a relatively narrow range of intensity values, producing a rather flat appearance when combined with elevation colors. To enhance terrain details, we apply a **percentile-based contrast stretch**, mapping the 5th and 95th percentiles to 0 and 1, respectively, and clipping values outside this range. This expands the tonal range and makes subtle terrain features more visible without changing the underlying elevation data. Note that this is purely a visual adjustment that produces a more *"dramatic"* map: it does not add terrain information or modify the hillshading algorithm.
 
@@ -293,9 +295,9 @@ plot_pal_test("wiki-2.0_hypso")
 
 {% assign externalgallery = " <https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-1.webp>, <https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-2.webp>, <https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-3.webp>, <https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-4.webp>, <https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-5.webp>, <https://dieghernan.github.io/assets/img/blog/20221017-4-explorepals-6.webp>" %}
 
-{% include_cached snippets/masonry.html external=externalgallery photoswipe=true %}
+{% include snippets/masonry.html external=externalgallery photoswipe=true %}
 
-I finally selected for my plot the `"dem_poster"` palette, but this is completely a personal choice. You should select the palette you feel more comfortable with. See the full range of color palettes provided by **tidyterra** [here](https://dieghernan.github.io/tidyterra/articles/palettes.html).
+I finally selected for my plot the `"dem_poster"` palette, but this is completely a personal choice. You should select the palette you feel more comfortable with. See the [full range of color palettes provided by **tidyterra**](https://dieghernan.github.io/tidyterra/articles/palettes.html).
 
 ## Final plot
 

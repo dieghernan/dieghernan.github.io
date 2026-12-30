@@ -1,9 +1,9 @@
 ---
 review: always
-tags_choose_4: rstats,beautiful_maps,ggplot2,giscoR,maps,music,r_bloggers,rspatial,sf
+tags_choose_4: rstats,beautiful-maps,ggplot2,giscoR,maps,music,r-bloggers,rspatial,sf
 description: Do you know the interrupted Goode homolosine projection?
-cover_image: https://dieghernan.github.io/assets/img/blog/202610_goode-map-1.webp
-cover_image_bk: https://dieghernan.github.io/assets/img/blog/202610_goode-map-1.webp
+cover_image: https://dieghernan.github.io/assets/img/cards/202610_goode-map-1.webp
+cover_image_bk: https://dieghernan.github.io/assets/img/cards/202610_goode-map-1.webp
 series: review
 ai_disclosure_level: no_ai
 ---

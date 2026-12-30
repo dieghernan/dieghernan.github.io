@@ -1,8 +1,8 @@
 ---
 review: always
-tags_choose_4: rstats,C,discontinued,javascript,pebble,project,watchface
-description: A Pebble <i class="fas fa-skull-crossbones"></i> project
-cover_image: https://raw.githubusercontent.com/dieghernan/Sfera/master/assets/SferaBanner.png
+tags_choose_4: rstats,c-language,discontinued,javascript,pebble,project,watchface
+description: A Pebble project <i class="bi bi-battery" aria-hidden="true"></i>
+cover_image: https://dieghernan.github.io/assets/img/cards/SferaBanner.webp
 cover_image_bk: Sfera watch face on a Pebble Time Round.
 series: review
 ai_disclosure_level: no_ai
@@ -26,7 +26,7 @@ Has includes? FALSE
 <p class="caption">Users can choose analog, digital, dual or mixed clock modes.</p>
 
 <div class="text-center">
-<a class="btn btn-primary my-3 text-white" href="https://apps.rebble.io/en_US/application/58c2f7110dfc32a52a00081f?native=false&query=Sfera&section=watchfaces">Download from Rebble Appstore</a>
+<a class="btn btn-solid theme-primary my-5" href="https://apps.rebble.io/en_US/application/58c2f7110dfc32a52a00081f?native=false&query=Sfera&section=watchfaces">Download from Rebble Appstore</a>
 </div>
 
 ## Features
@@ -90,7 +90,7 @@ Automatic weekday translation is supported for:
 <a href="https://www.yahoo.com/?ilc=401"><img src="https://poweredby.yahoo.com/purple.png" alt="Powered by Yahoo"></a>
 </div>
 <div class="col">
-<a href="https://www.wunderground.com/?apiref=fb6856330e74c168"><img src="https://icons.wxug.com/logos/PNG/wundergroundLogo_4c.png" width="120" alt="Weather Underground"></a>
+<a href="https://www.wunderground.com/?apiref=fb6856330e74c168">Weather Underground</a>
 </div>
 <div class="col">
 <a href="https://openweathermap.org/"><img src="https://openweathermap.org/themes/openweathermap/assets/vendor/owm/img/icons/logo_60x60.png" width="60" alt="OpenWeatherMap"></a>

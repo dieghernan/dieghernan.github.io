@@ -1,8 +1,8 @@
 ---
 review: always
-tags_choose_4: rstats,ggplot2,inset,maps,mapsf,mapSpain,r_bloggers,rspatial,sf,tmap
+tags_choose_4: rstats,ggplot2,inset-maps,maps,mapsf,mapSpain,r-bloggers,rspatial,sf,tmap
 description: A map on a map
-cover_image: https://dieghernan.github.io/assets/img/blog/20220303_inset-1.webp
+cover_image: https://dieghernan.github.io/assets/img/cards/20220303_inset-1.webp
 cover_image_bk: ~
 series: review
 ai_disclosure_level: no_ai

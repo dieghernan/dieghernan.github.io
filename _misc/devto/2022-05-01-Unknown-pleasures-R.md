@@ -1,8 +1,8 @@
 ---
 review: always
-tags_choose_4: rstats,ggplot2,ggridges,giscoR,maps,music,r_bloggers,rspatial,terra
+tags_choose_4: rstats,ggplot2,ggridges,giscoR,maps,music,r-bloggers,rspatial,terra
 description: Joyplot elevation maps with <strong>ggridges</strong> and <strong>terra</strong>
-cover_image: https://dieghernan.github.io/assets/img/blog/20220501_joyplots-1.webp
+cover_image: https://dieghernan.github.io/assets/img/cards/20220501_joyplots-1.webp
 cover_image_bk: ~
 series: review
 ai_disclosure_level: no_ai

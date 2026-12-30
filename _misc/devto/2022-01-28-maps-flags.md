@@ -1,8 +1,8 @@
 ---
 review: always
-tags_choose_4: rstats,beautiful_maps,flags,giscoR,maps,r_bloggers,rasterpic,rspatial,terra
+tags_choose_4: rstats,beautiful-maps,flags,giscoR,maps,r-bloggers,rasterpic,rspatial,terra
 description: Any picture as a basemap
-cover_image: https://dieghernan.github.io/assets/img/blog/20220128_flag-1.webp
+cover_image: https://dieghernan.github.io/assets/img/cards/20220128_flag-1.webp
 cover_image_bk: ~
 series: review
 ai_disclosure_level: no_ai

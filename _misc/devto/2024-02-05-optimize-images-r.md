@@ -1,8 +1,8 @@
 ---
 review: always
-tags_choose_4: rstats,imageoptimization,r_bloggers,r_package,resmush
+tags_choose_4: rstats,image-optimization,r-bloggers,r-package,resmush
 description: Introducing the <strong>resmush</strong> package
-cover_image: https://dieghernan.github.io/assets/img/misc/compress-img.png
+cover_image: https://dieghernan.github.io/assets/img/cards/compress-img.webp
 cover_image_bk: ~
 series: review
 ai_disclosure_level: no_ai
@@ -25,7 +25,7 @@ install.packages("resmush")
 
 This post was featured in [episode 152 of R Weekly Highlights](https://rweekly.fireside.fm/152?t=705).
 
-<iframe src="https://player.fireside.fm/v3/87RSVeFz+jIaHRwHf?theme=dark&amp;t=705" width="100%" height="200" frameborder="0" scrolling="no"></iframe>
+<iframe class="d-block my-5" src="https://player.fireside.fm/v3/87RSVeFz+jIaHRwHf?theme=dark&amp;t=705" width="100%" height="200" loading="lazy" frameborder="0" scrolling="no"></iframe>
 
 ## What is reSmush.it?
 
@@ -114,11 +114,11 @@ By default, `resmush_file()` and `resmush_dir()` do not overwrite the original f
 
 Let’s compare the results side-by-side:
 
-<div class="figure row no-gutters">
-<a href="https://dieghernan.github.io/assets/img/samples/cyl.png" class="col-sm-6 p-1">
+<div class="figure row g-0">
+<a href="https://dieghernan.github.io/assets/img/samples/cyl.png" class="sm:col-6 p-1" data-photoswipe="image">
 <img src="https://dieghernan.github.io/assets/img/samples/cyl.png" alt="Satellite map of Castile and Leon with a translucent regional boundary overlay, before image optimization.">
 </a>
-<a href="https://dieghernan.github.io/assets/img/samples/cyl_resmush.png" class="col-sm-6 p-1">
+<a href="https://dieghernan.github.io/assets/img/samples/cyl_resmush.png" class="sm:col-6 p-1" data-photoswipe="image">
 <img src="https://dieghernan.github.io/assets/img/samples/cyl_resmush.png" alt="Satellite map of Castile and Leon with a translucent regional boundary overlay, after image optimization.">
 </a>
 <p class="caption">
@@ -172,13 +172,13 @@ knitr::kable(dm)
 |:---|:---|:---|:---|:---|:---|---:|---:|
 | <https://dieghernan.github.io/assets/img/samples/sample_1.3mb.jpg> | sample_optimized.jpg | 1.3 Mb | 985 Kb | 26.63% | OK | 1374693 | 1008593 |
 
-<div class="figure row no-gutters">
-<a href="https://dieghernan.github.io/assets/img/samples/sample_1.3mb.jpg" class="col-sm-6 p-1">
+<div class="figure row g-0">
+<a href="https://dieghernan.github.io/assets/img/samples/sample_1.3mb.jpg" class="sm:col-6 p-1" data-photoswipe="image">
 <img
 src="https://dieghernan.github.io/assets/img/samples/sample_1.3mb.jpg" alt="Colorful illustration of sunset over ocean waves and a beach, before image optimization.">
 </a>
 
-<a href="https://dieghernan.github.io/assets/img/samples/sample_optimized.jpg" class="col-sm-6 p-1">
+<a href="https://dieghernan.github.io/assets/img/samples/sample_optimized.jpg" class="sm:col-6 p-1" data-photoswipe="image">
 <img src="https://dieghernan.github.io/assets/img/samples/sample_optimized.jpg" alt="Colorful illustration of sunset over ocean waves and a beach, after image optimization." >
 </a>
 <p class="caption">
@@ -211,10 +211,10 @@ There are other alternatives for optimizing images with **R**, but first…
   GitHub.
 </p>
 
-<div class="text-center my-3">
+<div class="text-center my-5">
 
-      <a class="btn btn-light border border-dark" aria-label="Sponsor @yihui" target="_top" href="https://github.com/sponsors/yihui?o=esb">
-      <i class="fa-regular fa-heart fa-lg mr-2" aria-hidden="true" style="color: #bf3989;"></i><span class="font-weight-bold">Sponsor Yihui Xie</span>
+      <a class="btn btn-outline theme-secondary" aria-label="Sponsor @yihui" target="_top" href="https://github.com/sponsors/yihui?o=esb">
+      <i class="bi bi-heart fs-lg me-3" aria-hidden="true" style="color: #bf3989;"></i><span class="fw-bold">Sponsor Yihui Xie</span>
       </a>
 
 </div>

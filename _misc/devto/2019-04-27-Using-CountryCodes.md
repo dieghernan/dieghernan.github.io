@@ -1,6 +1,6 @@
 ---
 review: always
-tags_choose_4: rstats,maps,r_bloggers,rnaturalearth,rspatial,sf
+tags_choose_4: rstats,maps,r-bloggers,rnaturalearth,rspatial,sf
 description: Vignette of the <strong>CountryCodes</strong> project
 cover_image: https://dieghernan.github.io/assets/img/blog/20190427_mapfin-1.webp
 cover_image_bk: ~

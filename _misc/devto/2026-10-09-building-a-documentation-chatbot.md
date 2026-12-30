@@ -1,8 +1,8 @@
 ---
 review: always
-tags_choose_4: rstats,chulapa,cloudflareworkers,html,jekyll
+tags_choose_4: rstats,chulapa,cloudflare-workers,html,jekyll
 description: 'A development diary: context, small screens and useful answers'
-cover_image: https://dieghernan.github.io/assets/img/blog/202610-chatbot-header.webp
+cover_image: https://dieghernan.github.io/assets/img/cards/202610-chatbot-header.webp
 cover_image_bk: ~
 series: review
 ai_disclosure_level: no_ai

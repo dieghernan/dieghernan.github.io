@@ -1,6 +1,6 @@
 ---
 review: always
-tags_choose_4: rstats,classInt,r_bloggers,r_package,rspatial
+tags_choose_4: rstats,classInt,r-bloggers,r-package,rspatial
 description: ~
 cover_image: https://dieghernan.github.io/assets/img/blog/20200405_og_africa-1.webp
 cover_image_bk: ~
@@ -17,13 +17,13 @@ Has includes? FALSE
 
 <blockquote class="blockquote">
 
-<p class="small font-italic">
+<p class="small fst-italic">
 
 There are far more ordinary people (say, 80 percent) than extraordinary people (say, 20 percent), and this is often characterized by the 80/20 principle, based on the observation made by the Italian economist Vilfredo Pareto in 1906 that 80% of land in Italy was owned by 20% of the population. A histogram of the data values for these phenomena would reveal a right-skewed or heavy-tailed distribution. How to map the data with the heavy-tailed distribution?
 
 </p>
 
-<footer class="blockquote-footer text-right">
+<footer class="blockquote-footer text-end">
 
 Jiang (2013)
 

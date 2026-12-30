@@ -1,9 +1,9 @@
 ---
 review: always
-tags_choose_4: rstats,C,discontinued,javascript,pebble,project,watchface
-description: A Pebble <i class="fas fa-skull-crossbones"></i> project
-cover_image: https://raw.githubusercontent.com/dieghernan/Bzel/master/store/BannerBzel.png
-cover_image_bk: Bzel watch face showing minutes around the bezel of Pebble watches.
+tags_choose_4: rstats,c-language,discontinued,javascript,pebble,project,watchface
+description: A Pebble project <i class="bi bi-battery" aria-hidden="true"></i>
+cover_image: https://dieghernan.github.io/assets/img/cards/BannerBzel.webp
+cover_image_bk: ~
 series: review
 ai_disclosure_level: no_ai
 ---
@@ -21,12 +21,12 @@ Has includes? FALSE
 
 **Bzel** integrates the bezel into your watch face. Display minutes as digits, as a moving dot or as a fill in the bezel.
 
-![Bzel watch face with minutes displayed around the bezel.](https://raw.githubusercontent.com/dieghernan/Bzel/master/store/BannerBzel.png)
+![Bzel watch face with minutes displayed around the bezel.](https://dieghernan.github.io/assets/img/cards/BannerBzel.webp)
 
 <p class="caption">Bzel uses the bezel as an extra space for displaying the minutes.</p>
 
 <div class="text-center">
-<a class="btn btn-primary my-3 text-white" href="https://apps.rebble.io/en_US/application/59280895b67f9f43f80004c9">Download
+<a class="btn btn-solid theme-primary my-5" href="https://apps.rebble.io/en_US/application/59280895b67f9f43f80004c9">Download
 from Rebble Appstore</a>
 </div>
 
@@ -73,15 +73,15 @@ Automatic weekday translation is supported for:
 ## Screenshots
 
 <div class="row">
-<div class="col-sm mb-1">
+<div class="sm:col mb-1">
     <img src="https://raw.githubusercontent.com/dieghernan/Bzel/master/store/BezelPTR.gif" alt="Animated Bzel watch face on Pebble Time Round.">
     <p class="caption">Minute progress displayed around the Pebble Time Round bezel.</p>
 </div>
-<div class="col-sm mb-1">
+<div class="sm:col mb-1">
     <img src="https://raw.githubusercontent.com/dieghernan/Bzel/master/store/BezelPT.gif" alt="Animated Bzel watch face on Pebble Time.">
     <p class="caption">The bezel minute indicator adapted to the Pebble Time screen.</p>
 </div>
-<div class="col-sm mb-1">         
+<div class="sm:col mb-1">         
     <img src="https://raw.githubusercontent.com/dieghernan/Bzel/master/store/BezelBW.gif" alt="Animated Bzel watch face on a monochrome Pebble watch.">
     <p class="caption">Monochrome version of the bezel-based minute display.</p>
 </div>
@@ -99,7 +99,7 @@ Automatic weekday translation is supported for:
 
 <div class="row">
 <div class="col">
-<a href="https://www.wunderground.com/?apiref=fb6856330e74c168"><img src="https://icons.wxug.com/logos/PNG/wundergroundLogo_4c.png" width="120" alt="Weather Underground"></a>
+<a href="https://www.wunderground.com/?apiref=fb6856330e74c168">Weather Underground</a>
 </div>
 <div class="col">
 <a href="https://openweathermap.org/"><img src="https://openweathermap.org/themes/openweathermap/assets/vendor/owm/img/icons/logo_60x60.png" width="60" alt="OpenWeatherMap"></a>

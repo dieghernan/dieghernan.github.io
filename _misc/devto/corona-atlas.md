@@ -2,7 +2,7 @@
 review: always
 tags_choose_4: rstats,COVID19,discontinued,giscoR,javascript,leaflet,maps,project,python,rspatial
 description: Historical international COVID-19 risk areas designated by German authorities
-cover_image: https://dieghernan.github.io/corona-atlas.de/assets/img/og_corona_atlas.png
+cover_image: https://dieghernan.github.io/assets/img/cards/og_corona_atlas.webp
 cover_image_bk: Historical map of international COVID-19 risk areas designated by
   German authorities.
 series: review

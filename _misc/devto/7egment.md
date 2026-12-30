@@ -1,8 +1,8 @@
 ---
 review: always
-tags_choose_4: rstats,C,discontinued,javascript,pebble,project,watchface
-description: A Pebble <i class="fas fa-skull-crossbones"></i> project
-cover_image: https://raw.githubusercontent.com/dieghernan/7egment/master/store/Banner.png
+tags_choose_4: rstats,c-language,discontinued,javascript,pebble,project,watchface
+description: A Pebble project <i class="bi bi-battery" aria-hidden="true"></i>
+cover_image: https://dieghernan.github.io/assets/img/cards/7egment.webp
 cover_image_bk: 7egment watch face showing a seven-segment time display on Pebble
   watches.
 series: review
@@ -27,7 +27,7 @@ Has includes? FALSE
 <p class="caption">The 7egment layout combines time, location and weather on a Pebble display.</p>
 
 <div class="text-center">
-<a class="btn btn-primary my-3 text-white" href="https://apps.rebble.io/en_US/application/591ead370dfc32aacf000204?section=watchfaces">Download from Rebble Appstore</a>
+<a class="btn btn-solid theme-primary my-5" href="https://apps.rebble.io/en_US/application/591ead370dfc32aacf000204?section=watchfaces">Download from Rebble Appstore</a>
 </div>
 
 ## Features
@@ -57,15 +57,15 @@ Has includes? FALSE
 ## Screenshots
 
 <div class="row">
-<div class="col-sm mb-1">
+<div class="sm:col mb-1">
         <img src="https://raw.githubusercontent.com/dieghernan/7egment/master/store/PC.gif" alt="Animated 7egment watch face on Pebble Classic.">
         <p class="caption">The Pebble Classic edition uses a monochrome display.</p>
 </div>
-<div class="col-sm mb-1">
+<div class="sm:col mb-1">
         <img src="https://raw.githubusercontent.com/dieghernan/7egment/master/store/PT.gif" alt="Animated 7egment watch face on Pebble Time.">
         <p class="caption">The Pebble Time edition presents the same layout on a color screen.</p>
 </div>
-<div class="col-sm mb-1">
+<div class="sm:col mb-1">
         <img src="https://raw.githubusercontent.com/dieghernan/7egment/master/store/PTR.gif" alt="Animated 7egment watch face on Pebble Time Round.">
         <p class="caption">The Pebble Time Round edition adapts the layout to a circular screen.</p>
 </div>
@@ -82,7 +82,7 @@ Has includes? FALSE
 
 <div class="row">
 <div class="col">
-<a href="https://www.wunderground.com/?apiref=fb6856330e74c168"><img src="https://icons.wxug.com/logos/PNG/wundergroundLogo_4c.png" width="120" alt="Weather Underground"></a>
+<a href="https://www.wunderground.com/?apiref=fb6856330e74c168">Weather Underground</a>
 </div>
 <div class="col">
 <a href="https://openweathermap.org/"><img src="https://openweathermap.org/themes/openweathermap/assets/vendor/owm/img/icons/logo_60x60.png" width="60" alt="OpenWeatherMap"></a>

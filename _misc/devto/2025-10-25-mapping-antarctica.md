@@ -1,8 +1,8 @@
 ---
 review: always
-tags_choose_4: rstats,beautiful_maps,ggplot2,giscoR,maps,music,polar,r_bloggers,rspatial,sf,voronoi
+tags_choose_4: rstats,beautiful-maps,ggplot2,giscoR,maps,music,polar-maps,r-bloggers,rspatial,sf,voronoi
 description: Cool maps from the South Pole
-cover_image: https://dieghernan.github.io/assets/img/blog/202510_good_pol-1.webp
+cover_image: https://dieghernan.github.io/assets/img/cards/202510_good_pol-1.webp
 cover_image_bk: ~
 series: review
 ai_disclosure_level: no_ai

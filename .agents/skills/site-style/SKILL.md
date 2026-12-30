@@ -47,11 +47,15 @@ requested.
   Markdown spacing. Remove accidental double spaces, identical consecutive
   lines and excess blank lines without damaging lists or chunk boundaries.
 - In prose, bold software and R package names: **R**, **Python**, **QGIS**,
-  **Jekyll**, **Chulapa**, **sf**, **giscoR**, **ggplot2**. A linked name is
+  **Jekyll**, **sf**, **giscoR**, **ggplot2**. A linked name is
   `[**giscoR**](https://ropengov.github.io/giscoR/)`. Preserve exact casing. Use
   `<strong>` in titles requiring HTML. Keep descriptions, tags, alt text and
   plot labels plain where Markdown would appear literally. Bold names in visible
   captions too when their markup supports it.
+- For the themes, use `<span class="chulapa">chulapa2</span>` and
+  `<span class="chulapa">chulapa</span>` in visible headings and prose,
+  including inside links. The class applies the Chulapa typeface. Keep
+  metadata, HTML document titles, attribute values and code plain.
 - Put function names, arguments, object names and paths in backticks, such as
   `st_voronoi()`, `country` and `postal_points`. Do not bold package names
   inside executable code or change official titles in bibliographic records.
