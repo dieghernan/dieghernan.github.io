@@ -75,7 +75,15 @@ def local_image(directory, url):
         return image.size, path.stat().st_size
 
 
-def small_covers():
+def image_key(url, site_host):
+    """Keep remote query strings, which can select different crops."""
+    parts = urlsplit(url)
+    if parts.hostname and parts.hostname != site_host:
+        return url
+    return parts.path
+
+
+def small_covers(site_host):
     """Map each cover with an image_small to that lighter copy."""
     covers = {}
     for file in sorted((ROOT / "collections").glob("_p*/*.md")):
@@ -83,14 +91,16 @@ def small_covers():
         page = yaml.safe_load(text.split("---", 2)[1]) or {}
         if page.get("image_small"):
             cover = page.get("social_image") or page["header_image"]
-            covers[urlsplit(cover).path] = urlsplit(page["image_small"]).path
+            covers[image_key(cover, site_host)] = image_key(page["image_small"], site_host)
     return covers
 
 
 def verify(site):
     data = ROOT / "_data"
     ratios = yaml.safe_load((data / "article_image_ratios.yml").read_text(encoding="utf-8"))
-    covers = small_covers()
+    config = yaml.safe_load((ROOT / "_config.yml").read_text(encoding="utf-8"))
+    site_host = urlsplit(config["url"]).hostname
+    covers = small_covers(site_host)
     expected = {}
     errors = []
     for key, images in ratios.items():
@@ -106,6 +116,12 @@ def verify(site):
 
     previews = {}
     for cover, preview in covers.items():
+        if urlsplit(cover).hostname or urlsplit(preview).hostname:
+            # Check remote URLs in the rendered markup without fetching them in CI.
+            if cover == preview:
+                errors.append(f"{cover}: preview and cover use the same URL")
+            previews[cover] = (preview, 0)
+            continue
         try:
             _, original_bytes = local_image(ROOT, cover)
             preview_size, preview_bytes = local_image(ROOT, preview)
@@ -139,14 +155,16 @@ def verify(site):
         if relative != "index.html" and not relative.startswith("blog/"):
             continue
         for src, source in markup.cards:
-            cover = urlsplit(src).path
+            cover = image_key(src, site_host)
             if cover not in previews:
                 continue
             preview = previews[cover][0]
-            if not source or urlsplit(source).path != preview:
+            if not source or image_key(source, site_host) != preview:
+                if source and (urlsplit(cover).hostname or urlsplit(preview).hostname):
+                    errors.append(f"{relative}: unexpected preview URL for {cover}")
                 # Another page can share the cover without a lighter copy.
                 continue
-            if not (site / unquote(preview).lstrip("/")).is_file():
+            if not urlsplit(preview).hostname and not (site / unquote(preview).lstrip("/")).is_file():
                 errors.append(f"{relative}: missing lighter copy of {cover}")
                 continue
             cards += 1
@@ -158,7 +176,7 @@ def verify(site):
         errors.append("No listing card rendered an image_small copy.")
     print(f"Figures: {figures} across {len(emitted)} pages, {figure_bytes:,} file bytes covered.")
     print(f"Listing: {cards} card placements using {len(used_covers)} of {len(covers)} lighter covers.")
-    print(f"Distinct rendered previews are {sum(previews[key][1] for key in used_covers):,} bytes lighter.")
+    print(f"Distinct local previews are {sum(previews[key][1] for key in used_covers):,} bytes lighter.")
     for key in sorted(expected.keys() - emitted):
         if not key.startswith("_drafts/"):
             print(f"Not rendered: {key}")
