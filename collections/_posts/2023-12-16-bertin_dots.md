@@ -27,6 +27,8 @@ output:
     variant: gfm
     preserve_yaml: yes
 header_image: https://dieghernan.github.io/assets/img/cards/202312_finalmap-1.webp
+header_image_width: 1091
+header_image_height: 1400
 image_small: https://dieghernan.github.io/assets/img/cards/series/202312_finalmap-1.webp
 bibliography: bertin.bib
 description: >-

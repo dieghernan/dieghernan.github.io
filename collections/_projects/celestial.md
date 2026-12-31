@@ -15,6 +15,8 @@ tags:
   - gpkg
   - project
 header_image: https://dieghernan.github.io/assets/img/cards/2023-01-25-star-map-r.webp
+header_image_width: 1200
+header_image_height: 791
 date: 2023-01-23
 permalink: /projects/celestial-data/
 citation: # Matches CITATION.cff in celestial_data.

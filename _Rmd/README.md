@@ -197,6 +197,22 @@ converts a cover to WebP, it makes a copy if the image is wider than 1200 pixels
 or larger than 60 kB, points the front matter to it and refreshes it on later
 renders.
 
+After conversion, the renderer measures the final local `header_image` and
+writes `header_image_width` and `header_image_height` in pixels to both the
+Rmd and Markdown files. Chulapa uses these values to reserve space while the
+image loads. A separate social image can have different dimensions.
+
+To refresh only the header dimensions without rendering or creating copies,
+run this from the repository root. Include the matching Rmd when available.
+
+``` r
+source("_Rmd/R/light_images.R")
+light_front_matter(c("index.md", "blog/index.html"), header_only = TRUE)
+```
+
+For images hosted outside this repository, measure the file served by the
+exact URL and set both fields manually. The renderer leaves them unchanged.
+
 Every post, but not a draft, also gets its cover cropped to 16:9 in
 `assets/img/cards/series/`, which the Series page uses too. Commit it with the
 other images. The renderer names that crop as `image_small` in the front matter

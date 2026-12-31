@@ -9,6 +9,8 @@ tags:
   - rstats
   - music
 header_image: https://dieghernan.github.io/assets/img/blog/201905_Where-in-the-world.webp
+header_image_width: 741
+header_image_height: 370
 leafletmap: true
 always_allow_html: true
 output:

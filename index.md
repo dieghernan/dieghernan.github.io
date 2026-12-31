@@ -3,6 +3,8 @@ title: "One World"
 subtitle: "R packages, spatial data, maps and open-source projects"
 header_type: hero
 header_image: /assets/img/site/banner.png
+header_image_width: 799
+header_image_height: 429
 excerpt: A personal portfolio and blog by dieghernan.
 description: "R packages, spatial data, maps and open-source projects by dieghernan."
 social_image: /assets/img/site/social-preview.jpg

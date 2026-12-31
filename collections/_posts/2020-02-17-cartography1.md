@@ -10,6 +10,8 @@ tags:
   - rstats
   - r-bloggers
 header_image: https://dieghernan.github.io/assets/img/blog/20200217_wordcloud2-1.webp
+header_image_width: 504
+header_image_height: 504
 header_type: "splash"
 show_toc: true
 output:

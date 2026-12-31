@@ -17,6 +17,8 @@ tags:
   - project
   - guest-author
 header_image: https://dieghernan.github.io/assets/img/cards/2022-03-14-corona-timelapse.webp
+header_image_width: 1000
+header_image_height: 1000
 social_image_width: 1000
 social_image_height: 1000
 social_image_type: image/webp

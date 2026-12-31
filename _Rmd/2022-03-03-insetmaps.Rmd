@@ -27,6 +27,8 @@ tags:
   - rstats
   - r-bloggers
 header_image: https://dieghernan.github.io/assets/img/cards/20220303_inset-1.webp
+header_image_width: 1200
+header_image_height: 920
 image_small: https://dieghernan.github.io/assets/img/cards/series/20220303_inset-1.webp
 output:
   md_document:

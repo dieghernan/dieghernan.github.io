@@ -10,6 +10,8 @@ tags:
   - javascript
   - project
 header_image: https://dieghernan.github.io/assets/img/cards/7egment.webp
+header_image_width: 720
+header_image_height: 320
 date: 2017-05-17
 permalink: /projects/7egment/
 project_links:

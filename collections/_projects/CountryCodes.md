@@ -8,6 +8,8 @@ tags:
   - rstats
   - project
 header_image: https://dieghernan.github.io/assets/img/misc/countrycodes.png
+header_image_width: 480
+header_image_height: 480
 permalink: /projects/Country-Codes-and-International-Organizations/
 redirect_from:
   - /projects/countrycodes/

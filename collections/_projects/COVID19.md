@@ -10,6 +10,8 @@ tags:
   - rstats
   - project
 header_image: https://dieghernan.github.io/COVID19/assets/img/header.png
+header_image_width: 850
+header_image_height: 429
 permalink: /projects/COVID19
 project_links:
   - url: https://dieghernan.github.io/COVID19/

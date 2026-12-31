@@ -5,6 +5,8 @@ permalink: /gallery
 show_sidetoc: true
 header_type: hero
 header_image: /assets/img/site/banner.png
+header_image_width: 799
+header_image_height: 429
 excerpt: A selection of cartography, Wikimedia contributions and visualizations from the blog.
 description: "A selection of maps, Wikimedia contributions and visualizations from the blog."
 social_image_width: 799

@@ -20,6 +20,8 @@ output:
     variant: gfm
     preserve_yaml: yes
 header_image: https://dieghernan.github.io/assets/img/cards/og_jekyll.webp
+header_image_width: 1200
+header_image_height: 630
 image_small: https://dieghernan.github.io/assets/img/cards/series/og_jekyll.webp
 social_image_width: 1200
 social_image_height: 630

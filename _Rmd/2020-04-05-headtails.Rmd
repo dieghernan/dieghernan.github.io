@@ -7,6 +7,8 @@ tags:
   - rstats
   - r-bloggers
 header_image: "https://dieghernan.github.io/assets/img/blog/20200405_og_africa-1.webp"
+header_image_width: 1144
+header_image_height: 372
 show_toc: true
 mathjax: true
 mermaid: true

@@ -253,21 +253,49 @@ light_set <- function(text, key, value) {
   )
 }
 
-# Point the front matter of `files` to light images and update their size.
+# Measure the actual header, which may differ from the social card.
+light_header_dimensions <- function(front, path) {
+  info <- magick::image_info(magick::image_read(path))
+  for (dimension in c("height", "width")) {
+    key <- paste0("header_image_", dimension)
+    value <- info[[dimension]][1]
+    if (grepl(paste0("(?m)^", key, ":"), front, perl = TRUE)) {
+      front <- light_set(front, key, value)
+    } else {
+      front <- sub(
+        "(?m)^(header_image:.*(?:\\n[ \\t]+.*)*)",
+        paste0("\\1\n", key, ": ", value),
+        front,
+        perl = TRUE
+      )
+    }
+  }
+  front
+}
+
+# Point the front matter of files to light images and update their size.
 # Pass an Rmd and its Markdown together to keep them in step.
-light_front_matter <- function(files) {
+light_front_matter <- function(files, header_only = FALSE) {
   for (file in files) {
     text <- readChar(file, file.size(file), useBytes = TRUE)
     Encoding(text) <- "UTF-8"
     crlf <- grepl("\r\n", text, fixed = TRUE)
     text <- gsub("\r\n", "\n", text, fixed = TRUE)
     end <- regexpr("\n---\n", text, fixed = TRUE)
+    if (end < 0) {
+      stop("Missing front matter delimiter in ", file, call. = FALSE)
+    }
     front <- substr(text, 1, end)
     body <- substring(text, end + 1)
     metadata <- rmarkdown::yaml_front_matter(file)
 
     paths <- list()
-    for (key in c("header_image", "social_image")) {
+    keys <- if (header_only) {
+      "header_image"
+    } else {
+      c("header_image", "social_image")
+    }
+    for (key in keys) {
       url <- metadata[[key]]
       if (!is.character(url) || length(url) != 1) {
         next
@@ -286,13 +314,18 @@ light_front_matter <- function(files) {
         }
         next
       }
-      paths[[key]] <- light_version(path)
+      paths[[key]] <- if (header_only) path else light_version(path)
       if (paths[[key]] != path) {
         front <- light_set(front, key, paste0(light_site, paths[[key]]))
       }
     }
 
-    if (!is.null(metadata$series) && !is.null(paths$header_image)) {
+    if (!is.null(paths$header_image)) {
+      front <- light_header_dimensions(front, paths$header_image)
+    }
+    if (
+      !header_only && !is.null(metadata$series) && !is.null(paths$header_image)
+    ) {
       series_cover(paths$header_image)
     }
 
@@ -302,7 +335,7 @@ light_front_matter <- function(files) {
     } else {
       paths$social_image
     }
-    if (!is.null(social)) {
+    if (!header_only && !is.null(social)) {
       series_cover(social)
       info <- magick::image_info(magick::image_read(social))
       front <- light_set(front, "social_image_width", info$width[1])

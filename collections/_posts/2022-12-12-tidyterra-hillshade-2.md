@@ -28,6 +28,8 @@ output:
     variant: gfm
     preserve_yaml: yes
 header_image: https://dieghernan.github.io/assets/img/cards/20221212_finalplot-1.webp
+header_image_width: 1200
+header_image_height: 1147
 image_small: https://dieghernan.github.io/assets/img/cards/series/20221212_finalplot-1.webp
 description: >-
   Map precipitation in Spain with hillshade and marginal profiles using terra,

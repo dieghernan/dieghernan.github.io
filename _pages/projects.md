@@ -8,6 +8,8 @@ index_sort: date
 excerpt: Explore spatial tools, software citation, image optimization and other projects by dieghernan.
 header_type: hero
 header_image: /assets/img/site/banner.png
+header_image_width: 799
+header_image_height: 429
 show_breadcrumb   : true
 featured_packages:
   - name: tidyterra

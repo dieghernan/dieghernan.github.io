@@ -25,6 +25,8 @@ output:
     variant: gfm
     preserve_yaml: yes
 header_image: https://dieghernan.github.io/assets/img/cards/20220525_easteregg-2.webp
+header_image_width: 1200
+header_image_height: 1226
 description: >-
   Use tidyterra to manipulate terra spatial objects with tidyverse methods and
   plot SpatRasters with ggplot2.

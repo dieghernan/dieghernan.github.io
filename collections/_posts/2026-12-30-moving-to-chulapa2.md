@@ -54,6 +54,8 @@ features:
     url: https://dieghernan.github.io/chulapa2/docs/accessibility-and-performance
     link: Read about accessibility
 header_image: https://images.unsplash.com/photo-1589312339947-891682889502?auto=compress&fm=webp&fit=crop&w=1200&h=630&q=80
+header_image_width: 1200
+header_image_height: 630
 header_image_alt: Red and white light trails from passing cars in front of Madrid's illuminated Metrópolis building at night.
 social_image: https://images.unsplash.com/photo-1589312339947-891682889502?auto=compress&fm=webp&fit=crop&w=1200&h=630&q=80
 social_image_alt: Red and white light trails from passing cars in front of Madrid's illuminated Metrópolis building at night.

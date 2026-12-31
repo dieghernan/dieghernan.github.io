@@ -10,6 +10,8 @@ tags:
   - javascript
   - project
 header_image: https://dieghernan.github.io/assets/img/cards/BannerBzel.webp
+header_image_width: 720
+header_image_height: 320
 date: 2017-05-25
 permalink: /projects/Bzel/
 project_links:

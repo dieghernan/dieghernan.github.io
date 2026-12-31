@@ -11,6 +11,8 @@ tags:
   - project
 date: 2017-02-16
 header_image: https://dieghernan.github.io/assets/img/cards/BannerRound.webp
+header_image_width: 720
+header_image_height: 320
 project_links:
   - url: https://dieghernan.github.io/TextWatchClima/
     icon: bi bi-box-arrow-up-right

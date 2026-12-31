@@ -28,6 +28,8 @@ output:
     variant: gfm
     preserve_yaml: true
 header_image: https://dieghernan.github.io/assets/img/cards/202602-overlaps-1.webp
+header_image_width: 1200
+header_image_height: 1009
 schema_image:
   - https://dieghernan.github.io/assets/img/blog/202602-overlaps-1.webp
   - https://dieghernan.github.io/assets/img/blog/202602-all-levs-1.webp

@@ -31,6 +31,8 @@ output:
     variant: gfm
     preserve_yaml: yes
 header_image: https://dieghernan.github.io/assets/img/cards/20220501_joyplots-1.webp
+header_image_width: 1200
+header_image_height: 1260
 social_image_width: 1200
 social_image_height: 1260
 social_image_type: image/webp

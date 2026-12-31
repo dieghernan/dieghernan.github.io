@@ -182,8 +182,12 @@ Use the existing WebP conversion. Crop expendable outer whitespace with
 plot, inset or poster relies on that space. For cropped maps with a neutral
 palette, a tinted background such as `#FEFDFD` prevents the PNG from becoming
 grayscale, which the WebP writer cannot accept directly. Preserve diagnostic
-PNGs the user deliberately keeps. Measure the social image after conversion
-and synchronize the width and height in the Rmd and Markdown.
+PNGs the user deliberately keeps. After conversion, verify that
+`header_image_width` and `header_image_height` match the final cover in pixels.
+Measure the social image separately when it differs. Keep both sets of
+dimensions in sync across the Rmd and Markdown. See the
+[light image workflow](../../../../_Rmd/README.md#light-images) for updates
+without rendering and for externally hosted covers.
 
 ### Map style references
 

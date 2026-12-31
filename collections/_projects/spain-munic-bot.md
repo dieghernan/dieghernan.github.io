@@ -12,6 +12,8 @@ tags:
   - rstats
   - project
 header_image: https://dieghernan.github.io/assets/img/cards/spain-munic-bot.webp
+header_image_width: 1200
+header_image_height: 630
 date: 2021-01-29
 permalink: /projects/spain-munic-bot/
 project_links:
