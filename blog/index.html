@@ -3,6 +3,7 @@ layout: minimal
 title: Blog
 subtitle: R, maps and spatial data
 excerpt: Tutorials, package updates and experiments by dieghernan.
+show_sociallinks: true
 social_image: /assets/img/site/banner.png
 header_type: hero
 header_image: /assets/img/site/banner.png
@@ -16,14 +17,16 @@ social_image_alt: "Raster map with irregular areas in magenta, orange, yellow an
 <div class="h-feed d-contents">
 {% include snippets/microformats-url.html %}
 {% include snippets/author-microformats.html %}
-<div class="blog-listing-header">
 {% include components/headers.html %}
-</div>
 <main class="lg:container pb-5 flex-fill">
   {% include components/breadcrumbdatesocial.html %}
-  <div class="blog-listing-cards row pt-3 mt-5">
+  <div class="row pt-3 mt-5">
     <section class="md:col-8 md:offset-2" aria-label="Posts">
-      {% include custom/listing-cards.html documents=paginator.posts limit=site.paginate priority=true %}
+      {% if paginator.posts.size > 0 %}
+        {% include components/indexcards.html cacheddocs=paginator.posts cachedlimit=site.paginate %}
+      {% else %}
+        <p>There are no posts yet.</p>
+      {% endif %}
     </section>
   </div>
 </main>
