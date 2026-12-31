@@ -1,0 +1,15 @@
+<script>
+  (() => {
+    const form = document.currentScript.previousElementSibling;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      const script = document.createElement("script");
+      script.src = "https://disfora.com/public/disfora.js";
+      script.async = true;
+      script.dataset.floatingButton = "false";
+      document.head.append(script);
+    }, { rootMargin: "400px" });
+    observer.observe(form);
+  })();
+</script>

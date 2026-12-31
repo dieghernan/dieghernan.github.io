@@ -159,17 +159,25 @@
   }
 
   async function loadMentions() {
-    button.disabled = true;
+    if (button.hasAttribute('aria-disabled')) return;
+    button.setAttribute('aria-disabled', 'true');
     status.textContent = 'Loading mentions…';
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
+    let timeout;
     try {
+      let signal;
+      if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+        signal = AbortSignal.timeout(15000);
+      } else {
+        const controller = new AbortController();
+        signal = controller.signal;
+        timeout = setTimeout(() => controller.abort(), 15000);
+      }
       const endpoint = new URL('https://webmention.io/api/mentions.jf2');
       endpoint.search = new URLSearchParams({
         target: section.dataset.target, 'per-page': '100', page: String(page),
         'sort-dir': 'up'
       });
-      const response = await fetch(endpoint, { signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+      const response = await fetch(endpoint, { signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
       if (!response.ok) throw new Error('Could not load mentions');
       const feed = await response.json();
       if (!Array.isArray(feed.children)) throw new Error('Invalid feed');
@@ -177,9 +185,11 @@
       page += 1;
       const more = feed.paging?.['total-pages']
         ? page < feed.paging['total-pages'] : feed.children.length === 100;
+      const moveFocus = !more && document.activeElement === button;
       button.hidden = !more;
       button.textContent = 'Load more mentions';
       status.textContent = seen.size ? `${seen.size} ${seen.size === 1 ? 'mention' : 'mentions'}` : 'No mentions yet. Linked to this post? Share your page below.';
+      if (moveFocus) status.focus();
       for (const name of ['border-start', 'border-3', 'bg-1', 'px-5', 'py-4']) status.classList.toggle(name, seen.size === 0);
     } catch {
       status.textContent = 'Mentions could not be loaded. Please try again.';
@@ -187,7 +197,7 @@
       button.textContent = 'Try again';
     } finally {
       clearTimeout(timeout);
-      button.disabled = false;
+      button.removeAttribute('aria-disabled');
     }
   }
 

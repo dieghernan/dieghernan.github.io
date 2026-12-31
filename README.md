@@ -6,6 +6,10 @@ This repository contains the source of [One World](https://dieghernan.github.io/
 
 The site runs on [**Jekyll**](https://jekyllrb.com/) with my [**Chulapa 2**](https://dieghernan.github.io/chulapa2/) theme and is hosted on **GitHub Pages**.
 
+## Browser support
+
+One World follows Chulapa 2's browser support policy. Keep a fallback for newer browser APIs when the theme supports browsers that lack them.
+
 ## Explore the site
 
 - [Blog](https://dieghernan.github.io/blog/): R tutorials, package updates and experiments with geographic data.
