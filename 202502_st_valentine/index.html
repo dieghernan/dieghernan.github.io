@@ -553,7 +553,7 @@ Valentine’s Day!</p>
     <p class="fg-secondary small">Conversations from across the web.</p>
   </header>
   <button class="btn btn-outline theme-primary mb-5" type="button" data-webmentions-load hidden>Load mentions</button>
-  <p class="small fg-secondary my-6" role="status" data-webmentions-status></p>
+  <p class="small fg-secondary my-6" role="status" tabindex="-1" data-webmentions-status></p>
   <ul class="list-unstyled mb-9" data-webmentions-results hidden></ul>
   <div class="d-flex flex-column gap-7 mb-7" data-webmentions-reactions hidden></div>
   <noscript><p>JavaScript is needed to display mentions. You can still send one using the form below.</p></noscript>
@@ -573,12 +573,12 @@ Valentine’s Day!</p>
 
 <aside class="newsletter-signup my-7" aria-label="Get new posts by email">
   <div data-disfora-newsletter="d7c33d0a-f616-4449-b80c-78b11096bbad"></div>
-  <noscript><p>JavaScript is needed to show the newsletter form. You can follow the <a href="/atom.xml">Atom feed</a> instead.</p></noscript>
+  <p class="small mt-3 mb-0">Follow the <a href="/atom.xml">Atom feed</a>.</p>
   <p class="small fg-secondary mt-3 mb-0">See the <a href="/privacy">privacy policy</a>.</p>
 </aside>
 <script>
   (() => {
-    const form = document.querySelector("[data-disfora-newsletter]");
+    const form = document.currentScript.previousElementSibling;
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       observer.disconnect();
@@ -588,9 +588,10 @@ Valentine’s Day!</p>
       script.dataset.floatingButton = "false";
       document.head.append(script);
     }, { rootMargin: "400px" });
-    observer.observe(form.parentElement);
+    observer.observe(form);
   })();
 </script>
+
 
 <a class="u-bridgy-fed d-none" href="https://fed.brid.gy/" hidden="from-humans">Invisible link for fed.brid.gy</a>
           </article>

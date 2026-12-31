@@ -263,12 +263,12 @@
   <h1>Subscribe</h1>
   <aside class="newsletter-signup my-7" aria-label="Get new posts by email">
   <div data-disfora-newsletter="d7c33d0a-f616-4449-b80c-78b11096bbad"></div>
-  <noscript><p>JavaScript is needed to show the newsletter form. You can follow the <a href="/atom.xml">Atom feed</a> instead.</p></noscript>
+  <p class="small mt-3 mb-0">Follow the <a href="/atom.xml">Atom feed</a>.</p>
   <p class="small fg-secondary mt-3 mb-0">See the <a href="/privacy">privacy policy</a>.</p>
 </aside>
 <script>
   (() => {
-    const form = document.querySelector("[data-disfora-newsletter]");
+    const form = document.currentScript.previousElementSibling;
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       observer.disconnect();
@@ -278,9 +278,10 @@
       script.dataset.floatingButton = "false";
       document.head.append(script);
     }, { rootMargin: "400px" });
-    observer.observe(form.parentElement);
+    observer.observe(form);
   })();
 </script>
+
 
   <h2>Feeds</h2>
   <p>Add a feed URL to your feed reader to follow new posts.</p>
