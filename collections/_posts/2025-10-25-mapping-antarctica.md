@@ -32,6 +32,9 @@ output:
     variant: gfm
     preserve_yaml: true
 header_image: https://dieghernan.github.io/assets/img/cards/202510_good_pol-1.webp
+header_image_alt: >-
+  South Pole-centered map of Antarctica after removing the polygon artifact.
+  The landmass is continuous across the previously affected area.
 header_image_width: 1200
 header_image_height: 1051
 image_small: https://dieghernan.github.io/assets/img/cards/series/202510_good_pol-1.webp

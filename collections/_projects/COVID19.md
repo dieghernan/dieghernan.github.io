@@ -10,6 +10,9 @@ tags:
   - rstats
   - project
 header_image: https://dieghernan.github.io/COVID19/assets/img/header.png
+header_image_alt: >-
+  Map of Spanish municipalities on a dark background for the historical
+  COVID19 project.
 header_image_width: 850
 header_image_height: 429
 permalink: /projects/COVID19

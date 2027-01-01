@@ -13,6 +13,9 @@ tags:
   - rstats
   - project
 header_image: https://dieghernan.github.io/assets/img/cards/gifs-social.webp
+header_image_alt: >-
+  Large forest fires in Spain, 2010–2026. Dark map with orange circles sized
+  by forest area burned.
 header_image_width: 1200
 header_image_height: 630
 social_image: https://dieghernan.github.io/assets/img/cards/gifs-social.webp

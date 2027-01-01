@@ -14,6 +14,9 @@ tags:
   - jekyll
   - html
 header_image: https://dieghernan.github.io/assets/img/cards/202610-webmentions-header.webp
+header_image_alt: >-
+  Paper collage of a blog page connected by threads to smaller pages,
+  conversation bubbles and circular portraits.
 header_image_width: 1200
 header_image_height: 633
 image_small: https://dieghernan.github.io/assets/img/cards/series/202610-webmentions-header.webp

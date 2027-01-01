@@ -10,6 +10,8 @@ tags:
   - javascript
   - project
 header_image: https://dieghernan.github.io/assets/img/cards/SferaBanner.webp
+header_image_alt: >-
+  Sfera watch face on a Pebble Time Round.
 header_image_width: 720
 header_image_height: 320
 date: 2017-03-14

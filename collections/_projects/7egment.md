@@ -10,6 +10,8 @@ tags:
   - javascript
   - project
 header_image: https://dieghernan.github.io/assets/img/cards/7egment.webp
+header_image_alt: >-
+  7egment watch face showing a seven-segment time display on Pebble watches.
 header_image_width: 720
 header_image_height: 320
 date: 2017-05-17

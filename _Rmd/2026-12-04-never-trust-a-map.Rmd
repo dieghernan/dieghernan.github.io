@@ -11,6 +11,11 @@ description: >-
   Put the same circles on twelve world maps and see what each projection
   does to them.
 header_image: "https://dieghernan.github.io/assets/img/blog/2026-12-04-never-trust-a-map-og-lcc-1.webp"
+header_image_alt: >-
+  A map of the world using the Lambert Conformal Conic projection, with red
+  indicatrices that grow toward the edges of the fan, most sharply toward
+  the south. The map has been cut off at the 60th parallel south, so
+  Antarctica is not shown.
 header_image_width: 1200
 header_image_height: 630
 image_small: https://dieghernan.github.io/assets/img/cards/series/2026-12-04-never-trust-a-map-og-lcc-1.webp

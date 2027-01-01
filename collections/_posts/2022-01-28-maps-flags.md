@@ -23,6 +23,8 @@ tags:
   - rstats
   - r-bloggers
 header_image: https://dieghernan.github.io/assets/img/cards/20220128_flag-1.webp
+header_image_alt: >-
+  Map of Africa with national flags clipped to each country boundary.
 header_image_width: 1200
 header_image_height: 1200
 image_small: https://dieghernan.github.io/assets/img/cards/series/20220128_flag-1.webp

@@ -31,6 +31,9 @@ output:
     preserve_yaml: yes
   html_document:
 header_image: https://dieghernan.github.io/assets/img/cards/202402_bonne_proj-1.webp
+header_image_alt: >-
+  World map in a heart-shaped Bonne projection, with a Valentine greeting
+  above it.
 header_image_width: 1200
 header_image_height: 1374
 image_small: https://dieghernan.github.io/assets/img/cards/series/202402_bonne_proj-1.webp

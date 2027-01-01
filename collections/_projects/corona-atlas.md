@@ -14,6 +14,9 @@ tags:
   - rstats
   - project
 header_image: https://dieghernan.github.io/assets/img/cards/og_corona_atlas.webp
+header_image_alt: >-
+  Historical map of international COVID-19 risk areas designated by German
+  authorities.
 header_image_width: 815
 header_image_height: 486
 date: 2021-04-30

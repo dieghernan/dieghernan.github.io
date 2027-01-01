@@ -7,6 +7,10 @@ tags:
   - rstats
   - r-bloggers
 header_image: "https://dieghernan.github.io/assets/img/blog/20200405_og_africa-1.webp"
+header_image_alt: >-
+  Close-up map of West and Central Africa showing colored proportional
+  circles over country boundaries. Circle sizes and colors vary across
+  locations, with several symbols overlapping in coastal areas.
 header_image_width: 1144
 header_image_height: 372
 show_toc: true

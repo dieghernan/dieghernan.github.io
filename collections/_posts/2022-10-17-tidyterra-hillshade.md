@@ -30,6 +30,9 @@ output:
     variant: gfm
     preserve_yaml: yes
 header_image: https://dieghernan.github.io/assets/img/cards/20221017-6-finalplot-1.webp
+header_image_alt: >-
+  Relief map of Romania with elevation colors and hillshade highlighting the
+  Carpathian arc, accompanied by an altitude legend.
 header_image_width: 1200
 header_image_height: 1125
 image_small: https://dieghernan.github.io/assets/img/cards/series/20221017-6-finalplot-1.webp

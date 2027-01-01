@@ -25,6 +25,9 @@ output:
     variant: gfm
     preserve_yaml: yes
 header_image: https://dieghernan.github.io/assets/img/cards/20220525_easteregg-2.webp
+header_image_alt: >-
+  Street map of Maungawhau with an elevation overlay restricted to terrain
+  above 130 meters. Lower ground remains visible on the base map.
 header_image_width: 1200
 header_image_height: 1226
 description: >-

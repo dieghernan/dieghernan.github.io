@@ -15,6 +15,8 @@ tags:
   - rstats
   - project
 header_image: https://dieghernan.github.io/assets/img/misc/postal-codes-spain.webp
+header_image_alt: >-
+  Map of estimated postal code areas in Spain with prefix 28.
 header_image_width: 1200
 header_image_height: 800
 image_small: https://dieghernan.github.io/assets/img/cards/series/postal-codes-spain.webp

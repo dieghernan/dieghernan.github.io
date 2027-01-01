@@ -8,6 +8,8 @@ tags:
   - project
 date: 2020-10-26
 header_image: https://dieghernan.github.io/assets/img/cards/leaflet-providersesp.webp
+header_image_alt: >-
+  Map of Spain illustrating Leaflet-providersESP cartographic layers.
 header_image_width: 1082
 header_image_height: 577
 permalink: /projects/leaflet-providersESP/

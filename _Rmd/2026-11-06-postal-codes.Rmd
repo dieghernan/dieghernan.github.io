@@ -30,6 +30,10 @@ output:
     variant: gfm
     preserve_yaml: true
 header_image: https://dieghernan.github.io/assets/img/cards/2026-11-06-postal-codes-slovenia-postal-codes-1.webp
+header_image_alt: >-
+  Map of Slovenia with estimated postal areas clipped to municipal
+  boundaries. Colors identify postal code groups and dark gray marks
+  unassigned areas.
 header_image_width: 1200
 header_image_height: 1103
 image_small: https://dieghernan.github.io/assets/img/cards/series/2026-11-06-postal-codes-slovenia-postal-codes-1.webp

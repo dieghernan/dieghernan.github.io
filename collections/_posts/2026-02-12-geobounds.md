@@ -28,6 +28,9 @@ output:
     variant: gfm
     preserve_yaml: true
 header_image: https://dieghernan.github.io/assets/img/cards/202602-overlaps-1.webp
+header_image_alt: >-
+  Map of India and Pakistan with translucent country fills. Overlapping
+  boundaries in Kashmir reveal conflicting territorial claims.
 header_image_width: 1200
 header_image_height: 1009
 schema_image:

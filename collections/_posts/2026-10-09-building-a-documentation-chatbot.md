@@ -11,6 +11,10 @@ tags:
   - jekyll
   - html
 header_image: https://dieghernan.github.io/assets/img/cards/202610-chatbot-header.webp
+header_image_alt: >-
+  Paper collage of an open notebook with code-like marks, floating
+  conversation shapes and golden sparkles beside a window overlooking
+  Madrid.
 header_image_width: 1200
 header_image_height: 631
 image_small: https://dieghernan.github.io/assets/img/cards/series/202610-chatbot-header.webp

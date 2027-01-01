@@ -15,6 +15,8 @@ tags:
   - gpkg
   - project
 header_image: https://dieghernan.github.io/assets/img/cards/2023-01-25-star-map-r.webp
+header_image_alt: >-
+  Map of stars and constellations from the Celestial Data collection.
 header_image_width: 1200
 header_image_height: 791
 date: 2023-01-23
