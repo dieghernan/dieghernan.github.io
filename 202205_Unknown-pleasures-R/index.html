@@ -5,10 +5,11 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2027-01-01 -->
+    <!-- Page build 2027-01-02 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <meta name="citation_title" content="Unknown pleasures with R">
     <meta name="citation_author" content="Diego Hernangómez">
     <meta name="citation_publication_date" content="2022/05/01">
@@ -153,7 +154,17 @@
         document.head.append(script);
       }, 1000));
     </script>
-    <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://dieghernan.goatcounter.com/count"></script>
+    <script>
+      // Count after the page loads, as Google Analytics does, so the
+      // tracker does not compete with the images for the connection.
+      addEventListener("load", () => setTimeout(() => {
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://gc.zgo.at/count.js";
+        script.dataset.goatcounter = "https://dieghernan.goatcounter.com/count";
+        document.head.append(script);
+      }, 1000));
+    </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
           integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
@@ -324,6 +335,7 @@
                data-status-one="1 result"
                data-status-other="%count% results"
                data-status-unavailable="Search is not available right now."
+               data-status-short="Type at least two characters."
                data-index="blog" data-app="KOIKA5PDQO"
                data-search-key="7f1fe42bef3f03458cb3a911ebc7e0ac" data-site-root="https://dieghernan.github.io/">
             <form role="search" action="/search.html" method="get">
@@ -401,12 +413,12 @@
               </div>
               <div class="d-flex lg:flex-column flex-wrap align-items-center gap-2">
                 <a class="p-region" href="https://www.google.com/maps/search/?api=1&amp;query=Madrid%2C+Spain"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>Madrid, Spain</a>
-                <ul class="list-unstyled d-flex flex-wrap lg:justify-content-center gap-2 mb-0">
-                  <li><a class="u-url" href="https://x.com/dhernangomez" title="My Twitter/X" aria-label="My Twitter/X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a></li>
-                  <li><a class="u-url" href="https://fosstodon.org/@dhernangomez" title="My Mastodon" aria-label="My Mastodon"><i class="bi bi-mastodon" aria-hidden="true"></i></a></li>
-                  <li><a class="u-url" href="https://bsky.app/profile/dieghernan.bsky.social" title="My Bluesky" aria-label="My Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a></li>
-                  <li><a class="u-url" href="https://github.com/dieghernan" title="My GitHub" aria-label="My GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
-                  <li><a class="u-url" href="https://orcid.org/0000-0001-8457-4658" title="My ORCID (unauthenticated)" aria-label="My ORCID (unauthenticated)"><i class="icon-orcid" aria-hidden="true"></i></a></li>
+                <ul class="list-unstyled d-flex flex-wrap lg:justify-content-center gap-1 mb-0">
+                  <li><a class="u-url d-inline-flex align-items-center justify-content-center p-2" href="https://x.com/dhernangomez" title="My Twitter/X" aria-label="My Twitter/X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a></li>
+                  <li><a class="u-url d-inline-flex align-items-center justify-content-center p-2" href="https://fosstodon.org/@dhernangomez" title="My Mastodon" aria-label="My Mastodon"><i class="bi bi-mastodon" aria-hidden="true"></i></a></li>
+                  <li><a class="u-url d-inline-flex align-items-center justify-content-center p-2" href="https://bsky.app/profile/dieghernan.bsky.social" title="My Bluesky" aria-label="My Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a></li>
+                  <li><a class="u-url d-inline-flex align-items-center justify-content-center p-2" href="https://github.com/dieghernan" title="My GitHub" aria-label="My GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+                  <li><a class="u-url d-inline-flex align-items-center justify-content-center p-2" href="https://orcid.org/0000-0001-8457-4658" title="My ORCID (unauthenticated)" aria-label="My ORCID (unauthenticated)"><i class="icon-orcid" aria-hidden="true"></i></a></li>
                 </ul>
               </div>
             </div>
@@ -907,7 +919,7 @@ Prentice-Hall of Canada.</li>
 <div class="footnotes" role="doc-endnotes">
   <ol>
     <li id="fn:1">
-      <p>Other versions of the story credit drummer Stephen Morris for finding it. <a href="#fnref:1" class="reversefootnote" role="doc-backlink">&uarr;</a></p>
+      <p>Other versions of the story credit drummer Stephen Morris for finding it. <a href="#fnref:1" class="reversefootnote d-inline-flex align-items-center p-2" role="doc-backlink">&uarr;</a></p>
     </li>
   </ol>
 </div>

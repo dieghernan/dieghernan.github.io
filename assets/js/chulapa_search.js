@@ -346,6 +346,7 @@ const statusDefaults = {
   statusOne: "1 result",
   statusOther: "%count% results",
   statusUnavailable: "Search is not available right now.",
+  statusShort: "Type at least two characters.",
 };
 const message = (box, key) => box.dataset[key] || statusDefaults[key];
 // Numbers follow the page language; a lang the browser rejects uses its default.
@@ -400,47 +401,60 @@ function render(box, query, results, total = results.length) {
   }
 }
 
+function updateSearchAddress(query) {
+  const address = new URL(window.location.href);
+  if (query) address.searchParams.set("q", query);
+  else address.searchParams.delete("q");
+  window.history.replaceState(null, "", address);
+}
+
+async function showResults(box, { typed, query }, isCurrent) {
+  // A single letter would match most of the site.
+  if (query.length === 1) {
+    render(box, "", []);
+    const status = box.querySelector("[role=status]");
+    if (status) status.textContent = message(box, "statusShort");
+    return;
+  }
+  const isAlgolia = box.dataset.chulapaSearch === "algolia";
+  if (!query) {
+    const results = isAlgolia ? (await algoliaSuggestions(box)).results
+      : (await loadDocuments(box.dataset.suggestions || box.dataset.index))
+        .slice(0, suggestionLimit).map((item) => ({ item, ranges: {} }));
+    if (isCurrent()) render(box, "", results);
+  } else if (isAlgolia) {
+    const { results, total } = await searchAlgolia(box, query, resultLimit(box));
+    if (isCurrent()) render(box, query, results, total);
+  } else {
+    const search = await loadEngine(box);
+    // A trailing space ends the last word for local search.
+    if (isCurrent()) render(box, query, search(typed));
+  }
+}
+
 for (const box of boxes) {
   const input = box.querySelector("input[type=search]");
   const status = box.querySelector("[role=status]");
-  const isAlgolia = box.dataset.chulapaSearch === "algolia";
   let timer = 0;
-  let latestRun = 0;
+  let pending;
   const run = async () => {
-    const runId = ++latestRun;
     const typed = input.value;
-    const query = typed.trim();
-    const isCurrent = () => runId === latestRun && typed === input.value;
-    if (box.dataset.mode === "page") {
-      const address = new URL(window.location.href);
-      if (query) address.searchParams.set("q", query);
-      else address.searchParams.delete("q");
-      window.history.replaceState(null, "", address);
-    }
-    // A single letter would match most of the site.
-    if (query.length === 1) {
-      render(box, "", []);
-      return;
-    }
+    if (typed === pending?.typed) return;
+    // A new run supersedes older responses, even if the reader types the same text again.
+    const request = { typed, query: typed.trim() };
+    pending = request;
+    const isCurrent = () => pending === request && typed === input.value;
+    if (box.dataset.mode === "page") updateSearchAddress(request.query);
     try {
-      if (!query) {
-        const results = isAlgolia ? (await algoliaSuggestions(box)).results
-          : (await loadDocuments(box.dataset.index)).slice(0, suggestionLimit).map((item) => ({ item, ranges: {} }));
-        if (isCurrent()) render(box, "", results);
-      } else if (isAlgolia) {
-        const { results, total } = await searchAlgolia(box, query, resultLimit(box));
-        if (isCurrent()) render(box, query, results, total);
-      } else {
-        const search = await loadEngine(box);
-        // A trailing space ends the last word for local search.
-        if (isCurrent()) render(box, query, search(typed));
-      }
+      await showResults(box, request, isCurrent);
     } catch (error) {
       if (isCurrent()) {
-        if (!query) render(box, "", []);
-        else status.textContent = message(box, "statusUnavailable");
+        render(box, "", []);
+        if (request.query) status.textContent = message(box, "statusUnavailable");
       }
       console.error(error);
+    } finally {
+      if (pending === request) pending = undefined;
     }
   };
   input.addEventListener("input", () => {
@@ -451,6 +465,7 @@ for (const box of boxes) {
   if (box.dataset.mode === "page") {
     box.querySelector("form").addEventListener("submit", (event) => {
       event.preventDefault();
+      clearTimeout(timer);
       run();
     });
     const query = new URLSearchParams(window.location.search).get("q");
@@ -468,12 +483,15 @@ for (const box of boxes) {
 // Ctrl+K or Cmd+K opens the dialog, or focuses the search page's box.
 const bundle = document.querySelector("script[data-bootstrap-bundle]");
 document.addEventListener("keydown", async (event) => {
-  if (!(event.ctrlKey || event.metaKey) || event.altKey || event.key.toLowerCase() !== "k") return;
+  if (event.defaultPrevented || event.shiftKey || event.altKey) return;
+  if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "k") return;
+  const searchInput = document.querySelector("[data-chulapa-search] input[type=search]");
+  if (!(dialog && bundle) && !searchInput) return;
   event.preventDefault();
   if (dialog && bundle) {
     const { Dialog } = await import(bundle.src);
     if (!dialog.open) Dialog.getOrCreateInstance(dialog).show(document.querySelector(".chulapa-search-toggle"));
   } else {
-    document.querySelector("[data-chulapa-search] input[type=search]")?.focus();
+    searchInput.focus();
   }
 });

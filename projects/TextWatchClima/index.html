@@ -5,10 +5,11 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2027-01-01 -->
+    <!-- Page build 2027-01-02 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <title>TextWatch Clima | One World</title>
     <link rel="canonical" href="https://dieghernan.github.io/projects/TextWatchClima/">
     <meta property="og:url" content="https://dieghernan.github.io/projects/TextWatchClima/">
@@ -84,7 +85,17 @@
         document.head.append(script);
       }, 1000));
     </script>
-    <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://dieghernan.goatcounter.com/count"></script>
+    <script>
+      // Count after the page loads, as Google Analytics does, so the
+      // tracker does not compete with the images for the connection.
+      addEventListener("load", () => setTimeout(() => {
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://gc.zgo.at/count.js";
+        script.dataset.goatcounter = "https://dieghernan.goatcounter.com/count";
+        document.head.append(script);
+      }, 1000));
+    </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
           integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
@@ -241,6 +252,7 @@
                data-status-one="1 result"
                data-status-other="%count% results"
                data-status-unavailable="Search is not available right now."
+               data-status-short="Type at least two characters."
                data-index="blog" data-app="KOIKA5PDQO"
                data-search-key="7f1fe42bef3f03458cb3a911ebc7e0ac" data-site-root="https://dieghernan.github.io/">
             <form role="search" action="/search.html" method="get">
@@ -518,17 +530,6 @@ through a unique PIN.</li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/Sfera/">Sfera</a></p>
-                    <p class="card-text small mb-0">A Pebble project <i class="bi bi-battery" aria-hidden="true"></i></p>
-                  </div>
-                  <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2017-03-14T00:00:00+01:00">14 Mar 2017</time>
-                  </div>
-                </div>
-              </li>
-              <li class="carousel-item">
-                <div class="card chulapa-related h-100">
-                  <div class="card-body p-5 pb-2">
                     <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/Bzel/">Bzel</a></p>
                     <p class="card-text small mb-0">A Pebble project <i class="bi bi-battery" aria-hidden="true"></i></p>
                   </div>
@@ -540,11 +541,11 @@ through a unique PIN.</li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/corona-atlas/">Corona Atlas</a></p>
-                    <p class="card-text small mb-0">Historical international COVID-19 risk areas designated by German authorities</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/COVID19">COVID19 microsite</a></p>
+                    <p class="card-text small mb-0">Historical maps of COVID-19 in Spain by region</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2021-04-30T00:00:00+02:00">30 Apr 2021</time> <data value="2026-10-07T00:00:00+02:00"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span></data>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2020-04-04T00:00:00+02:00">04 Apr 2020</time> <data value="2026-10-07T00:00:00+02:00"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span></data>
                   </div>
                 </div>
               </li>
@@ -573,11 +574,22 @@ through a unique PIN.</li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/COVID19">COVID19 microsite</a></p>
-                    <p class="card-text small mb-0">Historical maps of COVID-19 in Spain by region</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/Sfera/">Sfera</a></p>
+                    <p class="card-text small mb-0">A Pebble project <i class="bi bi-battery" aria-hidden="true"></i></p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2020-04-04T00:00:00+02:00">04 Apr 2020</time> <data value="2026-10-07T00:00:00+02:00"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span></data>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2017-03-14T00:00:00+01:00">14 Mar 2017</time>
+                  </div>
+                </div>
+              </li>
+              <li class="carousel-item">
+                <div class="card chulapa-related h-100">
+                  <div class="card-body p-5 pb-2">
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/projects/corona-atlas/">Corona Atlas</a></p>
+                    <p class="card-text small mb-0">Historical international COVID-19 risk areas designated by German authorities</p>
+                  </div>
+                  <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2021-04-30T00:00:00+02:00">30 Apr 2021</time> <data value="2026-10-07T00:00:00+02:00"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span></data>
                   </div>
                 </div>
               </li>

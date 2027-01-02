@@ -5,10 +5,11 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2027-01-01 -->
+    <!-- Page build 2027-01-02 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <meta name="citation_title" content="Corona timelapse">
     <meta name="citation_author" content="Rodrigo Hernangómez">
     <meta name="citation_publication_date" content="2022/03/14">
@@ -150,7 +151,17 @@
         document.head.append(script);
       }, 1000));
     </script>
-    <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://dieghernan.goatcounter.com/count"></script>
+    <script>
+      // Count after the page loads, as Google Analytics does, so the
+      // tracker does not compete with the images for the connection.
+      addEventListener("load", () => setTimeout(() => {
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://gc.zgo.at/count.js";
+        script.dataset.goatcounter = "https://dieghernan.goatcounter.com/count";
+        document.head.append(script);
+      }, 1000));
+    </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
           integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
@@ -336,6 +347,7 @@
                data-status-one="1 result"
                data-status-other="%count% results"
                data-status-unavailable="Search is not available right now."
+               data-status-short="Type at least two characters."
                data-index="blog" data-app="KOIKA5PDQO"
                data-search-key="7f1fe42bef3f03458cb3a911ebc7e0ac" data-site-root="https://dieghernan.github.io/">
             <form role="search" action="/search.html" method="get">
@@ -421,12 +433,12 @@
               </div>
               <div class="d-flex lg:flex-column flex-wrap align-items-center gap-2">
                 <a class="p-region" href="https://www.google.com/maps/search/?api=1&amp;query=Berlin%2C+Germany"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>Berlin, Germany</a>
-                <ul class="list-unstyled d-flex flex-wrap lg:justify-content-center gap-2 mb-0">
-                  <li><a class="u-url" href="https://uselessness.science" title="Personal website" aria-label="Personal website"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></li>
-                  <li><a class="u-url" href="https://www.linkedin.com/in/rodrigohgh/" title="LinkedIn" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
-                  <li><a class="u-url" href="https://twitter.com/rodrihgh" title="Twitter/X" aria-label="Twitter/X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a></li>
-                  <li><a class="u-url" href="https://github.com/rodrihgh" title="GitHub" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
-                  <li><a class="u-url" href="https://orcid.org/0000-0002-1284-4951" title="ORCID" aria-label="ORCID"><i class="icon-orcid" aria-hidden="true"></i></a></li>
+                <ul class="list-unstyled d-flex flex-wrap lg:justify-content-center gap-1 mb-0">
+                  <li><a class="u-url d-inline-flex align-items-center justify-content-center p-2" href="https://uselessness.science" title="Personal website" aria-label="Personal website"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></li>
+                  <li><a class="u-url d-inline-flex align-items-center justify-content-center p-2" href="https://www.linkedin.com/in/rodrigohgh/" title="LinkedIn" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+                  <li><a class="u-url d-inline-flex align-items-center justify-content-center p-2" href="https://twitter.com/rodrihgh" title="Twitter/X" aria-label="Twitter/X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a></li>
+                  <li><a class="u-url d-inline-flex align-items-center justify-content-center p-2" href="https://github.com/rodrihgh" title="GitHub" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+                  <li><a class="u-url d-inline-flex align-items-center justify-content-center p-2" href="https://orcid.org/0000-0002-1284-4951" title="ORCID" aria-label="ORCID"><i class="icon-orcid" aria-hidden="true"></i></a></li>
                 </ul>
               </div>
             </div>
